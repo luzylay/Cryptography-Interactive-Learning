@@ -643,8 +643,9 @@ export const ScytaleColumnar: React.FC<ScytaleColumnarProps> = ({ mode }) => {
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div className="text-xs text-amber-200/90 leading-relaxed font-sans">
                   <strong>Regla Académica Fundamental:</strong> En el cifrado por columnas (tanto simple como con clave/permutación), tras escribir el texto horizontalmente por filas y permutar las columnas, el criptograma <strong>SIEMPRE se lee de arriba hacia abajo columna por columna</strong>.
-                  <span className="block mt-1 text-[11px] text-amber-300/80">
-                    💡 <em>Nota sobre PC2:</em> En el Ejercicio 03, permutar las columnas y leer horizontalmente por filas es el error más recurrente; el método oficial exige lectura columnar vertical.
+                  <span className="block mt-1 text-[11px] text-amber-300/80 flex items-center gap-1">
+                    <Info className="w-3.5 h-3.5 shrink-0 text-amber-400" />
+                    <span><em>Nota sobre PC2:</em> En el Ejercicio 03, permutar las columnas y leer horizontalmente por filas es el error más recurrente; el método oficial exige lectura columnar vertical.</span>
                   </span>
                 </div>
               </div>

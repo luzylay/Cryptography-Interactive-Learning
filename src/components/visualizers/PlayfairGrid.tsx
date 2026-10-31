@@ -760,7 +760,7 @@ export const PlayfairGrid: React.FC<PlayfairGridProps> = ({ onNavigateTab: _onNa
                     title={detail ? detail.explanation : ''}
                   >
                     <span>{dg}</span>
-                    {isSpecial && <span className="text-[9px] text-rose-400">★</span>}
+                    {isSpecial && <Sparkles className="w-2.5 h-2.5 text-rose-400 inline" />}
                   </button>
                 );
               })}
@@ -782,8 +782,9 @@ export const PlayfairGrid: React.FC<PlayfairGridProps> = ({ onNavigateTab: _onNa
                   </div>
                 ))
             ) : (
-              <div className="text-slate-400 italic text-[11px]">
-                ✓ Todas las parejas están formadas por letras distintas y longitud par. No se requirió insertar letra de relleno.
+              <div className="text-slate-400 italic text-[11px] flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Todas las parejas están formadas por letras distintas y longitud par. No se requirió insertar letra de relleno.</span>
               </div>
             )}
           </div>
@@ -854,8 +855,8 @@ export const PlayfairGrid: React.FC<PlayfairGridProps> = ({ onNavigateTab: _onNa
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Lightbulb className="w-4 h-4 text-amber-400" />
-                <span className="font-mono text-xs font-bold text-slate-100">
-                  Transformación: <span className="text-amber-400 text-base font-black px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800">"{activeStep.inPair}"</span> ➔ <span className="text-emerald-400 text-base font-black px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800">"{activeStep.outPair}"</span>
+                <span className="font-mono text-xs font-bold text-slate-100 flex items-center gap-1.5">
+                  Transformación: <span className="text-amber-400 text-base font-black px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800">"{activeStep.inPair}"</span> <ArrowRight className="w-4 h-4 text-slate-400" /> <span className="text-emerald-400 text-base font-black px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800">"{activeStep.outPair}"</span>
                 </span>
               </div>
               <span className={`text-[11px] font-mono px-2.5 py-0.5 rounded-full font-bold border ${

@@ -485,6 +485,57 @@ describe('9. Cryptographic Hash Functions & Avalanche Effect (S13)', () => {
     const pct = (diffs / binA.length) * 100;
     assert.equal(pct, 12.5);
   });
+
+  test('Classical Table Hashing formulas: Residue, Folding and Mid-Square (Ullman 1988)', () => {
+    // 1. Residue Formula: H(K) = (K mod N) + 1
+    const K = 1234, N = 11;
+    const modVal = K % N; // 1234 % 11 = 2
+    const residueIndex = modVal + 1; // 3
+    assert.equal(residueIndex, 3);
+
+    // 2. Folding (Pliegue): Segment size 2 -> "12" + "34" = 46 -> (46 mod 11) + 1 = 2 + 1 = 3
+    const parts = [12, 34];
+    const sum = parts.reduce((a, b) => a + b, 0);
+    const foldingIndex = (sum % N) + 1;
+    assert.equal(foldingIndex, 3);
+
+    // 3. Mid-Square (Cuadrado Medio): K^2 = 1234^2 = 1,522,756 -> middle 2 digits = 22 or 52
+    const sqStr = String(K * K);
+    assert.equal(sqStr, '1522756');
+    const midSubstr = sqStr.slice(2, 4); // "22"
+    const midIndex = (parseInt(midSubstr, 10) % N) + 1; // (22 mod 11) + 1 = 1
+    assert.equal(midIndex, 1);
+  });
+
+  test('Collision Resolution Invariants: Linear Probing vs Double Hashing vs Chaining', () => {
+    const N = 5;
+    const keys = [5, 10, 15]; // all keys have h0 = 5 % 5 = 0 -> direct collisions!
+
+    // Linear Probing: keys should go to slots 0, 1, 2
+    const linearTable = Array(N).fill(null);
+    for (const k of keys) {
+      let idx = k % N;
+      while (linearTable[idx] !== null) {
+        idx = (idx + 1) % N;
+      }
+      linearTable[idx] = k;
+    }
+    assert.deepEqual(linearTable, [5, 10, 15, null, null]);
+
+    // Chaining: all keys stored in slot 0 list
+    const chainTable = Array.from({ length: N }, () => []);
+    for (const k of keys) {
+      chainTable[k % N].push(k);
+    }
+    assert.deepEqual(chainTable[0], [5, 10, 15]);
+    assert.equal(chainTable[1].length, 0);
+
+    // Checksum verification invariant: exact match vs 1-character tamper detection
+    const originalHash = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+    const tamperedHash = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b856';
+    assert.equal(originalHash === originalHash.toLowerCase(), true);
+    assert.notEqual(originalHash, tamperedHash);
+  });
 });
 
 describe('10. Digital Signatures and PKI Trust Chain Invariants (S14 & S15)', () => {

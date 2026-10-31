@@ -498,6 +498,58 @@ export const APA_REFERENCES: ApaReference[] = [
     inTextCitation: '(Salman et al., 2024)',
     notes: 'Extensión matemática del Cifrado de Hill utilizando números complejos en el anillo de enteros gaussianos Z[i] mod 26 para transacciones bancarias, implementado con NumPy y Pandas y resistente a ataques de texto claro conocido.',
   },
+  {
+    id: 'ullman1988_data_structures',
+    topic: 'Estructuras de Datos, Tablas de Dispersión y Algoritmos de Hashing Clásico',
+    category: 'Libro de Texto Base',
+    author: 'Ullman, J. D., Aho, A. V., & Hopcroft, J. E.',
+    year: '1988',
+    title: 'Estructura de Datos y Algoritmos',
+    source: 'Addison-Wesley Iberoamericana, México D.F.',
+    doiOrUrl: 'https://archive.org/details/data-structures-and-algorithms-aho-hopcroft-ullman',
+    displayUrlLabel: 'Aho, Hopcroft & Ullman - Addison-Wesley (1988)',
+    inTextCitation: '(Ullman, Aho & Hopcroft, 1988)',
+    notes: 'Tratado clásico fundacional sobre estructuras de dispersión en memoria: cálculo de direcciones por residuo modular H(K)=(K mod N)+1, pliegue, cuadrado medio y resolución de colisiones mediante direccionamiento abierto (prueba lineal, cuadrática, doble hash) y encadenamiento.',
+  },
+  {
+    id: 'carter_wegman1979_universal_hashing',
+    topic: 'Clases Universales de Funciones Hash y Doble Dispersión Óptima',
+    category: 'Artículo Científico (Journal)',
+    author: 'Carter, J. L., & Wegman, M. N.',
+    year: '1979',
+    title: 'Universal Classes of Hash Functions',
+    source: 'Journal of Computer and System Sciences, 18(2), 143-154',
+    doiOrUrl: 'https://doi.org/10.1016/0022-0000(79)90044-8',
+    displayUrlLabel: 'JCSS - DOI: 10.1016/0022-0000(79)90044-8 (IBM Thomas J. Watson)',
+    inTextCitation: '(Carter & Wegman, 1979)',
+    notes: 'Demostración matemática de clases de hashing universal y análisis formal de dispersión uniforme en esquemas de doble hashing (Doble Dirección), eliminando el agrupamiento primario.',
+  },
+  {
+    id: 'stevens2017_shattered_sha1',
+    topic: 'Criptoanálisis de SHA-1: Primera Colisión Práctica Idéntica (SHAttered)',
+    category: 'Artículo Científico (Journal)',
+    author: 'Stevens, M., Bursztein, E., Karpman, P., Albertini, A., & Markov, Y.',
+    year: '2017',
+    title: 'The First Collision for Full SHA-1',
+    source: 'Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science (Vol. 10401, pp. 570-596). Springer, Cham',
+    doiOrUrl: 'https://doi.org/10.1007/978-3-319-63688-7_19',
+    displayUrlLabel: 'Google Research & CWI Amsterdam - SHAttered (2017)',
+    inTextCitation: '(Stevens et al. / Google SHAttered, 2017)',
+    notes: 'Hito histórico que demostró la ruptura práctica de SHA-1 generando dos archivos PDF con distinto contenido visual pero con exactamente la misma firma y hash SHA-1 de 160 bits (requiriendo 9×10^18 cálculos SHA-1 con GPU), provocando su descarte definitivo en navegadores y PKI.',
+  },
+  {
+    id: 'fips202_sha3_keccak',
+    topic: 'Estándar SHA-3: Construcción Esponja y Funciones Permutadas Keccak',
+    category: 'Estándar Internacional / Normativa',
+    author: 'National Institute of Standards and Technology (NIST)',
+    year: '2015',
+    title: 'SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions',
+    source: 'Federal Information Processing Standards Publication (FIPS PUB 202), Gaithersburg, MD, EE. UU.',
+    doiOrUrl: 'https://doi.org/10.6028/NIST.FIPS.202',
+    displayUrlLabel: 'NIST FIPS PUB 202 - Estándar Oficial SHA-3 (Keccak)',
+    inTextCitation: '(NIST FIPS PUB 202 / SHA-3, 2015)',
+    notes: 'Especificación de la familia SHA-3 desarrollada por Bertoni, Daemen, Peeters y Van Assche mediante construcción esponja (fases de absorción y exprimido), inmune a ataques de extensión de longitud e implementada en aceleradores IP de hardware como Barco Silex.',
+  },
 ];
 
 
@@ -923,31 +975,50 @@ Cita académica: (NIST FIPS PUB 197, 2001; Daemen & Rijmen, 2002)
   },
   {
     id: 'hash_functions_integrity',
-    title: 'Funciones Hash Criptográficas: MD5, SHA-1, SHA-2 y Resistencia a Colisiones',
+    title: 'Funciones Hash Criptográficas: MD5, SHA-1, SHA-2, SHA-3 y Resistencia a Colisiones',
     category: 'Integridad y Resumen',
-    citation: '(NIST FIPS PUB 180-4, 2015; RFC 1321; RFC 2104)',
-    content: `FUNCIONES DE RESUMEN CRIPTOGRÁFICO Y CÓDIGOS HMAC (S13)
+    citation: '(NIST FIPS PUB 180-4, 2015; NIST FIPS PUB 202, 2015; Stevens et al. / Google SHAttered, 2017; RFC 1321; RFC 2104)',
+    content: `FUNCIONES DE RESUMEN CRIPTOGRÁFICO, ARQUITECTURA SHA-2/SHA-3 Y CÓDIGOS HMAC (S13)
 ────────────────────────────────────────────────────────────────────────
-Cita académica: (NIST FIPS PUB 180-4, 2015; RFC 1321; RFC 2104)
+Cita académica: (NIST FIPS PUB 180-4, 2015; NIST FIPS PUB 202, 2015; Stevens et al., 2017; RFC 1321; RFC 2104)
 
-1. PROPIEDADES FUNDAMENTALES (ISO/IEC 10118)
-   • Longitud de salida fija: Transforma cualquier mensaje de longitud arbitraria en un compendio de tamaño determinista (ej. 256 bits).
-   • Eficiencia computacional: H(M) se evalúa de manera casi instantánea.
+1. PROPIEDADES FUNDAMENTALES DE SEGURIDAD (ISO/IEC 10118)
+   • Longitud de salida fija: Transforma cualquier mensaje de longitud arbitraria en un compendio determinista (ej. 256 bits en SHA-256, 160 bits en SHA-1).
+   • Eficiencia computacional: H(M) se evalúa de manera casi instantánea en CPU/hardware.
    • Efecto Avalancha (Avalanche Effect): Modificar 1 solo bit en el mensaje de entrada debe alterar aproximadamente el 50% de los bits del hash final.
-   • Resistencia a Preimagen: Inviable deducir M a partir de h = H(M).
-   • Resistencia a Segunda Preimagen: Inviable hallar M₂ ≠ M₁ con H(M₁) = H(M₂).
-   • Resistencia a Colisiones: Inviable hallar dos mensajes arbitrarios M₁ ≠ M₂ con H(M₁) = H(M₂).
+   • Resistencia a Preimagen (Unidireccionalidad): Dado h, es inviable computacionalmente hallar M tal que H(M) = h (complejidad 2^n).
+   • Resistencia a Segunda Preimagen: Dado M₁, es inviable hallar un segundo mensaje distinto M₂ ≠ M₁ tal que H(M₁) = H(M₂) (complejidad 2^n).
+   • Resistencia a Colisiones: Es inviable hallar dos mensajes arbitrarios cualesquiera M₁ ≠ M₂ con H(M₁) = H(M₂). Por la Paradoja del Cumpleaños, el costo teórico es 2^(n/2).
 
-2. EVOLUCIÓN HISTÓRICA Y ESTADO DE SEGURIDAD
-   • MD5 (128 bits, RFC 1321): Roto formalmente en 2004 por Wang et al. Se generan colisiones en milisegundos. PROHIBIDO para seguridad.
-   • SHA-1 (160 bits, FIPS 180-1): Colisión práctica demostrada en 2017 (Google / CWI - ataque SHAttered). Retirado oficialmente por NIST en 2022.
-   • SHA-2 (SHA-256, SHA-384, SHA-512, FIPS 180-4): Familia estándar actual basada en la construcción de Merkle-Damgård con 64 rondas no lineales.
-   • SHA-3 (FIPS 202): Algoritmo Keccak basado en la construcción esponja (Sponge Construction), independiente de SHA-2 ante futuros avances criptoanalíticos.
+2. EVOLUCIÓN HISTÓRICA, VULNERABILIDADES Y RUPTURA PRÁCTICA
+   • MD5 (128 bits, RFC 1321): Roto formalmente en 2004 por Wang et al. Se generan colisiones en milisegundos con computadores domésticos. PROHIBIDO para seguridad y firmas.
+   • SHA-1 (160 bits, FIPS 180-1):
+     - Retirado formalmente de uso criptográfico por NIST y los principales navegadores (Google Chrome, Microsoft Edge, Mozilla Firefox).
+     - Hito Histórico SHAttered (2017 - Stevens, Bursztein et al., Google Research & CWI Amsterdam): Demostró la primera colisión práctica idéntica generando dos documentos PDF con distinto contenido gráfico visible pero exactamente el mismo compendio SHA-1 de 160 bits, tras ejecutar 9×10^18 operaciones SHA-1 asistidas por clústeres GPU. Esto certificó que SHA-1 es inseguro para firmas digitales y certificados PKI.
+   • Familia SHA-2 (SHA-224, SHA-256, SHA-384, SHA-512, FIPS 180-4):
+     - Basada en la construcción clásica de Merkle-Damgård con división en bloques de 512 bits (SHA-256) o 1024 bits (SHA-512) y 64/80 rondas de compresión no lineal con funciones booleanas (Ch, Maj, Σ, σ).
+     - Vigente y robusta para autenticación de software, firmas digitales y protocolos TLS 1.3.
+   • Familia SHA-3 / Keccak (FIPS PUB 202):
+     - Diseñada por Guido Bertoni, Joan Daemen, Michaël Peeters y Gilles Van Assche tras ganar la competencia pública de 5 años convocada por NIST (2007–2012).
+     - Arquitectura en Esponja (Sponge Construction): A diferencia de Merkle-Damgård, utiliza una función de permutación fija iterada en dos fases:
+       1. Fase de Absorción (Absorbing): Los bloques del mensaje entran vía XOR en los primeros 'r' bits (tasa o bitrate) del estado interno de 1600 bits.
+       2. Fase de Exprimido (Squeezing): Se extraen bloques de salida hasta completar la longitud deseada.
+     - Ventaja Crítica: Inmune por diseño a los ataques de extensión de longitud (Length Extension Attacks) que afectan a hashes puros de Merkle-Damgård sin HMAC.
+     - Implementación Industrial: Adoptada en aceleradores de hardware y núcleos IP de seguridad (como los chips criptográficos de Barco Silex) para validación de alta velocidad en comercio electrónico, transacciones financieras y protección de derechos de autor (DRM).
 
 3. HMAC (Keyed-Hash Message Authentication Code - RFC 2104)
    • Garantiza simultáneamente Integridad y Autenticidad de origen mediante una clave secreta K compartida.
-   • Fórmula: HMAC(K, M) = H( (K ⊕ opad) || H( (K ⊕ ipad) || M ) )
-   • Protege contra ataques de extensión de longitud (Length Extension Attacks) que afectan a hashes puros de Merkle-Damgård.`,
+   • Fórmula Matemática: HMAC(K, M) = H( (K ⊕ opad) || H( (K ⊕ ipad) || M ) )
+     - ipad (inner pad) = constante 0x36 repetida hasta el tamaño de bloque.
+     - opad (outer pad) = constante 0x5c repetida hasta el tamaño de bloque.
+   • Blindaje estructural: La doble ejecución concéntrica previene que un adversario manipule el mensaje añadiendo datos extra sin conocer la clave secreta.
+
+4. ALMACENAMIENTO DE CONTRASEÑAS VS AUDITORÍA DE INTEGRIDAD (CHECKSUMS)
+   • Checksums de Archivos (ej. File Checksum Utility, sha256sum):
+     - El objetivo es detectar corrupción accidental o manipulación maliciosa de archivos descargados o respaldados. Se calcula H(Archivo) y se contrasta con el valor publicado por el autor. Si coinciden, la integridad está verificada.
+   • Peligro de Hashes Rápidos en Contraseñas:
+     - Funciones como MD5 o SHA-256 fueron diseñadas para ser ultrarrápidas en hardware; por tanto, un atacante con tarjetas GPU modernas puede calcular miles de millones de hashes por segundo en ataques de fuerza bruta offline o mediante Tablas Arcoíris.
+     - Práctica Segura Obligatoria (NIST SP 800-63B): Las contraseñas NUNCA deben guardarse con un hash simple. Requieren Sal criptográfica aleatoria (Salt) y funciones de derivación lentas y de memoria intensiva (Argon2id, bcrypt, PBKDF2, scrypt).`,
   },
   {
     id: 'digital_signatures_pki',
@@ -1242,53 +1313,75 @@ Cita académica: (Tanenbaum & Van Steen, 2017; RFC 5531, 2009; ICAO Doc 9303, 20
   },
   {
     id: 'funciones_hash_tablas_nosql',
-    title: 'Funciones Hash Criptográficas, Colisiones, Tablas Hash y Bases de Datos NoSQL (Clave-Valor)',
+    title: 'Tablas Hash, Técnicas de Dispersión, Manejo de Colisiones y Bases NoSQL Clave-Valor',
     category: 'Funciones Hash y NoSQL',
-    citation: '(NIST FIPS PUB 180-4, 2015; Kleppmann, 2017; Nakamoto, 2008; Tanenbaum & Van Steen, 2017)',
-    content: `FUNCIONES HASH CRIPTOGRÁFICAS, COLISIONES, TABLAS HASH Y BASES DE DATOS CLAVE-VALOR
+    citation: '(Ullman, Aho & Hopcroft, 1988; Carter & Wegman, 1979; NIST FIPS PUB 180-4, 2015; Kleppmann, 2017; Tanenbaum & Van Steen, 2017)',
+    content: `TABLAS HASH, TÉCNICAS DE DISPERSIÓN, SOLUCIÓN DE COLISIONES Y BASES CLAVE-VALOR
 ────────────────────────────────────────────────────────────────────────
-Cita académica: (NIST FIPS PUB 180-4, 2015; Kleppmann, 2017; Nakamoto, 2008; Tanenbaum & Van Steen, 2017)
+Cita académica: (Ullman, Aho & Hopcroft, 1988; Carter & Wegman, 1979; NIST FIPS 180-4, 2015; Kleppmann, 2017)
 
-1. DEFINICIÓN Y PROPIEDADES DE LAS FUNCIONES HASH (SHA-256)
-   • Definición Formal: Una función hash H transforma un mensaje de entrada M de tamaño arbitrario en un compendio determinista de tamaño fijo h = H(M) (ej. 256 bits).
-   • Garantiza Integridad, NO Confidencialidad:
-     - El hash es una función unidireccional (One-Way): no existe inversa H⁻¹ para recuperar M a partir de h.
-     - No oculta información para su posterior lectura confidencial; sirve de huella digital matemática para auditar si un conjunto de datos sufrió la mínima modificación.
-   • Estructura de SHA-256 (FIPS PUB 180-4):
-     - Bloques de 512 bits procesados en 64 rondas mediante la construcción de Merkle-Damgård, utilizando 8 palabras de inicialización, operaciones booleanas (Ch, Maj, rotaciones y sumas módulo 2^32).
-   • Las 6 Propiedades Matemáticas Fundamentales:
-     1. Entrada arbitraria: Admite cadenas cortas o gigabytes de datos.
-     2. Salida fija: Exactamente 256 bits (64 caracteres hexadecimales).
-     3. Eficiencia computacional: Cálculo casi instantáneo en CPU.
-     4. Resistencia a Preimagen (One-Way): Dado h, es inviable hallar M con H(M) = h.
-     5. Resistencia a Segunda Preimagen: Dado M₁, es inviable hallar M₂ ≠ M₁ con H(M₁) = H(M₂).
-     6. Resistencia a Colisiones: Es inviable hallar dos entradas arbitrarias M₁ ≠ M₂ tales que H(M₁) = H(M₂).
-     7. Efecto Avalancha: Modificar un solo bit de entrada debe alterar aproximadamente el 50% de los bits del hash final.
-   • Qué es una Colisión: Situación en que dos datos distintos producen el mismo hash. Existen teóricamente por el Principio del Palomar (entradas infinitas vs salidas finitas 2^256), pero en SHA-256 requieren 2^128 operaciones (Paradoja del Cumpleaños), lo que resulta computacionalmente inexpugnable. Algoritmos como MD5 y SHA-1 fueron descontinuados por vulnerabilidades de colisión práctica.
+1. TÉCNICAS CLÁSICAS DE CÁLCULO DE DIRECCIONES EN TABLAS DE DISPERSIÓN
+   Las técnicas de dispersión mapean una clave natural o numérica K a una posición en un arreglo de tamaño N:
+   
+   A. Hashing por Residuo o Función Modular (Ullman, Aho & Hopcroft, 1988):
+      • Ecuación Fundamental: H(K) = (K mod N) + 1  (indexación en base 1)
+      • Mecanismo: Divide el valor entero de la clave entre el tamaño N de la tabla y toma el resto.
+      • Regla de Diseño: N debe seleccionarse preferentemente como un número primo que no esté próximo a potencias de 2 o 10, para maximizar la dispersión uniforme de residuos.
+      • Ventajas: Cálculo computacional ultra-rápido de una sola operación; preserva la independencia lógica y física de las claves.
+      • Limitaciones: No tolera registros de longitud variable sin preprocesamiento; sensible a patrones aritméticos comunes en las claves si N no es primo.
 
-2. APLICACIONES PRÁCTICAS DE LAS FUNCIONES HASH
-   • Contraseñas Seguras:
-     - Nunca en texto plano. Se almacena Hash(Contraseña || Salt).
-     - Sal (Salt): Aleatoriedad que anula ataques de Tablas Arcoíris.
-     - Funciones lentas y resistentes a GPU: Argon2id, bcrypt, PBKDF2 (NIST SP 800-63B).
-   • Firmas Digitales: Se firma el hash de 32 bytes en vez del archivo original para optimizar tamaño y velocidad.
-   • Blockchain y Criptomonedas (Bitcoin):
-     - Encadenamiento de bloques por PrevBlockHash (SHA-256).
-     - Árboles de Merkle: Verificación eficiente O(log N) de transacciones.
-     - Proof of Work (PoW): Minería mediante búsqueda de nonces para generar hashes con ceros iniciales.
+   B. Hashing por Pliegue (Folding):
+      • Ecuación: H(K) = digmensig(d₁..dᵢ) + (d₂..dᵢ) + ... + 1
+      • Mecanismo: La clave se divide en segmentos sucesivos de igual longitud (salvo el último que puede contener menos dígitos). Estos bloques se superponen y se suman algebraicamente. El resultado se reduce módulo N y se le suma 1.
+      • Ventajas: Sencillo de implementar en hardware/software; aprovecha todos los dígitos de claves muy extensas (ej. códigos ISBN o números de serie).
+      • Limitaciones: Puede arrojar distribuciones erráticas o sesgadas si las particiones presentan regularidades o simetrías numéricas repetitivas.
 
-3. TABLAS HASH Y BASES DE DATOS NO RELACIONALES (MODELO CLAVE-VALOR)
-   • Tablas Hash (Hash Tables) en Algoritmia:
-     - Mapean una clave arbitraria k a un índice en memoria mediante una función hash h(k).
-     - Complejidad: Inserción, búsqueda y eliminación en tiempo constante promedio O(1).
-     - Resolución de colisiones: Encadenamiento (listas enlazadas) o direccionamiento abierto (sondeo lineal).
-   • Relacionales (SQL) vs No Relacionales (NoSQL):
-     - Relacionales (PostgreSQL, MySQL): Esquema rígido y tabular, normalización, claves foráneas, índices B-Tree (costo O(log N)), ideales para transacciones ACID.
-     - No Relacionales (NoSQL): Sin esquemas rígidos (schemaless), particionamiento horizontal masivo y altísima concurrencia de lectura/escritura.
-   • El Modelo Clave-Valor (Key-Value Stores - Redis, Amazon DynamoDB, Memcached):
-     - Operan como gigantescas Tablas Hash Distribuidas (Distributed Hash Tables - DHT).
-     - Hashing Consistente (Consistent Hashing - Karger et al., 1997): La clave del registro se procesa con una función hash para situarla en un anillo virtual de nodos.
-     - Esto permite ubicar de forma instantánea qué partición o servidor físico almacena el valor en microsegundos, sin bloqueos de tablas ni búsquedas en árboles complejos.`,
+   C. Hashing por Cuadrado Medio (Mid-Square):
+      • Ecuación: H(K) = extractCentralDigits(K²) + 1
+      • Mecanismo: Se eleva la clave K al cuadrado (K²) y se extraen los dígitos intermedios o centrales, cuyo número de cifras corresponde al orden de magnitud de la tabla N (ej. si N = 100, se extraen 2 dígitos centrales).
+      • Ventajas: Excelente distribución probabilística cuando la tabla opera con factores de carga bajos (α < 0.5), ya que prácticamente todos los dígitos de la clave original participan en la determinación del valor central del cuadrado.
+      • Limitaciones: Rango numérico limitado por el desbordamiento de enteros (overflow) al elevar al cuadrado claves grandes en registros numéricos de 32 o 64 bits.
+
+2. MANEJO Y TÉCNICAS DE SOLUCIÓN DE COLISIONES
+   Una colisión se define matemáticamente como H(k₁) = H(k₂) con k₁ ≠ k₂. Se analizan dos familias cardinales:
+
+   A. Direccionamiento Abierto (Open Addressing):
+      Todas las llaves se almacenan directamente dentro del arreglo principal:
+      • 1. Prueba Lineal (Linear Probing):
+           hᵢ(K) = (h₀(K) + i) mod N  para i = 1, 2, ...
+           - Recorre secuencialmente casilla por casilla hasta hallar un espacio vacío.
+           - Defecto Crítico: Agrupamiento Primario (Primary Clustering). Las llaves colisionadas tienden a amontonarse en bloques contiguos, degradando el tiempo de búsqueda a O(N) conforme el factor de carga α = n/N se aproxima a 1.
+      • 2. Prueba Cuadrática (Quadratic Probing):
+           hᵢ(K) = (h₀(K) + c₁·i + c₂·i²) mod N
+           - Utiliza un desplazamiento no lineal. Rompe el agrupamiento primario, aunque puede provocar agrupamiento secundario si dos claves tienen el mismo hash inicial.
+      • 3. Doble Dirección o Doble Hashing (Double Hashing):
+           hᵢ(K) = (h₀(K) + i · h₂(K)) mod N
+           - Aplica una segunda función hash h₂(K) independiente que determina el tamaño del salto (con h₂(K) coprimo respecto a N, ej. 1 + (K mod (N - 1))).
+           - Propiedad Demostrada (Carter & Wegman, 1979): Ofrece un comportamiento casi óptimo sin conglomerados, dispersando uniformemente las llaves incluso con factores de carga moderados a altos.
+
+   B. Encadenamiento Separado (Separate Chaining):
+      • Cada celda del arreglo actúa como cabecera de una lista enlazada dinámica.
+      • Ventajas: Altamente dinámico y resistente; la tabla nunca rechaza inserciones por "estar llena", manteniendo un tiempo promedio O(1 + α).
+      • Comparación con Arreglos Anidados: Crear subvectores preasignados por casilla es ineficiente e inviable por el desperdicio masivo y desbordamiento de memoria preasignada.
+
+3. CUADRO COMPARATIVO: MÉTODOS DE CÁLCULO DE DIRECCIONES (SEGÚN FACTOR DE CARGA)
+   ┌──────────────────┬─────────────────────────────────────┬─────────────────────────────────────┐
+   │ Método           │ Principales Ventajas                │ Desventajas y Limitaciones          │
+   ├──────────────────┼─────────────────────────────────────┼─────────────────────────────────────┤
+   │ Hash por Residuo │ Inmediatez O(1); óptimo con N primo;│ Sensible al factor de carga alto si │
+   │                  │ preserva independencia de claves.   │ las claves no son coprimas con N.   │
+   ├──────────────────┼─────────────────────────────────────┼─────────────────────────────────────┤
+   │ Medio Cuadrado   │ Rápido; dispersión muy uniforme en  │ Riesgo de desbordamiento de enteros │
+   │                  │ tablas con factores de carga bajos. │ en K²; requiere normalizar dígitos. │
+   ├──────────────────┼─────────────────────────────────────┼─────────────────────────────────────┤
+   │ Hash por Pliegue │ Cálculo simple; procesa claves muy  │ Resultados erráticos si los dígitos │
+   │                  │ largas sumando segmentos contiguos. │ de la clave son redundantes/sesgados│
+   └──────────────────┴─────────────────────────────────────┴─────────────────────────────────────┘
+
+4. EL SALTO HACIA LAS BASES DE DATOS NOSQL CLAVE-VALOR
+   • En bases de datos tradicionales (PostgreSQL, Oracle), los índices B-Tree mantienen un costo de búsqueda O(log N).
+   • En sistemas NoSQL modernos (Amazon DynamoDB, Redis, Memcached), los motores operan sobre gigantescas Tablas Hash Distribuidas (DHT).
+   • Mediante Hashing Consistente (Consistent Hashing - Karger et al., 1997), las claves se dispersan sobre un anillo circular de 2^128 posiciones, permitiendo localizar en microsegundos qué nodo o partición física del clúster almacena el dato sin necesidad de bloqueos globales ni recorridos secuenciales.`,
   },
   {
     id: 'laboratorio_openssl_cyberchef',

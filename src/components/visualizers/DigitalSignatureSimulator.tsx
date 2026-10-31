@@ -5,14 +5,12 @@ import { CopyButton } from '../common/CopyButton';
 import {
   generateEducationalRsaKeys,
   simulateDigitalSignaturePipeline,
-  RsaKeyPair,
 } from '../../crypto/digitalSignature';
 import {
   FileSignature,
   KeyRound,
   ShieldCheck,
   ShieldAlert,
-  Radio,
   ArrowRight,
   AlertTriangle,
   RotateCw,
@@ -20,14 +18,31 @@ import {
   Unlock,
   CheckCircle2,
   XCircle,
+  CreditCard,
+  Cpu,
+  Fingerprint,
+  FileText,
+  Radio,
+  Eye,
+  EyeOff,
+  HelpCircle,
 } from 'lucide-react';
 
 export const DigitalSignatureSimulator: React.FC = () => {
+  const [subTab, setSubTab] = useState<'simulator' | 'comparison' | 'dnie'>('simulator');
+
+  // Simulator State
   const [keyPairIndex, setKeyPairIndex] = useState(0);
   const [originalMessage, setOriginalMessage] = useState('AUTORIZO PAGO DE $10,000 A PROVEEDOR');
   const [isTamperingMessage, setIsTamperingMessage] = useState(false);
   const [tamperedText, setTamperedText] = useState('AUTORIZO PAGO DE $99,000 A CUENTA ATACANTE');
   const [isTamperingSignature, setIsTamperingSignature] = useState(false);
+
+  // DNIe Interactive Explorer State
+  const [dnieStep, setDnieStep] = useState<number>(1);
+  const [dnieDocName, setDnieDocName] = useState('Contrato_Laboral_Oficial_2026.pdf');
+  const [dniePin, setDniePin] = useState('482910');
+  const [isPinValid, setIsPinValid] = useState(true);
 
   const currentKeyPair = generateEducationalRsaKeys(keyPairIndex);
 
@@ -46,205 +61,507 @@ export const DigitalSignatureSimulator: React.FC = () => {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Badge variant="purple">Semana S14 · Autenticación Asimétrica</Badge>
-              <Badge variant="slate">NIST FIPS PUB 186-5 & RFC 8017</Badge>
+              <Badge variant="slate">NIST FIPS PUB 186-5 & ICAO Doc 9303</Badge>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-100 flex items-center gap-2">
               <FileSignature className="w-6 h-6 text-purple-400" />
-              Simulador Integral de Firma Digital y No Repudio
+              Firma Digital, Claves Asimétricas y DNI Electrónico (DNIe)
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl">
-              Experimenta el pipeline completo de 4 etapas: Resumen criptográfico $\rightarrow$ Cifrado con Clave Privada $\rightarrow$ Transmisión por Canal Inseguro con simulación de ataques $\rightarrow$ Verificación matemática con Clave Pública.
+              Aprende de forma intuitiva y rigurosa cómo funcionan las claves públicas y privadas: diferencia entre Confidencialidad y Firma, experimenta el pipeline matemático de 4 etapas y explora la arquitectura del chip del DNIe.
             </p>
           </div>
 
-          <button
-            onClick={() => setKeyPairIndex(prev => prev + 1)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-mono font-bold hover:bg-purple-500/30 transition-all"
-          >
-            <RotateCw className="w-4 h-4" />
-            Regenerar Par de Claves RSA
-          </button>
-        </div>
-      </GlassCard>
-
-      {/* Key Pair Configuration Card */}
-      <GlassCard borderGlow="purple">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs font-bold font-mono uppercase text-slate-300 flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-purple-400" />
-            Par de Claves Criptográficas de Alice (Emisor)
-          </h3>
-          <Badge variant="purple">RSA Académico (p={currentKeyPair.p}, q={currentKeyPair.q})</Badge>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-          <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
-            <div className="flex items-center justify-between text-slate-400">
-              <span className="flex items-center gap-1 text-emerald-400 font-bold">
-                <Unlock className="w-3.5 h-3.5" /> Clave Pública (e, n) — Compartida con Todos
-              </span>
-              <Badge variant="emerald">Pública</Badge>
-            </div>
-            <div className="text-slate-200 font-bold">e = {currentKeyPair.e}, n = {currentKeyPair.n}</div>
-            <div className="text-[11px] text-slate-500">Módulo n = p × q = {currentKeyPair.p} × {currentKeyPair.q} = {currentKeyPair.n}</div>
-          </div>
-
-          <div className="p-3 bg-slate-950 rounded-xl border border-purple-500/40 space-y-1">
-            <div className="flex items-center justify-between text-slate-400">
-              <span className="flex items-center gap-1 text-purple-400 font-bold">
-                <Lock className="w-3.5 h-3.5" /> Clave Privada (d, n) — Secreta de Alice
-              </span>
-              <Badge variant="purple">Estrictamente Secreta</Badge>
-            </div>
-            <div className="text-purple-300 font-bold">d = {currentKeyPair.d}, n = {currentKeyPair.n}</div>
-            <div className="text-[11px] text-slate-500">Inverso modular: d = e⁻¹ mod φ(n) con φ(n) = {currentKeyPair.phi}</div>
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800">
+            <button
+              onClick={() => setSubTab('simulator')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                subTab === 'simulator' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Simulador Firma RSA
+            </button>
+            <button
+              onClick={() => setSubTab('comparison')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                subTab === 'comparison' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              ¿Pública o Privada? (Diferencia Clave)
+            </button>
+            <button
+              onClick={() => setSubTab('dnie')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                subTab === 'dnie' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              DNI Electrónico (DNIe)
+            </button>
           </div>
         </div>
       </GlassCard>
 
-      {/* Message and Attack Controls */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <GlassCard>
-          <label className="text-xs font-bold text-slate-400 font-mono uppercase mb-2 block">
-            Mensaje Original de Alice
-          </label>
-          <textarea
-            rows={2}
-            value={originalMessage}
-            onChange={e => setOriginalMessage(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 font-mono text-xs"
-          />
-        </GlassCard>
+      {/* SUB-TAB 1: RSA SIGNATURE SIMULATOR */}
+      {subTab === 'simulator' && (
+        <div className="space-y-6">
+          {/* Key Pair Configuration Card */}
+          <GlassCard borderGlow="purple">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div className="flex items-center gap-2">
+                <KeyRound className="w-4 h-4 text-purple-400" />
+                <h3 className="text-xs font-bold font-mono uppercase text-slate-300">
+                  Par de Claves Criptográficas de Alice (Emisor)
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <Badge variant="purple">RSA Académico (p={currentKeyPair.p}, q={currentKeyPair.q})</Badge>
+                <button
+                  onClick={() => setKeyPairIndex(prev => prev + 1)}
+                  className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-mono font-bold hover:bg-purple-500/30 transition-all"
+                >
+                  <RotateCw className="w-3.5 h-3.5" />
+                  Regenerar Claves
+                </button>
+              </div>
+            </div>
 
-        {/* Attacker Manipulation Panel */}
-        <GlassCard borderGlow="rose">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-xs font-bold font-mono uppercase text-rose-400 flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4" />
-              Laboratorio de Ataques en Tránsito (Man-in-the-Middle)
-            </h3>
-            <Badge variant="rose">Simular Intervención</Badge>
-          </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+              <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+                <div className="flex items-center justify-between text-slate-400">
+                  <span className="flex items-center gap-1 text-emerald-400 font-bold">
+                    <Unlock className="w-3.5 h-3.5" /> Clave Pública (e, n) — Para TODO el Mundo
+                  </span>
+                  <Badge variant="emerald">Pública</Badge>
+                </div>
+                <div className="text-slate-200 font-bold">e = {currentKeyPair.e}, n = {currentKeyPair.n}</div>
+                <div className="text-[11px] text-slate-500">Módulo n = p × q = {currentKeyPair.p} × {currentKeyPair.q} = {currentKeyPair.n}</div>
+              </div>
 
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="text-xs text-slate-300 font-mono flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isTamperingMessage}
-                  onChange={e => setIsTamperingMessage(e.target.checked)}
-                  className="rounded text-rose-500 focus:ring-rose-500 bg-slate-950 border-slate-700"
-                />
-                Alterar contenido del Mensaje en tránsito
+              <div className="p-3 bg-slate-950 rounded-xl border border-purple-500/40 space-y-1">
+                <div className="flex items-center justify-between text-slate-400">
+                  <span className="flex items-center gap-1 text-purple-400 font-bold">
+                    <Lock className="w-3.5 h-3.5" /> Clave Privada (d, n) — Secreto Exclusivo de Alice
+                  </span>
+                  <Badge variant="purple">Estrictamente Secreta</Badge>
+                </div>
+                <div className="text-purple-300 font-bold">d = {currentKeyPair.d}, n = {currentKeyPair.n}</div>
+                <div className="text-[11px] text-slate-500">Inverso modular: d = e⁻¹ mod φ(n) con φ(n) = {currentKeyPair.phi}</div>
+              </div>
+            </div>
+          </GlassCard>
+
+          {/* Message and Attack Controls */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <GlassCard>
+              <label className="text-xs font-bold text-slate-400 font-mono uppercase mb-2 block">
+                Mensaje Original de Alice
               </label>
-            </div>
-
-            {isTamperingMessage && (
-              <input
-                type="text"
-                value={tamperedText}
-                onChange={e => setTamperedText(e.target.value)}
-                placeholder="Texto fraudulento..."
-                className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/50 text-rose-300 font-mono text-xs"
+              <textarea
+                rows={2}
+                value={originalMessage}
+                onChange={e => setOriginalMessage(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 font-mono text-xs focus:outline-none focus:border-purple-500"
               />
-            )}
+            </GlassCard>
 
-            <div className="flex items-center justify-between pt-1 border-t border-slate-800">
-              <label className="text-xs text-slate-300 font-mono flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={isTamperingSignature}
-                  onChange={e => setIsTamperingSignature(e.target.checked)}
-                  className="rounded text-rose-500 focus:ring-rose-500 bg-slate-950 border-slate-700"
-                />
-                Corromper o Reemplazar la Firma Digital
-              </label>
+            {/* Attacker Manipulation Panel */}
+            <GlassCard borderGlow="rose">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold font-mono text-rose-400 uppercase flex items-center gap-1.5">
+                  <AlertTriangle className="w-4 h-4" /> Laboratorio de Ataques en Tránsito (MitM)
+                </span>
+                <Badge variant="rose">Intervención de Canal</Badge>
+              </div>
+
+              <div className="space-y-3 text-xs font-mono">
+                <div className="flex items-center justify-between p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <label className="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={isTamperingMessage}
+                      onChange={e => setIsTamperingMessage(e.target.checked)}
+                      className="accent-rose-500 rounded"
+                    />
+                    <span>Alterar Texto en Canal Inseguro</span>
+                  </label>
+                </div>
+
+                {isTamperingMessage && (
+                  <input
+                    type="text"
+                    value={tamperedText}
+                    onChange={e => setTamperedText(e.target.value)}
+                    className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-rose-500/50 text-rose-300 font-mono text-xs"
+                    placeholder="Mensaje alterado..."
+                  />
+                )}
+
+                <div className="flex items-center justify-between p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <label className="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input
+                      type="checkbox"
+                      checked={isTamperingSignature}
+                      onChange={e => setIsTamperingSignature(e.target.checked)}
+                      className="accent-rose-500 rounded"
+                    />
+                    <span>Falsificar Bytes de la Firma Digital</span>
+                  </label>
+                </div>
+              </div>
+            </GlassCard>
+          </div>
+
+          {/* 4-Step Pipeline Visualization */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold font-mono uppercase text-slate-400">
+              Pipeline Matemático de 4 Fases (Alice → Canal Inseguro → Bob)
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {pipelineResult.steps.map(st => {
+                const isFailedStep = !pipelineResult.verificationSuccess && st.stepNumber === 4;
+                const isSuccessStep = pipelineResult.verificationSuccess && st.stepNumber === 4;
+
+                return (
+                  <GlassCard
+                    key={st.stepNumber}
+                    borderGlow={isFailedStep ? 'rose' : isSuccessStep ? 'emerald' : 'purple'}
+                    className="flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">
+                          Fase {st.stepNumber}
+                        </span>
+                        <Badge variant={st.actor.includes('Alice') ? 'purple' : st.actor.includes('Canal') ? 'rose' : 'emerald'}>
+                          {st.actor}
+                        </Badge>
+                      </div>
+
+                      <h4 className="text-xs font-bold text-slate-200 font-mono mb-2">{st.title}</h4>
+                      <div className="text-[11px] font-mono text-purple-300 mb-2 font-bold break-all">
+                        {st.formula}
+                      </div>
+
+                      <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 font-mono text-[11px] text-slate-400 space-y-1 mb-2">
+                        <div className="truncate">{st.inputData}</div>
+                        <div className="text-amber-300 font-bold truncate">{st.outputData}</div>
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800">
+                      {st.explanation}
+                    </p>
+                  </GlassCard>
+                );
+              })}
             </div>
           </div>
-        </GlassCard>
-      </div>
 
-      {/* 4-Step Pipeline Visualizer */}
-      <div className="space-y-4">
-        <h3 className="text-xs font-bold font-mono uppercase text-slate-300">
-          Flujo de 4 Fases de Firma y Verificación Digital
-        </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {pipelineResult.steps.map(st => {
-            const isFailedStep = st.stepNumber === 4 && !pipelineResult.verificationSuccess;
-            const isSuccessStep = st.stepNumber === 4 && pipelineResult.verificationSuccess;
-
-            return (
-              <GlassCard
-                key={st.stepNumber}
-                borderGlow={isFailedStep ? 'rose' : isSuccessStep ? 'emerald' : 'purple'}
-                className="flex flex-col justify-between"
-              >
+          {/* Final Verification Banner */}
+          <GlassCard borderGlow={pipelineResult.verificationSuccess ? 'emerald' : 'rose'}>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {pipelineResult.verificationSuccess ? (
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                    <CheckCircle2 className="w-6 h-6" />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center flex-shrink-0">
+                    <XCircle className="w-6 h-6" />
+                  </div>
+                )}
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">
-                      Fase {st.stepNumber}
-                    </span>
-                    <Badge variant={st.actor.includes('Alice') ? 'purple' : st.actor.includes('Canal') ? 'rose' : 'emerald'}>
-                      {st.actor}
-                    </Badge>
-                  </div>
+                  <h3 className={`text-base font-bold font-mono ${pipelineResult.verificationSuccess ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    {pipelineResult.verificationSuccess
+                      ? 'VEREDICTO: FIRMA DIGITAL AUTÉNTICA Y VÁLIDA'
+                      : 'VEREDICTO: FRAUDE O CORRUPCIÓN DETECTADA (FIRMA RECHAZADA)'}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    {pipelineResult.verificationSuccess
+                      ? 'Se certifican con 100% de rigor matemático la Integridad del mensaje, la Autenticidad de Alice y el No Repudio legal.'
+                      : pipelineResult.tamperReason || 'Los hashes discrepan. El receptor no procesa el mensaje.'}
+                  </p>
+                </div>
+              </div>
 
-                  <h4 className="text-xs font-bold text-slate-200 font-mono mb-2">{st.title}</h4>
-                  <div className="text-[11px] font-mono text-purple-300 mb-2 font-bold break-all">
-                    {st.formula}
-                  </div>
+              <div className="flex items-center gap-2 font-mono text-xs">
+                <Badge variant={pipelineResult.verificationSuccess ? 'emerald' : 'rose'}>
+                  h' = 0x{pipelineResult.decryptedHash} {pipelineResult.verificationSuccess ? '==' : '!='} h'' = 0x{pipelineResult.localComputedHash}
+                </Badge>
+              </div>
+            </div>
+          </GlassCard>
+        </div>
+      )}
 
-                  <div className="p-2.5 bg-slate-950 rounded-lg border border-slate-800 font-mono text-[11px] text-slate-400 space-y-1 mb-2">
-                    <div className="truncate">{st.inputData}</div>
-                    <div className="text-amber-300 font-bold truncate">{st.outputData}</div>
+      {/* SUB-TAB 2: CONFIDENTIALITY VS DIGITAL SIGNATURE COMPARISON */}
+      {subTab === 'comparison' && (
+        <div className="space-y-6">
+          <GlassCard borderGlow="amber">
+            <div className="flex items-center gap-2 mb-2">
+              <HelpCircle className="w-5 h-5 text-amber-400" />
+              <h3 className="text-sm font-bold text-slate-100 font-mono uppercase">
+                Aclaración Fundamental: ¿Puede alguien con la Llave Pública descifrar un secreto?
+              </h3>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Existe una confusión muy común al estudiar criptografía asimétrica. Observa con atención el siguiente cuadro comparativo: la clave pública y la privada cumplen roles <strong>completamente opuestos</strong> según si buscas <strong>Confidencialidad</strong> (ocultar un secreto) o <strong>Firma Digital</strong> (probar quién escribió un documento público).
+            </p>
+          </GlassCard>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Mode 1: Confidentiality */}
+            <GlassCard borderGlow="sky">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-xs font-bold text-sky-400 uppercase flex items-center gap-1.5">
+                  <Lock className="w-4 h-4" /> 1. Cifrado Asimétrico (Confidencialidad)
+                </span>
+                <Badge variant="sky">Ocultar Información</Badge>
+              </div>
+
+              <div className="space-y-3 text-xs font-mono">
+                <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                  <div className="text-slate-300">
+                    <span className="text-sky-400 font-bold block mb-0.5">Objetivo:</span>
+                    Que NADIE en el camino (espías, ISP, hackers) pueda leer el mensaje confidencial.
+                  </div>
+                  <div className="text-slate-300">
+                    <span className="text-emerald-400 font-bold block mb-0.5">¿Con qué se cifra?</span>
+                    Con la <strong>Clave Pública del Receptor</strong> (Bob): <code className="text-amber-300">C = Mᵉ mod n</code>.
+                  </div>
+                  <div className="text-slate-300">
+                    <span className="text-purple-400 font-bold block mb-0.5">¿Quién lo puede descifrar?</span>
+                    <strong>ÚNICAMENTE Bob con su Clave Privada</strong>: <code className="text-amber-300">M = Cᵈ mod n</code>.
                   </div>
                 </div>
 
-                <p className="text-[11px] text-slate-400 mt-2 pt-2 border-t border-slate-800">
-                  {st.explanation}
-                </p>
-              </GlassCard>
-            );
-          })}
-        </div>
-      </div>
+                <div className="p-3 bg-rose-950/30 rounded-xl border border-rose-500/30 text-rose-300">
+                  <span className="font-bold flex items-center gap-1 mb-1">
+                    <EyeOff className="w-4 h-4 text-rose-400" /> ¿Alguien con la Llave Pública puede descifrarlo?
+                  </span>
+                  <p className="text-[11px] leading-relaxed text-slate-300">
+                    <strong>¡ROTUNDAMENTE NO!</strong> La llave pública está en Internet disponible para cualquier persona. Si alguien pudiera descifrar con la llave pública, ¡cualquiera en el mundo podría leer tu información confidencial!
+                  </p>
+                </div>
+              </div>
+            </GlassCard>
 
-      {/* Final Verification Banner */}
-      <GlassCard borderGlow={pipelineResult.verificationSuccess ? 'emerald' : 'rose'}>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            {pipelineResult.verificationSuccess ? (
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
-                <CheckCircle2 className="w-6 h-6" />
+            {/* Mode 2: Digital Signature */}
+            <GlassCard borderGlow="purple">
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-xs font-bold text-purple-400 uppercase flex items-center gap-1.5">
+                  <FileSignature className="w-4 h-4" /> 2. Firma Digital (Autenticidad e Integridad)
+                </span>
+                <Badge variant="purple">Certificar Autoría</Badge>
               </div>
-            ) : (
-              <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center flex-shrink-0">
-                <XCircle className="w-6 h-6" />
+
+              <div className="space-y-3 text-xs font-mono">
+                <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                  <div className="text-slate-300">
+                    <span className="text-purple-400 font-bold block mb-0.5">Objetivo:</span>
+                    Demostrar que el autor es Alice y certificar que el documento no fue alterado ni un solo bit (No Repudio).
+                  </div>
+                  <div className="text-slate-300">
+                    <span className="text-purple-400 font-bold block mb-0.5">¿Con qué se firma?</span>
+                    Alice calcula el hash y lo cifra con su <strong>Clave Privada Secreta</strong>: <code className="text-amber-300">S = hᵈ mod n</code>.
+                  </div>
+                  <div className="text-slate-300">
+                    <span className="text-emerald-400 font-bold block mb-0.5">¿Quién lo puede verificar ("descifrar el hash")?</span>
+                    <strong>CUALQUIER PERSONA con la Clave Pública de Alice</strong>: <code className="text-amber-300">h' = Sᵉ mod n</code>.
+                  </div>
+                </div>
+
+                <div className="p-3 bg-emerald-950/30 rounded-xl border border-emerald-500/30 text-emerald-300">
+                  <span className="font-bold flex items-center gap-1 mb-1">
+                    <Eye className="w-4 h-4 text-emerald-400" /> ¿Por qué aquí sí se usa la llave pública?
+                  </span>
+                  <p className="text-[11px] leading-relaxed text-slate-300">
+                    Porque en una firma el documento <strong>no es un secreto</strong> (es una ley, un contrato, un PDF oficial). Todo el mundo tiene derecho a verificar que la firma es auténtica usando la clave pública de Alice.
+                  </p>
+                </div>
               </div>
-            )}
-            <div>
-              <h3 className={`text-base font-bold font-mono ${pipelineResult.verificationSuccess ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {pipelineResult.verificationSuccess
-                  ? 'VEREDICTO: FIRMA DIGITAL AUTÉNTICA Y VÁLIDA'
-                  : 'VEREDICTO: FRAUDE O CORRUPCIÓN DETECTADA (FIRMA RECHAZADA)'}
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                {pipelineResult.verificationSuccess
-                  ? 'Se certifican con 100% de rigor matemático la Integridad del mensaje, la Autenticidad de Alice y el No Repudio legal.'
-                  : pipelineResult.tamperReason || 'Los hashes discrepan. El receptor no procesa el mensaje.'}
-              </p>
+            </GlassCard>
+          </div>
+        </div>
+      )}
+
+      {/* SUB-TAB 3: DNI ELECTRÓNICO (DNIe) ARCHITECTURE & PDF SIGNING */}
+      {subTab === 'dnie' && (
+        <div className="space-y-6">
+          <GlassCard borderGlow="purple">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Badge variant="purple">Estándar ICAO Doc 9303 & BSI TR-03110</Badge>
+                  <Badge variant="slate">Smart Card ISO/IEC 7816</Badge>
+                </div>
+                <h3 className="text-base font-bold text-slate-100 flex items-center gap-2 font-mono">
+                  <CreditCard className="w-5 h-5 text-purple-400" />
+                  Arquitectura Criptográfica del DNI Electrónico (DNIe)
+                </h3>
+              </div>
+              <Badge variant="emerald">Tarjeta Inteligente Certificada CC EAL5+</Badge>
             </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              El DNI electrónico no es solo una tarjeta plástica; es un <strong>computador criptográfico seguro en miniatura</strong>. En su interior residen coprocesadores matemáticos, claves privadas que jamás abandonan el chip y algoritmos simétricos y asimétricos.
+            </p>
+          </GlassCard>
+
+          {/* 4 Architectural Pillars of DNIe */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <GlassCard>
+              <div className="flex items-center gap-2 text-purple-400 mb-2">
+                <Cpu className="w-5 h-5" />
+                <h4 className="text-xs font-bold font-mono uppercase">1. Chip Criptográfico</h4>
+              </div>
+              <p className="text-xs text-slate-400">
+                Microcontrolador blindado con memoria ROM/Flash protegida contra ataques de canal lateral (DPA) y lectura por microscopio de sonda.
+              </p>
+              <div className="mt-2 text-[11px] font-mono text-purple-300 font-bold">
+                Clave Privada: NUNCA sale del chip.
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-center gap-2 text-sky-400 mb-2">
+                <Fingerprint className="w-5 h-5" />
+                <h4 className="text-xs font-bold font-mono uppercase">2. PIN y Biometría</h4>
+              </div>
+              <p className="text-xs text-slate-400">
+                Para activar el uso de la clave privada de firma, el titular debe ingresar su clave secreta PIN o autenticarse biométricamente (huella digital).
+              </p>
+              <div className="mt-2 text-[11px] font-mono text-sky-300 font-bold">
+                Protección contra robo físico.
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-center gap-2 text-emerald-400 mb-2">
+                <FileSignature className="w-5 h-5" />
+                <h4 className="text-xs font-bold font-mono uppercase">3. Certificados X.509</h4>
+              </div>
+              <p className="text-xs text-slate-400">
+                Almacena dos certificados emitidos por la Autoridad de Certificación del Estado: uno para <strong>Autenticación</strong> y otro para <strong>Firma Digital con validez legal</strong>.
+              </p>
+              <div className="mt-2 text-[11px] font-mono text-emerald-300 font-bold">
+                Equivalencia a firma manuscrita.
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-center gap-2 text-amber-400 mb-2">
+                <Radio className="w-5 h-5" />
+                <h4 className="text-xs font-bold font-mono uppercase">4. Canal NFC Seguro</h4>
+              </div>
+              <p className="text-xs text-slate-400">
+                Al comunicarse por radiofrecuencia (RFID/NFC), utiliza protocolos <strong>PACE / BAC</strong> cifrando las tramas inalámbricas con <strong>AES o 3DES</strong> para impedir espionaje aéreo.
+              </p>
+              <div className="mt-2 text-[11px] font-mono text-amber-300 font-bold">
+                Inmune a escuchas clandestinas.
+              </div>
+            </GlassCard>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xs">
-            <Badge variant={pipelineResult.verificationSuccess ? 'emerald' : 'rose'}>
-              h' = 0x{pipelineResult.decryptedHash} {pipelineResult.verificationSuccess ? '==' : '!='} h'' = 0x{pipelineResult.localComputedHash}
-            </Badge>
-          </div>
+          {/* Interactive DNIe PDF Signing Simulator */}
+          <GlassCard borderGlow="purple">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <span className="text-xs font-bold font-mono uppercase text-purple-400 block mb-1">
+                  Simulación Paso a Paso: Firma Digital de un Documento PDF con DNIe
+                </span>
+                <p className="text-xs text-slate-400">
+                  Descubre por qué un archivo PDF pesado jamás ingresa físicamente al chip del DNI.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-mono">
+                {[1, 2, 3, 4].map(s => (
+                  <button
+                    key={s}
+                    onClick={() => setDnieStep(s)}
+                    className={`px-3 py-1 rounded font-bold transition-colors ${
+                      dnieStep === s ? 'bg-purple-500 text-slate-950' : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    Paso {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-4 font-mono text-xs">
+              {dnieStep === 1 && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-purple-300 font-bold">
+                    <FileText className="w-4 h-4" /> Paso 1: Cálculo del Resumen Criptográfico en la Computadora
+                  </div>
+                  <p className="text-slate-300">
+                    El software de usuario (ej. AutoFirma o Adobe Acrobat) procesa localmente el documento <code className="text-amber-300">{dnieDocName}</code> (50 MB) y calcula su resumen SHA-256 (32 bytes).
+                  </p>
+                  <div className="p-2.5 bg-slate-900 rounded-lg border border-slate-800 text-slate-400">
+                    Hash SHA-256: <span className="text-amber-400 font-bold break-all">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
+                  </div>
+                  <span className="text-[11px] text-emerald-400 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>Ventaja de rendimiento: La memoria limitada del chip nunca tiene que procesar 50 MB de datos, solo 32 bytes.</span>
+                  </span>
+                </div>
+              )}
+
+              {dnieStep === 2 && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-sky-300 font-bold">
+                    <ArrowRight className="w-4 h-4" /> Paso 2: Envío del Hash al Chip por Canal APDU Seguro
+                  </div>
+                  <p className="text-slate-300">
+                    La computadora transmite exclusivamente los 32 bytes del hash a través de un comando estándar <strong>APDU (ISO/IEC 7816)</strong> hacia el lector de tarjetas.
+                  </p>
+                  <div className="p-2.5 bg-slate-900 rounded-lg border border-slate-800 text-slate-400">
+                    Trama APDU: <code className="text-sky-300 font-bold">00 2A 9E 9A 20 [32 Bytes del Hash SHA-256]</code>
+                  </div>
+                  <span className="text-[11px] text-slate-400 block">
+                    Si la conexión es NFC inalámbrica, la trama viaja cifrada con AES-128 mediante el protocolo PACE.
+                  </span>
+                </div>
+              )}
+
+              {dnieStep === 3 && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-amber-300 font-bold">
+                    <Lock className="w-4 h-4" /> Paso 3: Autorización por PIN y Firma Criptográfica Interna
+                  </div>
+                  <p className="text-slate-300">
+                    El chip solicita el PIN del ciudadano. Al validarlo, el <strong>coprocesador criptográfico por hardware</strong> toma la clave privada de firma sellada en el chip y cifra el hash:
+                  </p>
+                  <div className="p-2.5 bg-slate-900 rounded-lg border border-slate-800 text-amber-300 font-bold">
+                    Fórmula en el chip: S = (Hash)^d mod n  [RSA de 2048/3072 bits]
+                  </div>
+                  <span className="text-[11px] text-rose-300 flex items-center gap-1.5 font-bold">
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 text-rose-400" />
+                    <span>Principio inviolable: La clave privada 'd' NUNCA viaja a la memoria RAM de la computadora; el cálculo se realiza dentro del chip del DNIe.</span>
+                  </span>
+                </div>
+              )}
+
+              {dnieStep === 4 && (
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-emerald-300 font-bold">
+                    <CheckCircle2 className="w-4 h-4" /> Paso 4: Devolución de la Firma e Incrustación en el PDF
+                  </div>
+                  <p className="text-slate-300">
+                    El DNIe devuelve los bytes resultantes de la firma digital 'S' junto con el certificado digital X.509 del ciudadano. El software los incrusta en el PDF conforme al estándar PAdES (PDF Advanced Electronic Signatures).
+                  </p>
+                  <div className="p-2.5 bg-emerald-950/40 rounded-lg border border-emerald-500/40 text-emerald-300">
+                    ¡Documento Oficialmente Firmado! Cualquier entidad o juez puede validar la firma con la clave pública del certificado X.509.
+                  </div>
+                </div>
+              )}
+            </div>
+          </GlassCard>
         </div>
-      </GlassCard>
+      )}
     </div>
   );
 };

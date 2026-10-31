@@ -368,7 +368,7 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                     </div>
                   </div>
 
-                  {/* 🎯 Exact Quick Exam Answer Box */}
+                  {/* Exact Quick Exam Answer Box */}
                   <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col gap-1.5">
                     <div className="flex items-center gap-1.5 text-amber-300 text-[11px] font-mono font-bold uppercase tracking-wider">
                       <Zap className="w-3.5 h-3.5 text-amber-400" />
@@ -379,7 +379,7 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                     </p>
                   </div>
 
-                  {/* 💡 Key Takeaways & Common Professor Traps */}
+                  {/* Key Takeaways & Common Professor Traps */}
                   <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col gap-2">
                     <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                       <Lightbulb className="w-3.5 h-3.5 text-emerald-400" />

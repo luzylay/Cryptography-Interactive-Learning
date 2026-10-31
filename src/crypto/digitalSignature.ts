@@ -201,7 +201,7 @@ export function simulateDigitalSignaturePipeline(
       outputData: `Hash recuperado h': 0x${recoveredHash} | Hash local h'': 0x${expectedHashReduced}`,
       explanation: verificationSuccess
         ? 'FIRMA VÁLIDA: El hash recuperado coincide matemáticamente con el hash del mensaje recibido. Se confirman Integridad, Autenticidad y No Repudio.'
-        : `❌ FIRMA INVÁLIDA: h' (${recoveredHash}) ≠ h'' (${expectedHashReduced}). Bob rechaza el mensaje por falta de autenticidad o corrupción de datos.`,
+        : `FIRMA INVÁLIDA: h' (${recoveredHash}) ≠ h'' (${expectedHashReduced}). Bob rechaza el mensaje por falta de autenticidad o corrupción de datos.`,
     },
   ];
 

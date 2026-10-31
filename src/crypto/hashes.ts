@@ -431,3 +431,311 @@ export function hmacSha256(key: string, message: string): string {
   const outerMsg = String.fromCharCode(...oPad) + String.fromCharCode(...innerHashBytes);
   return sha256(outerMsg);
 }
+
+// ─── Data Structure Hashing & Classical Collision Resolution (Report Ref) ──────
+
+export interface ClassicalHashResult {
+  method: 'residue' | 'folding' | 'mid_square';
+  key: number;
+  tableSize: number;
+  intermediateSteps: string[];
+  calculatedIndex: number; // 1-indexed as standard in classical literature
+  zeroBasedIndex: number;  // 0-indexed for array storage
+}
+
+export interface CollisionSimulationStep {
+  key: number;
+  initialHash: number;
+  finalIndex: number;
+  probes: number[];
+  collisionsCount: number;
+}
+
+export interface TableBucket {
+  index: number;
+  keys: number[];
+  occupied: boolean;
+}
+
+export interface CollisionSimulationResult {
+  method: 'linear' | 'quadratic' | 'double_hashing' | 'chaining';
+  tableSize: number;
+  insertedKeys: number[];
+  steps: CollisionSimulationStep[];
+  table: TableBucket[];
+  totalCollisions: number;
+  maxProbes: number;
+  averageProbes: number;
+  loadFactor: number;
+  clusteringAnalysis: string;
+}
+
+/**
+ * Hashing por Residuo o Función Modular (Ullman, Aho & Hopcroft, 1988)
+ * Ecuación: H(K) = (K mod N) + 1
+ */
+export function hashResidue(key: number, tableSize: number, oneIndexed: boolean = true): ClassicalHashResult {
+  const safeN = Math.max(1, Math.floor(tableSize));
+  const absKey = Math.abs(Math.floor(key));
+  const modVal = absKey % safeN;
+  const index = oneIndexed ? modVal + 1 : modVal;
+
+  return {
+    method: 'residue',
+    key: absKey,
+    tableSize: safeN,
+    intermediateSteps: [
+      `Clave K = ${absKey}, Tamaño N = ${safeN}`,
+      `K mod N = ${absKey} mod ${safeN} = ${modVal}`,
+      oneIndexed ? `H(K) = (K mod N) + 1 = ${modVal} + 1 = ${index}` : `H(K) = K mod N = ${index}`,
+    ],
+    calculatedIndex: modVal + 1,
+    zeroBasedIndex: modVal,
+  };
+}
+
+/**
+ * Hashing por Pliegue (Folding)
+ * Divide la clave en partes de longitud fija, las suma y mapea en el rango [1, N]
+ */
+export function hashFolding(key: number | string, tableSize: number, partLength?: number): ClassicalHashResult {
+  const safeN = Math.max(1, Math.floor(tableSize));
+  const keyStr = String(Math.abs(typeof key === 'number' ? Math.floor(key) : parseInt(key, 10) || 0));
+  
+  // Tamaño de segmento sugerido: cantidad de dígitos de N - 1
+  const segmentLength = partLength && partLength > 0 ? partLength : Math.max(1, String(safeN).length - 1);
+  
+  const parts: number[] = [];
+  for (let i = 0; i < keyStr.length; i += segmentLength) {
+    const chunk = keyStr.slice(i, i + segmentLength);
+    parts.push(parseInt(chunk, 10));
+  }
+
+  const sum = parts.reduce((acc, curr) => acc + curr, 0);
+  const modVal = sum % safeN;
+  const index = modVal + 1;
+
+  return {
+    method: 'folding',
+    key: parseInt(keyStr, 10),
+    tableSize: safeN,
+    intermediateSteps: [
+      `Clave K = ${keyStr}, Partición cada ${segmentLength} dígitos: [${parts.join(', ')}]`,
+      `Suma de pliegues Σ = ${parts.join(' + ')} = ${sum}`,
+      `Σ mod N = ${sum} mod ${safeN} = ${modVal}`,
+      `H(K) = (Σ mod N) + 1 = ${index}`,
+    ],
+    calculatedIndex: index,
+    zeroBasedIndex: modVal,
+  };
+}
+
+/**
+ * Hashing por Cuadrado Medio (Mid-Square)
+ * Eleva la clave al cuadrado K^2 y extrae los dígitos centrales
+ */
+export function hashMidSquare(key: number, tableSize: number): ClassicalHashResult {
+  const safeN = Math.max(1, Math.floor(tableSize));
+  const absKey = Math.abs(Math.floor(key));
+  const square = absKey * absKey;
+  const sqStr = String(square);
+  
+  // Determinamos cuántos dígitos extraer según el tamaño de la tabla
+  const digitsToExtract = Math.max(1, String(safeN - 1).length);
+  
+  let middleDigits = 0;
+  if (sqStr.length <= digitsToExtract) {
+    middleDigits = square;
+  } else {
+    const startIndex = Math.floor((sqStr.length - digitsToExtract) / 2);
+    const midSubstr = sqStr.slice(startIndex, startIndex + digitsToExtract);
+    middleDigits = parseInt(midSubstr, 10);
+  }
+
+  const modVal = middleDigits % safeN;
+  const index = modVal + 1;
+
+  return {
+    method: 'mid_square',
+    key: absKey,
+    tableSize: safeN,
+    intermediateSteps: [
+      `Clave K = ${absKey}`,
+      `K² = ${absKey}² = ${square.toLocaleString('es-ES')}`,
+      `Extracción de ${digitsToExtract} dígitos centrales de "${sqStr}": "${middleDigits}"`,
+      `H(K) = (${middleDigits} mod ${safeN}) + 1 = ${index}`,
+    ],
+    calculatedIndex: index,
+    zeroBasedIndex: modVal,
+  };
+}
+
+/**
+ * Simulación de Resolución de Colisiones en Tablas de Dispersión
+ * Métodos: Prueba Lineal, Prueba Cuadrática, Doble Dirección (Double Hashing) y Encadenamiento
+ */
+export function simulateTableCollisions(
+  keys: number[],
+  tableSize: number,
+  method: 'linear' | 'quadratic' | 'double_hashing' | 'chaining'
+): CollisionSimulationResult {
+  const safeN = Math.max(2, Math.floor(tableSize));
+  const table: TableBucket[] = Array.from({ length: safeN }, (_, i) => ({
+    index: i,
+    keys: [],
+    occupied: false,
+  }));
+
+  const steps: CollisionSimulationStep[] = [];
+  let totalCollisions = 0;
+  let maxProbes = 0;
+  let sumProbes = 0;
+
+  for (const k of keys) {
+    const absK = Math.abs(Math.floor(k));
+    const h0 = absK % safeN;
+    const probesList: number[] = [];
+    let placed = false;
+    let collisionsThisKey = 0;
+
+    if (method === 'chaining') {
+      // Encadenamiento separado: listas enlazadas en cada posición
+      const bucket = table[h0];
+      if (bucket.keys.length > 0) {
+        collisionsThisKey = bucket.keys.length;
+        totalCollisions += collisionsThisKey;
+      }
+      bucket.keys.push(absK);
+      bucket.occupied = true;
+      probesList.push(h0);
+      sumProbes += 1;
+      maxProbes = Math.max(maxProbes, bucket.keys.length);
+
+      steps.push({
+        key: absK,
+        initialHash: h0,
+        finalIndex: h0,
+        probes: probesList,
+        collisionsCount: collisionsThisKey,
+      });
+      continue;
+    }
+
+    // Métodos de Direccionamiento Abierto
+    const secondaryStep = 1 + (absK % (safeN - 1 || 1)); // Para Doble Hashing (paso coprimo)
+
+    for (let i = 0; i < safeN; i++) {
+      let probeIndex = 0;
+      if (method === 'linear') {
+        // Sondeo Lineal: h(k, i) = (h0 + i) mod N
+        probeIndex = (h0 + i) % safeN;
+      } else if (method === 'quadratic') {
+        // Sondeo Cuadrático: h(k, i) = (h0 + i²) mod N
+        probeIndex = (h0 + i * i) % safeN;
+      } else if (method === 'double_hashing') {
+        // Doble Hashing: h(k, i) = (h0 + i * h₂(k)) mod N
+        probeIndex = (h0 + i * secondaryStep) % safeN;
+      }
+
+      probesList.push(probeIndex);
+
+      if (!table[probeIndex].occupied) {
+        table[probeIndex].keys = [absK];
+        table[probeIndex].occupied = true;
+        placed = true;
+        steps.push({
+          key: absK,
+          initialHash: h0,
+          finalIndex: probeIndex,
+          probes: probesList,
+          collisionsCount: collisionsThisKey,
+        });
+        break;
+      } else {
+        collisionsThisKey++;
+        totalCollisions++;
+      }
+    }
+
+    sumProbes += probesList.length;
+    maxProbes = Math.max(maxProbes, probesList.length);
+
+    if (!placed) {
+      // Tabla llena en direccionamiento abierto
+      steps.push({
+        key: absK,
+        initialHash: h0,
+        finalIndex: -1,
+        probes: probesList,
+        collisionsCount: collisionsThisKey,
+      });
+    }
+  }
+
+  const loadFactor = Number((keys.length / safeN).toFixed(2));
+  const avgProbes = keys.length > 0 ? Number((sumProbes / keys.length).toFixed(2)) : 0;
+
+  let clusteringAnalysis = '';
+  if (method === 'linear') {
+    clusteringAnalysis = 'Propenso a Agrupamiento Primario (Primary Clustering): las llaves tienden a formar conglomerados contiguos, degradando el tiempo de búsqueda conforme crece el factor de carga α.';
+  } else if (method === 'quadratic') {
+    clusteringAnalysis = 'Elimina el agrupamiento primario distribuyendo los saltos cuadráticamente (i²), aunque puede sufrir de agrupamiento secundario si varias llaves comparten el mismo hash inicial.';
+  } else if (method === 'double_hashing') {
+    clusteringAnalysis = 'Dispersión casi óptima (Carter & Wegman, 1979). Utiliza un salto h₂(k) coprimo independiente de la posición actual, distribuyendo uniformemente las llaves sin formar conglomerados.';
+  } else {
+    clusteringAnalysis = 'Encadenamiento Dinámico: La tabla nunca se "bloquea" por saturación de casillas; cada índice mantiene una lista enlazada con búsqueda O(1 + α).';
+  }
+
+  return {
+    method,
+    tableSize: safeN,
+    insertedKeys: keys,
+    steps,
+    table,
+    totalCollisions,
+    maxProbes,
+    averageProbes: avgProbes,
+    loadFactor,
+    clusteringAnalysis,
+  };
+}
+
+/**
+ * Verificador de Integridad de Archivo / Checksum
+ * (Inspirado en File Checksum Utility y auditoría de integridad)
+ */
+export function verifyChecksum(
+  input: string,
+  expectedHash: string,
+  algorithm: 'MD5' | 'SHA-1' | 'SHA-256'
+): {
+  algorithm: string;
+  calculatedHash: string;
+  expectedHash: string;
+  isMatch: boolean;
+  status: 'MATCH' | 'CORRUPTED' | 'EMPTY';
+} {
+  const cleanExpected = expectedHash.trim().toLowerCase();
+  if (!cleanExpected) {
+    const fn = algorithm === 'SHA-256' ? sha256 : algorithm === 'SHA-1' ? sha1 : md5;
+    return {
+      algorithm,
+      calculatedHash: fn(input),
+      expectedHash: '',
+      isMatch: false,
+      status: 'EMPTY',
+    };
+  }
+
+  const fn = algorithm === 'SHA-256' ? sha256 : algorithm === 'SHA-1' ? sha1 : md5;
+  const calculated = fn(input).toLowerCase();
+  const isMatch = calculated === cleanExpected;
+
+  return {
+    algorithm,
+    calculatedHash: calculated,
+    expectedHash: cleanExpected,
+    isMatch,
+    status: isMatch ? 'MATCH' : 'CORRUPTED',
+  };
+}
