@@ -1,7 +1,7 @@
 import React from 'react';
 import { AlphabetMode, ALPHABETS } from '../crypto/alphabets';
 import { MainTabType } from '../types';
-import { Shield, Sparkles, BookOpen, GraduationCap, BarChart3, SlidersHorizontal, Layers, Compass, Zap } from 'lucide-react';
+import { Shield, BookOpen, GraduationCap, BarChart3, SlidersHorizontal, Layers, Compass, Zap } from 'lucide-react';
 
 export type { MainTabType };
 

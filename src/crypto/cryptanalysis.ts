@@ -1,7 +1,7 @@
 // Cryptanalysis tools: Frequency Analysis, Index of Coincidence, Kasiski Test, Caesar Cracker
 
 import { ALPHABETS, AlphabetMode, FREQ_SPANISH, FREQ_ENGLISH, normalizeText } from './alphabets';
-import { mod, gcd } from './mathUtils';
+import { mod } from './mathUtils';
 
 export interface FrequencyStat {
   char: string;

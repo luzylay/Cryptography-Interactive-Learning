@@ -24,16 +24,11 @@ import {
   KLEOPATRA_VARIABLES,
   RECOMMENDED_SOFTWARE,
   DecisionScenario,
-  SoftwareTool,
 } from '../../data/decisionMatrix.data';
 import { Badge, GlassCard, CopyButton } from '../common';
 import { useClipboard } from '../../hooks';
 import {
   ExternalLink,
-  Laptop,
-  FolderLock,
-  Globe2,
-  FileCode,
   Search,
 } from 'lucide-react';
 
@@ -778,6 +773,4 @@ export const DecisionMatrixTab: React.FC = () => {
     </div>
   );
 };
-
-export default DecisionMatrixTab;
 

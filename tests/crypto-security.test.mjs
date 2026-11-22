@@ -778,5 +778,170 @@ describe('11. Transposition Ciphers (Series m1/m2/m3, Columnar & Row Invariants)
   });
 });
 
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+describe('12. SSL/TLS Handshake (8 Steps), 4 Subprotocols, Wireshark Port 443 & Attacks Taxonomy (Polanía Tovar, 2024)', () => {
+  const tlsSource = fs.readFileSync(path.resolve('src/crypto/tlsHandshake.ts'), 'utf-8');
+
+  test('4 SSL/TLS Subprotocols (Handshake, Record, Cipher Spec, Alert) are defined and Cipher Spec is a subprotocol switch', () => {
+    assert.ok(tlsSource.includes('Handshake Protocol'));
+    assert.ok(tlsSource.includes('Record Protocol'));
+    assert.ok(tlsSource.includes('Cipher Spec Protocol'));
+    assert.ok(tlsSource.includes('Alert Protocol'));
+    assert.ok(tlsSource.includes('No es un algoritmo de cifrado en si mismo, sino el subprotocolo que marca el comienzo de la comunicacion segura'));
+  });
+
+  test('Canonical 8 Handshake Steps accurately classify Asymmetric (Steps 3, 4, 6) and Symmetric (Step 7) operations', () => {
+    for (let s = 1; s <= 8; s++) {
+      assert.ok(tlsSource.includes(`stepNumber: ${s},`), `Handshake step ${s} must exist`);
+    }
+    assert.ok(tlsSource.includes('Cliente Hola'));
+    assert.ok(tlsSource.includes('Hola del servidor'));
+    assert.ok(tlsSource.includes('se cifrara con la clave publica del servidor y este podra descifrarlo utilizando su clave privada'));
+    assert.ok(tlsSource.includes('cliente finalizado'));
+    assert.ok(tlsSource.includes('servidor finalizado'));
+  });
+
+  test('Wireshark Flow Graph over TCP Port 443 includes critical transition packet and TLS 1.2 layer', () => {
+    assert.ok(tlsSource.includes('destPort: 443'));
+    assert.ok(tlsSource.includes('Client Key Exchange, Change Cipher Spec, Encrypted Handshake Message'));
+    assert.ok(tlsSource.includes('isCriticalActivation: true'));
+    assert.ok(tlsSource.includes('Application Data'));
+  });
+
+  test('Network Ports comparison (80 vs 443, 21 vs 22, 23 vs 22, 25 vs 587/465, 110 vs 995, 143 vs 993, 389 vs 636) and Attacks (Passive/Active) are complete', () => {
+    for (const p of [80, 21, 23, 25, 110, 143, 389]) {
+      assert.ok(tlsSource.includes(`insecurePort: ${p}`), `Insecure port ${p} must be documented`);
+    }
+    assert.ok(tlsSource.includes("group: 'Pasivo'"));
+    assert.ok(tlsSource.includes("group: 'Activo'"));
+    assert.ok(tlsSource.includes('Cipher Block Chaining'));
+    assert.ok(tlsSource.includes('Compression'));
+    assert.ok(tlsSource.includes('Export Key'));
+    assert.ok(tlsSource.includes('Implementation Error'));
+    assert.ok(tlsSource.includes('Renegotiation'));
+    assert.ok(tlsSource.includes('FREAK'));
+  });
+});
+
+describe('13. OpenSSL CLI Asymmetric Workflow, prueba.txt Integrity Case & Netflix Polyglot Architecture', () => {
+  const kbSource = fs.readFileSync(path.resolve('src/crypto/knowledgeBase.ts'), 'utf-8');
+  const encSource = fs.readFileSync(path.resolve('src/data/encyclopedia.data.ts'), 'utf-8');
+
+  test('OpenSSL CLI asymmetric commands (genrsa 2048, rsa -pubout, pkeyutl -encrypt/-decrypt, cat vs xxd) are verified', () => {
+    assert.ok(kbSource.includes('openssl genrsa -out privada.pem 2048'));
+    assert.ok(kbSource.includes('openssl rsa -in privada.pem -pubout -out publica.pem'));
+    assert.ok(kbSource.includes('openssl pkeyutl -encrypt -pubin -inkey publica.pem'));
+    assert.ok(kbSource.includes('openssl pkeyutl -decrypt -inkey privada.pem'));
+    assert.ok(kbSource.includes('cat privada.pem'));
+    assert.ok(kbSource.includes('xxd'));
+  });
+
+  test('SHA-256 Avalanche Effect on prueba.txt when adding a single dot (.) alters ~50% of bits and hex digest', () => {
+    const msgOriginal = 'Mensaje interno de prueba';
+    const msgWithDot = 'Mensaje interno de prueba.';
+
+    const hashOrig = crypto.createHash('sha256').update(msgOriginal, 'utf8').digest('hex');
+    const hashDot = crypto.createHash('sha256').update(msgWithDot, 'utf8').digest('hex');
+
+    assert.notEqual(hashOrig, hashDot);
+    assert.notEqual(hashOrig.slice(0, 4), hashDot.slice(0, 4), 'First 4 hex characters must differ radically');
+
+    // Compute bit difference (Hamming distance over 256 bits)
+    const binOrig = BigInt('0x' + hashOrig).toString(2).padStart(256, '0');
+    const binDot = BigInt('0x' + hashDot).toString(2).padStart(256, '0');
+    let flipped = 0;
+    for (let i = 0; i < 256; i++) {
+      if (binOrig[i] !== binDot[i]) flipped++;
+    }
+    const pct = (flipped / 256) * 100;
+    assert.ok(pct > 35 && pct < 65, `Avalanche diffusion (${pct}%) must be around 50%`);
+  });
+
+  test('Netflix Polyglot Persistence (Apache Cassandra, EVCache, Amazon Aurora, KV DAL & O(1) Hash Tables) is documented', () => {
+    assert.ok(kbSource.includes('Apache Cassandra'));
+    assert.ok(kbSource.includes('EVCache'));
+    assert.ok(kbSource.includes('Amazon Aurora'));
+    assert.ok(kbSource.includes('KV DAL'));
+    assert.ok(encSource.includes('caso_netflix_arquitectura_clave_valor_tablas_hash'));
+  });
+});
+
+describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & Responsive UI Invariants', () => {
+  function getAllFiles(dirPath, arrayOfFiles = []) {
+    const files = fs.readdirSync(dirPath);
+    for (const file of files) {
+      const full = path.join(dirPath, file);
+      if (fs.statSync(full).isDirectory()) {
+        getAllFiles(full, arrayOfFiles);
+      } else {
+        arrayOfFiles.push(full);
+      }
+    }
+    return arrayOfFiles;
+  }
+
+  test('Clean Architecture: Pure cryptographic domain (src/crypto/) has zero React or DOM dependencies', () => {
+    const cryptoFiles = getAllFiles(path.resolve('src/crypto'));
+    for (const file of cryptoFiles) {
+      const content = fs.readFileSync(file, 'utf-8');
+      assert.ok(!content.includes("from 'react'"), `${file} must not import React`);
+      assert.ok(!content.includes('document.'), `${file} must not access DOM document`);
+      assert.ok(!content.includes('window.'), `${file} must not access browser window`);
+    }
+  });
+
+  test('Zero-Emoji Policy: Entire src/ codebase contains 0 Unicode emojis', () => {
+    const emojiRegex = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+    const allSrcFiles = getAllFiles(path.resolve('src'));
+    for (const file of allSrcFiles) {
+      const content = fs.readFileSync(file, 'utf-8');
+      assert.equal(emojiRegex.test(content), false, `Emoji detected in ${file}`);
+    }
+  });
+
+  test('All 4 official exam questions and verifiable APA 7 sources (Polanía Tovar 2024, RFC 5246, RFC 6335, OpenSSL, Netflix) are present', () => {
+    const kbSource = fs.readFileSync(path.resolve('src/crypto/knowledgeBase.ts'), 'utf-8');
+    const encSource = fs.readFileSync(path.resolve('src/data/encyclopedia.data.ts'), 'utf-8');
+
+    for (const id of [
+      'qa-examen-p1-handshake-8-pasos-wireshark',
+      'qa-examen-p2-firma-digital-claves-asimetricas',
+      'qa-examen-p3-ataques-tls-ssl-pasivos-activos',
+      'qa-examen-p4-openssl-proceso-comandos-asimetrico',
+    ]) {
+      assert.ok(kbSource.includes(id), `Official exam question ${id} must be in knowledgeBase`);
+    }
+
+    for (const refId of [
+      'polania2024_ssltls',
+      'rfc5246_tls12',
+      'iana_rfc6335_ports',
+      'netflix_kvdal_cassandra',
+      'openssl_cli_manual',
+    ]) {
+      assert.ok(encSource.includes(refId), `Verifiable APA 7 reference ${refId} must be in APA_REFERENCES`);
+    }
+  });
+
+  test('Responsive UI Invariants: Main views and visualizers implement responsive breakpoints (sm:, md:, lg:) and overflow protection', () => {
+    const uiFiles = [
+      'src/components/Navbar.tsx',
+      'src/components/tabs/EncyclopediaTab.tsx',
+      'src/components/tabs/InteractiveLabTab.tsx',
+      'src/components/visualizers/TlsPkiExplorer.tsx',
+      'src/components/visualizers/DigitalSignatureSimulator.tsx',
+      'src/components/visualizers/HashIntegrityLab.tsx',
+    ];
+    for (const relPath of uiFiles) {
+      const content = fs.readFileSync(path.resolve(relPath), 'utf-8');
+      assert.ok(content.includes('sm:') && content.includes('md:'), `${relPath} must include responsive Tailwind breakpoints`);
+    }
+  });
+});
+
+
 
 

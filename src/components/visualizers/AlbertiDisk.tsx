@@ -1,21 +1,21 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { AlphabetMode, ALPHABETS, ALBERTI_HISTORICAL, formatInBlocks } from '../../crypto/alphabets';
+import React, { useState, useRef, useMemo } from 'react';
+import { AlphabetMode, ALPHABETS, ALBERTI_HISTORICAL } from '../../crypto/alphabets';
 import { processAlberti, getAlbertiAlignmentOffset } from '../../crypto/ciphers/alberti';
-import { RotateCw, RotateCcw, Play, Pause, FastForward, Sliders, Info, Sparkles } from 'lucide-react';
+import { RotateCw, RotateCcw, Info, Sparkles } from 'lucide-react';
 
 interface AlbertiDiskProps {
   mode: AlphabetMode;
   onModeChange?: (newMode: AlphabetMode) => void;
 }
 
-export const AlbertiDisk: React.FC<AlbertiDiskProps> = ({ mode, onModeChange }) => {
+export const AlbertiDisk: React.FC<AlbertiDiskProps> = ({ mode }) => {
   const [rotation, setRotation] = useState<number>(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(0);
   const [inputText, setInputText] = useState<string>('EL DISCO DE ALBERTI');
   const [cipherDirection, setCipherDirection] = useState<'encrypt' | 'decrypt'>('encrypt');
   const [stepPeriod, setStepPeriod] = useState<number>(0); // 0 = static, >0 = polyalphabetic
-  const [stepAmount, setStepAmount] = useState<number>(1);
+  const [stepAmount] = useState<number>(1);
   const [alignOuter, setAlignOuter] = useState<string>('A');
   const [alignInner, setAlignInner] = useState<string>('A');
   const [isDragging, setIsDragging] = useState<boolean>(false);

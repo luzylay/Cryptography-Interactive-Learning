@@ -19,7 +19,6 @@ import {
   BookOpen,
   Info,
   AlertTriangle,
-  CheckCircle2,
 } from 'lucide-react';
 import { CopyButton } from '../common/CopyButton';
 

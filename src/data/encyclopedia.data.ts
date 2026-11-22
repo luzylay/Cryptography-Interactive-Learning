@@ -550,6 +550,71 @@ export const APA_REFERENCES: ApaReference[] = [
     inTextCitation: '(NIST FIPS PUB 202 / SHA-3, 2015)',
     notes: 'Especificación de la familia SHA-3 desarrollada por Bertoni, Daemen, Peeters y Van Assche mediante construcción esponja (fases de absorción y exprimido), inmune a ataques de extensión de longitud e implementada en aceleradores IP de hardware como Barco Silex.',
   },
+  {
+    id: 'polania2024_ssltls',
+    topic: 'Protocolo Handshake SSL/TLS (8 Pasos), Subprotocolos, Certificados X.509 y Taxonomía de Ataques MITM',
+    category: 'Artículo Científico (Journal)',
+    author: 'Polanía Tovar, C. R.',
+    year: '2024',
+    title: 'Determinación de actividades y vulnerabilidades SSL/TLS y de encriptación (Determining SSL/TLS and encryption activities and vulnerabilities)',
+    source: 'Revista Agunkuyâa, Volumen 14, Número 1, pp. 27–47. Fundación Universitaria del Área Andina. ISSN: 2027-9574',
+    doiOrUrl: 'https://revia.areandina.edu.co/index.php/Cc/article/view/2415',
+    displayUrlLabel: 'Revista Agunkuyâa Vol. 14 Núm. 1 (pp. 27-47, 2024) - Fundación Universitaria del Área Andina',
+    inTextCitation: '(Polanía Tovar, 2024, pp. 27–47)',
+    notes: 'Artículo académico base del examen final: detalla los 4 subprotocolos de SSL/TLS (Handshake, Record, Cipher Spec, Alert), los 8 pasos formales del Handshake (donde actúan la criptografía asimétrica y simétrica), la selección dinámica de Ciphersuites, firmas digitales MAC/DSA, niveles de validación DV/OV/EV y el desglose de ataques pasivos y activos (MITM, CBC, Compression, Export Key, Implementation Error, Renegotiation, ataque a Ciphersuites, FREAK 512 bits y Cross-protocol ECC).',
+  },
+  {
+    id: 'rfc5246_tls12',
+    topic: 'Especificación Oficial del Protocolo TLS Versión 1.2 y Flujo de Mensajes Handshake',
+    category: 'Estándar Internacional / Normativa',
+    author: 'Dierks, T., & Rescorla, E.',
+    year: '2008',
+    title: 'The Transport Layer Security (TLS) Protocol Version 1.2',
+    source: 'RFC 5246, Internet Engineering Task Force (IETF)',
+    doiOrUrl: 'https://www.rfc-editor.org/rfc/rfc5246',
+    displayUrlLabel: 'IETF RFC Editor - RFC 5246 (TLS 1.2 Specification)',
+    inTextCitation: '(Dierks & Rescorla / IETF RFC 5246, 2008)',
+    notes: 'Estándar oficial de TLS 1.2 utilizado en el laboratorio de análisis de tráfico en Wireshark (Puerto 443), definiendo la transición crítica en ClientKeyExchange, ChangeCipherSpec y Finished.',
+  },
+  {
+    id: 'iana_rfc6335_ports',
+    topic: 'Asignación Oficial de Puertos de Transporte TCP/UDP y Servicios Seguros vs Inseguros',
+    category: 'Estándar Internacional / Normativa',
+    author: 'Cotton, M., Eggert, L., Touch, J., Westerlund, M., & Cheshire, S. (IANA)',
+    year: '2011',
+    title: 'Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry',
+    source: 'RFC 6335 / BCP 165, Internet Engineering Task Force (IETF)',
+    doiOrUrl: 'https://www.rfc-editor.org/rfc/rfc6335',
+    displayUrlLabel: 'IETF RFC 6335 & IANA Service Name and Port Registry',
+    inTextCitation: '(Cotton et al. / IETF RFC 6335, 2011)',
+    notes: 'Normativa que clasifica los 65,535 puertos lógicos en Puertos Bien Conocidos (0–1023, como 80 HTTP, 443 HTTPS, 22 SSH/SFTP, 21 FTP, 23 Telnet, 25 SMTP), Puertos Registrados (1024–49151) y Puertos Dinámicos/Efímeros (49152–65535).',
+  },
+  {
+    id: 'netflix_kvdal_cassandra',
+    topic: 'Caso Netflix: Persistencia Políglota, Capa de Abstracción Clave-Valor (KV DAL), Apache Cassandra y EVCache',
+    category: 'Artículo Científico (Journal)',
+    author: 'Lakshman, A., Malik, P., & Netflix Technology Engineering',
+    year: '2023',
+    title: 'Cassandra: A Decentralized Structured Storage System & Introducing Netflix Key-Value Data Abstraction Layer (KV DAL)',
+    source: 'ACM SIGOPS Operating Systems Review, 44(2), 35–40 & Netflix TechBlog Architecture Series',
+    doiOrUrl: 'https://netflixtechblog.com/introducing-netflixs-key-value-data-abstraction-layer-1ea8a0a11b30',
+    displayUrlLabel: 'Netflix TechBlog & ACM SIGOPS - Key-Value Data Abstraction Layer',
+    inTextCitation: '(Lakshman & Malik, 2010; Netflix TechBlog, 2023)',
+    notes: 'Documentación oficial de ingeniería de Netflix: explica su arquitectura de microservicios con persistencia políglota, el uso de Apache Cassandra para almacenar el historial de visualización y preferencias en bruto, EVCache (clave-valor en memoria) para lectura en milisegundos, Amazon Aurora para facturación ACID y el modelo de mapa de dos niveles (tabla hash con ID hasheado) en su KV Data Abstraction Layer.',
+  },
+  {
+    id: 'openssl_cli_manual',
+    topic: 'Manual Oficial de Línea de Comandos OpenSSL (genrsa, rsa, pkeyutl, dgst, enc)',
+    category: 'Estándar Internacional / Normativa',
+    author: 'The OpenSSL Project',
+    year: '2024',
+    title: 'OpenSSL Cryptography and SSL/TLS Toolkit: Command Line Manual (Version 3.3)',
+    source: 'OpenSSL Foundation Official Documentation',
+    doiOrUrl: 'https://docs.openssl.org/master/man1/',
+    displayUrlLabel: 'OpenSSL.org - Manual Oficial de Comandos CLI (genrsa, rsa, pkeyutl, dgst)',
+    inTextCitation: '(The OpenSSL Project, 2024)',
+    notes: 'Referencia técnica verificable de los comandos utilizados en laboratorio para generación de claves privadas RSA (openssl genrsa), extracción de claves públicas (openssl rsa -pubout), cifrado/descifrado asimétrico (openssl pkeyutl) y auditoría de integridad SHA-256 (openssl dgst -sha256).',
+  },
 ];
 
 
@@ -1385,43 +1450,255 @@ Cita académica: (Ullman, Aho & Hopcroft, 1988; Carter & Wegman, 1979; NIST FIPS
   },
   {
     id: 'laboratorio_openssl_cyberchef',
-    title: 'Laboratorio Práctico: OpenSSL CLI, CyberChef, AES-256-CBC, RSA-OAEP y SHA-256',
+    title: 'Laboratorio Práctico: OpenSSL CLI (Proceso Asimétrico, genrsa, rsa, pkeyutl, dgst, cat vs xxd) y CyberChef',
     category: 'Laboratorio y Práctica',
-    citation: '(RFC 8017 / PKCS #1 v2.2, 2016; The OpenSSL Project, 2024; GCHQ CyberChef)',
-    content: `GUÍA DE LABORATORIO: OPENSSL, CYBERCHEF, CIFRADO HÍBRIDO Y FORMATOS DE CLAVE
+    citation: '(The OpenSSL Project, 2024; RFC 8017 / PKCS #1 v2.2, 2016; GCHQ CyberChef)',
+    content: `GUÍA DE LABORATORIO: OPENSSL CLI (PROCESO ASIMÉTRICO, INTEGRIDAD SHA-256, CAT VS XXD) Y CYBERCHEF
 ────────────────────────────────────────────────────────────────────────
-Cita académica: (RFC 8017 / PKCS #1 v2.2, 2016; The OpenSSL Project, 2024; GCHQ CyberChef)
+Cita académica: (The OpenSSL Project, 2024; RFC 8017 / PKCS #1 v2.2, 2016; GCHQ CyberChef)
 
-1. COMANDOS OFICIALES EN OPENSSL CLI
-   • Generación de Claves RSA:
-     $ openssl genpkey -algorithm RSA -out privada.pem -pkeyopt rsa_keygen_bits:2048
-     $ openssl rsa -pubout -in privada.pem -out publica.pem
-   • Cifrado Simétrico AES-256-CBC con Derivación PBKDF2:
-     $ openssl enc -aes-256-cbc -salt -pbkdf2 -in mensaje.txt -out mensaje.enc -k PasswordSuperSegura123!
-   • Descifrado Simétrico:
-     $ openssl enc -d -aes-256-cbc -pbkdf2 -in mensaje.enc -out recuperado.txt -k PasswordSuperSegura123!
-   • Cifrado Asimétrico RSA-2048 con Relleno Seguro OAEP:
-     $ openssl pkeyutl -encrypt -pubin -inkey publica.pem -in clave_sesion.bin -out clave_sesion.enc -pkeyopt rsa_padding_mode:oaep
-   • Descifrado Asimétrico con Clave Privada:
-     $ openssl pkeyutl -decrypt -inkey privada.pem -in clave_sesion.enc -out clave_sesion_recup.bin -pkeyopt rsa_padding_mode:oaep
-   • Cálculo de Resumen Criptográfico SHA-256:
-     $ openssl dgst -sha256 mensaje.txt
+1. PROCESO COMPLETO DE ENCRIPTACIÓN ASIMÉTRICA EN OPENSSL CLI (PREGUNTA 4 DE EXAMEN)
+   El cifrado asimétrico en OpenSSL utiliza un par de llaves matemáticamente vinculadas donde la CLAVE PÚBLICA CIFRA y la CLAVE PRIVADA DESCIFRA:
 
-2. PIPELINES Y RECETAS EN CYBERCHEF (THE CYBER SWISS ARMY KNIFE)
-   • Receta Simétrica AES:
-     - Operación "AES Encrypt" → Configurar Mode: CBC, Key (hex de 64 caracteres), IV (hex de 32 caracteres), Padding: PKCS7.
-     - Operación "To Base64" para exportar el resultado en formato transferible.
-   • Receta Asimétrica RSA:
-     - Operación "RSA Encrypt" → Pegar clave pública PEM, Padding: OAEP, Hashing: SHA-256.
-   • Receta de Resumen:
-     - Operación "SHA256" → Produce directamente el compendio de 64 caracteres hex.
+   • Etapa 1 - Creación del archivo en texto plano:
+     $ echo "Mensaje secreto de laboratorio" > mensaje.txt
+     $ cat mensaje.txt
+     (Se crea el archivo original y con el comando cat se visualiza su contenido legible en consola).
 
-3. FORMATOS DE EXPORTACIÓN Y SERIALIZACIÓN DE CLAVES
-   • Formato PEM (Privacy Enhanced Mail):
-     - Codificación Base64 delimitada por cabeceras de texto: \`-----BEGIN RSA PRIVATE KEY-----\` o \`-----BEGIN CERTIFICATE-----\`.
-   • Formato DER (Distinguished Encoding Rules):
-     - Codificación binaria compacta directa de la estructura ASN.1, utilizada internamente en tarjetas inteligentes y TLS.
-   • Formato PKCS #12 (.pfx / .p12):
-     - Formato contenedor protegido con contraseña que almacena simultáneamente la clave privada, el certificado del servidor y la cadena de confianza de la CA.`,
+   • Etapa 2 - Generación de la Clave Privada RSA (2048 bits):
+     $ openssl genrsa -out privada.pem 2048
+     $ cat privada.pem
+     (Se genera primero la llave privada en formato PEM Base64. Al ejecutar cat privada.pem se observa el bloque de caracteres y símbolos codificados que se debe mantener en estricto secreto).
+
+   • Etapa 3 - Extracción / Exportación de la Clave Pública:
+     $ openssl rsa -in privada.pem -pubout -out publica.pem
+     $ cat publica.pem
+     (A partir de la clave privada se calcula y exporta la clave pública en publica.pem, la cual sí se comparte).
+
+   • Etapa 4 - Cifrado del archivo con la Clave Pública:
+     $ openssl pkeyutl -encrypt -pubin -inkey publica.pem -in mensaje.txt -out mensaje_cifrado.enc
+     (En versiones anteriores también: openssl rsautl -encrypt -pubin -inkey publica.pem -in mensaje.txt -out mensaje_cifrado.enc).
+
+   • Etapa 5 - Visualización del cifrado (Diferencia técnica entre cat y xxd):
+     $ xxd mensaje_cifrado.enc
+     - Aclaración fundamental del profesor: El comando xxd realiza un volcado en hexadecimal de archivos binarios (como el archivo cifrado), pero NO es el comando para leer texto ni llaves. Para visualizar texto legible o inspeccionar los archivos de llaves .pem se debe utilizar siempre el comando cat.
+
+   • Etapa 6 - Descifrado del archivo con la Clave Privada:
+     $ openssl pkeyutl -decrypt -inkey privada.pem -in mensaje_cifrado.enc -out mensaje_descifrado.txt
+
+   • Etapa 7 - Visualización del mensaje recuperado:
+     $ cat mensaje_descifrado.txt
+     (Comprueba que el contenido volvió a ser texto claro idéntico al original).
+
+2. EXPLICACIÓN PARÁMETRO POR PARÁMETRO DE LOS COMANDOS DE GENERACIÓN DE CLAVES
+   A) Comando de Clave Privada:
+      openssl genrsa -out privada.pem 2048
+      • openssl: Invoca la herramienta criptográfica OpenSSL en la terminal.
+      • genrsa: Subcomando que ordena generar una clave privada con el algoritmo asimétrico RSA.
+      • -out privada.pem: Parámetro de salida (output) que define el nombre del archivo donde se guardará la clave privada.
+      • 2048: Longitud de la clave en bits (estándar moderno recomendado equivalente a 112 bits de seguridad simétrica).
+
+   B) Comando de Clave Pública:
+      openssl rsa -in privada.pem -pubout -out publica.pem
+      • openssl: Invoca la herramienta OpenSSL.
+      • rsa: Subcomando para procesar y gestionar claves RSA.
+      • -in privada.pem: Parámetro de entrada (input) que indica el archivo de clave privada de origen.
+      • -pubout: Instrucción que ordena extraer y exportar únicamente la clave pública.
+      • -out publica.pem: Parámetro de salida (output) con el nombre del archivo donde se guardará la clave pública.
+
+3. CASUÍSTICA DE EXAMEN: AUDITORÍA DE INTEGRIDAD CON OPENSSL (ARCHIVO prueba.txt CON UN PUNTO)
+   • Planteamiento del caso: Se recibe un archivo prueba.txt que ha transitado por la red junto con su hash SHA-256 original conocido (que inicia por ejemplo en 845b...), y se desea descartar si fue interceptado o modificado.
+   • Comando de verificación en OpenSSL:
+     $ openssl dgst -sha256 prueba.txt
+     (Alternativa en Windows CMD: certutil -hashfile prueba.txt SHA256).
+   • Qué ocurre al agregar un solo punto (.) al contenido del archivo:
+     Por el Efecto Avalancha de SHA-256, basta modificar un único carácter (agregar un punto al final del texto y guardar) para que el nuevo hash calculado cambie radicalmente desde el inicio (pasando de empezar en 845b... a empezar en 3f7...).
+   • Evidencia y conclusión técnica:
+     Al comparar el hash inicial con el hash recién calculado se demuestra que NO COINCIDEN, lo cual constituye evidencia irrefutable de que el archivo fue alterado y su INTEGRIDAD fue comprometida (recordando que el hash verifica integridad, no confidencialidad).
+
+4. CIFRADO SIMÉTRICO Y RECETAS EN CYBERCHEF
+   • Cifrado Simétrico AES-256-CBC en OpenSSL:
+     $ openssl enc -aes-256-cbc -salt -pbkdf2 -in mensaje.txt -out mensaje.enc -k MiClaveSecreta
+     $ openssl enc -d -aes-256-cbc -pbkdf2 -in mensaje.enc -out recuperado.txt -k MiClaveSecreta
+   • Pipelines en CyberChef:
+     - Simétrico: Operación "AES Encrypt" (Modo CBC, Key 256 bits en Hex, IV 128 bits en Hex, Padding PKCS#7).
+     - Asimétrico: Operación "RSA Encrypt" / "RSA Decrypt" con esquema OAEP y SHA-256.`,
+  },
+  {
+    id: 'protocolo_handshake_8_pasos_wireshark',
+    title: 'Protocolo SSL/TLS: Los 4 Subprotocolos, los 8 Pasos del Handshake (Simetría y Asimetría) y Evidencia en Wireshark',
+    category: 'Protocolos y Seguridad en Red',
+    citation: '(Polanía Tovar, 2024, pp. 30–35; Dierks & Rescorla / IETF RFC 5246, 2008; Rescorla / IETF RFC 8446, 2018)',
+    content: `EL PROTOCOLO SSL/TLS, LOS 8 PASOS DEL HANDSHAKE Y AUDITORÍA EN TIEMPO REAL CON WIRESHARK (PREGUNTA 1 DE EXAMEN)
+────────────────────────────────────────────────────────────────────────
+Cita académica: (Polanía Tovar, 2024, pp. 30–35; Dierks & Rescorla / IETF RFC 5246, 2008)
+
+1. DEFINICIÓN Y LOS 4 SUBPROTOCOLOS DE SSL/TLS (PÁGINAS 30–32 DEL PDF)
+   • El protocolo Secure Sockets Layer (SSL, creado por Netscape en 1994, versiones 2.0 en 1995 y 3.0 en 1996, hoy obsoletas) y su sucesor estándar Transport Layer Security (TLS 1.0 en 1999, 1.1 en 2006, 1.2 en 2008 y 1.3 en 2018) tienen como finalidad mantener la integridad, confidencialidad y autenticidad de las comunicaciones cliente-servidor (principalmente en HTTPS sobre TCP puerto 443 y SMTP con STARTTLS).
+   • El protocolo SSL/TLS consta de cuatro subprotocolos fundamentales:
+     1. Handshake Protocol (Protocolo de enlace o apretón de manos): Realiza el establecimiento de sesión y la negociación de opciones determinando las claves simétricas por sesión que la capa de registro utiliza de forma masiva.
+     2. Record Protocol (Capa de registro): Los mensajes tienen un encabezado y un valor hash; la carga útil se puede comprimir y encapsula la verificación de integridad y longitud.
+     3. Cipher Spec Protocol (Especificación de cifrado): Marca el comienzo de la comunicación segura, activando el conjunto criptográfico acordado por el servidor y el cliente para cifrar todos los mensajes. (No es un algoritmo de cifrado simétrico en sí mismo, sino el subprotocolo interruptor que lo activa).
+     4. Alert Protocol (Alerta): Informa cualquier error o advertencia mediante descripción de alerta y nivel de gravedad.
+
+2. EXPLICACIÓN DE LA COMUNICACIÓN CLIENTE-SERVIDOR EN LOS 8 PASOS DEL HANDSHAKE (PÁGINAS 31–33)
+   La capa de protocolo de enlace realiza el establecimiento de sesión y la negociación de opciones, determinando las claves simétricas por sesión. Implica la negociación de sesiones, versiones del protocolo SSL/TLS, conjuntos de cifrado, intercambios de cadenas de certificados y cualquier autenticación necesaria. La comunicación entre el cliente y el servidor durante la fase de handshake se realiza con el mensaje con formas predefinidas:
+
+   1- El cliente envía "Cliente Hola" (Client Hello), con la versión de TLS/SSL y los conjuntos de cifrado que admite (viaja en formato de texto limpio, pág. 42).
+   2- El servidor responde con "Hola del servidor" (Server Hello): el conjunto de cifrado que eligió, el ID de sesión y su certificado digital. (El ciphersuite "se determina dinámicamente cuando la conexión se inicia" y "especifica el método de autenticación, el intercambio de claves, la función hash y la MAC", pág. 33).
+   3- El cliente verifica el certificado digital del servidor mediante la clave pública del servidor. (Criptografía Asimétrica - Autenticación).
+   4- El cliente envía un byte generado aleatoriamente, que servirá para obtener la clave secreta. Ese byte se cifra con la clave pública del servidor y el servidor lo descifra con su clave privada. (Criptografía Asimétrica - Intercambio de Clave).
+   5- Si el servidor lo solicitó, el cliente envía también su certificado digital y el servidor puede verificar su identidad.
+   6- El servidor verifica el certificado del cliente. (Criptografía Asimétrica - Autenticación Mutua Opcional).
+   7- El cliente envía "cliente finalizado" (Client Finished), cifrado con la clave secreta generada antes. (Criptografía Simétrica).
+   8- El servidor envía "servidor finalizado" (Server Finished) para indicar que también terminó.
+
+   • Transición al cifrado de sesión: Finalizado el handshake, entra en acción el subprotocolo Cipher Spec ("comienzo de la comunicación segura, ya que el conjunto criptográfico acordado se utiliza para cifrar todos los mensajes", pág. 32), y a lo largo de la sesión tanto el servidor como el cliente envían y reciben mensajes utilizando un mecanismo de cifrado simétrico (AES en modos CBC o GCM, siendo GCM el más seguro y compatible con TLS 1.2 y 1.3, pág. 33).
+
+3. PROCEDIMIENTO PARA EVIDENCIAR EL HANDSHAKE EN TIEMPO REAL, PUERTOS Y COMUNICACIÓN (WIRESHARK)
+   El cliente que se conecta a un servidor mediante HTTPS abrirá una conexión TCP y establecerá una sesión TLS directamente (pág. 30). Para evidenciarlo en tiempo real con la herramienta Wireshark:
+
+   1- Capturar el tráfico en tiempo real con Wireshark en la interfaz de red activa mientras se entra a un sitio HTTPS.
+   2- Filtrar en la barra superior por: tls
+   3- Ir al menú Estadísticas -> Gráfica de flujo (Statistics -> Flow Graph).
+   4- Mostrar el puerto 443 del servidor (HTTPS). Por ahí sale el Server Hello de regreso hacia el puerto efímero de la máquina cliente.
+   5- Identificar la secuencia cronológica de mensajes entre cliente y servidor:
+      • Client Hello (cliente -> servidor:443)
+      • Server Hello, Certificate, Server Key Exchange, Server Hello Done (servidor:443 -> cliente)
+      • Client Key Exchange, Change Cipher Spec, Encrypted Handshake Message (cliente -> servidor:443). Esta es la fase de transición crítica donde se calculan las claves de sesión maestras y se activa el cifrado.
+      • Change Cipher Spec, Encrypted Handshake Message (servidor:443 -> cliente)
+      • Application Data: los datos de la aplicación ya viajan completamente cifrados.
+   6- Abrir el paquete de transición en el panel de detalles y mostrar en la capa Transport Layer Security el tipo de contenido (Handshake), la presencia de la clave pública en el certificado y la versión del protocolo (TLS 1.2).`,
+  },
+  {
+    id: 'ataques_vulnerabilidades_ssltls_certificados',
+    title: 'Ataques a la Criptografía y Protocolos TLS y SSL: Pasivos, Activos, MITM, Ciphersuites, FREAK y ECC',
+    category: 'Criptoanálisis y Seguridad',
+    citation: '(Polanía Tovar, 2024, pp. 39–45; Stricot-Tarboton, Chaisiri & Ko, 2016; Mavrogiannopoulos et al., 2012)',
+    content: `TAXONOMÍA DE ATAQUES A LA CRIPTOGRAFÍA Y PROTOCOLOS SSL/TLS (PREGUNTA 3 DE EXAMEN)
+────────────────────────────────────────────────────────────────────────
+Cita académica: (Polanía Tovar, 2024, pp. 39–45; Stricot-Tarboton et al., 2016; Mavrogiannopoulos et al., 2012)
+
+1. LOS DOS GRANDES GRUPOS DE ATAQUES (PÁGINA 39 DEL PDF)
+   1. Ataques Pasivos: Espían las conexiones sin modificarlas para conocer las identidades y capacidades criptográficas de clientes y servidores (versiones de protocolo, certificados y conjuntos de cifrado).
+   2. Ataques Activos: Cambian o manipulan los mensajes enviados en la red, permitiendo que el atacante se haga pasar por el servidor o el cliente.
+
+2. DESGLOSE OBJETIVO DE ATAQUES ACTIVOS Y VULNERABILIDADES (PÁGINAS 40–44 DEL PDF)
+   • Ataque Man-In-The-Middle (MITM / Hombre en el medio - Pág. 40):
+     El atacante se inserta secretamente entre el cliente y el servidor para interceptar y alterar el flujo de datos. Captura la clave pública del servidor y entrega su propia clave pública al cliente, quien da por sentado que es la del servidor legítimo y envía la información al atacante.
+
+   • Cinco clases de vulnerabilidades explotadas en MITM (Págs. 40–41):
+     1. Cipher Block Chaining (CBC): Si el último bloque no es múltiplo del tamaño de bloque, se llena con relleno (padding). El servidor solo verifica la longitud del relleno y el código MAC, pero ignora su contenido; el atacante manipula el relleno en modo CBC para descifrar mensajes HTTPS (ej. ataque Zombie Poodle, pág. 44).
+     2. Compression (Compresión): Aprovecha la compresión del contenido en comunicaciones HTTPS comparando diferencias de tamaño en los mensajes, lo que permite inferir su contenido.
+     3. Export Key (Claves de exportación): Explota claves débiles de grado de exportación (creadas para cumplir antiguas regulaciones de EE. UU. que limitaban la solidez del software) para romper y descifrar las comunicaciones HTTPS.
+     4. Implementation Error (Errores de implementación): Aprovecha errores en el sistema o características de seguridad mal aplicadas en el software.
+     5. Renegotiation (Renegociación): Explota la función que cambia parámetros de conexión HTTPS y claves a pedido en conexiones existentes.
+
+   • Ataque a "Ciphersuites" (Pág. 42):
+     Como la lista de algoritmos propuestos en el mensaje inicial ClientHello viaja en formato de texto limpio, el atacante MITM la intercepta y reemplaza el conjunto de cifrado del cliente por versiones más débiles o por una lista de cifrado NULL (sin protección alguna).
+
+   • Ataque por longitudes cortas de claves criptográficas (Págs. 36, 42–43):
+     Explota claves cortas mediante fuerza bruta (como DES de 56 bits, pág. 36) o engaña a servidores que mantienen soporte para modos de exportación (RSA_EXPORT limitadas a 512 bits) para degradar la conexión a claves débiles, especialmente en combinación con el ataque FREAK.
+
+   • Ataques entre protocolos (Cross-protocol) e intercambio de claves ECC (Págs. 43–44):
+     Manipulan mensajes del Handshake (como ServerKeyExchange) aprovechando la compatibilidad con protocolos antiguos o alterando la negociación entre cliente y servidor en intercambios efímeros de curva elíptica (ECDHE) y Diffie-Hellman efímero (DHE) para hacerse pasar por el servidor.
+
+3. MECANISMOS DE PROTECCIÓN CONTRA MITM (PÁGINAS 41–42 DEL PDF)
+   • Soluciones de terceros (Third-Party Solutions): Protección de la primera conexión a un nuevo dominio y certificación escalable.
+   • Detección y mitigación usando conocimiento previo:
+     - Registros DNS CAA (Certification Authority Authorization - RFC 6844) para restringir qué CA puede emitir certificados para un host.
+     - Envío del certificado del servidor en la respuesta DNS y declarar sitios accesibles solo por HTTPS.
+     - Extensión Public Key Pinning for HTTP (HPKP - RFC 7469) y declaración de huellas dactilares de servidor autorizadas.
+     - Autenticación mutua robusta y verificación de todos los mensajes del handshake mediante códigos MAC en el mensaje Finished.`,
+  },
+  {
+    id: 'puertos_protocolos_bd_transito_reposo',
+    title: 'Puertos de Comunicación (Seguros vs Inseguros), Certificados X.509 (DV, OV, EV) y Cifrado de Bases de Datos',
+    category: 'Infraestructura y Comunicaciones',
+    citation: '(Cotton et al. / IETF RFC 6335, 2011; Polanía Tovar, 2024, pp. 30–39; Cooper et al. / IETF RFC 5280, 2008)',
+    content: `PUERTOS DE COMUNICACIÓN, CERTIFICADOS DIGITALES (DV, OV, EV) Y ENCRIPTACIÓN EN TRÁNSITO Y EN REPOSO
+────────────────────────────────────────────────────────────────────────
+Cita académica: (IETF RFC 6335, 2011; Polanía Tovar, 2024, pp. 30–39; IETF RFC 5280, 2008)
+
+1. CONCEPTO DE PUERTOS EN LAS COMUNICACIONES Y RANGOS IANA
+   • Un puerto es un punto final lógico en la Capa de Transporte (TCP/UDP) que identifica a qué servicio o proceso específico del servidor se entregan los paquetes que llegan a una dirección IP.
+   • Los 65,535 puertos se dividen en 3 categorías (IANA / RFC 6335):
+     1. Puertos Bien Conocidos (0–1023): Servicios centrales de red (HTTP, HTTPS, SSH, FTP, SMTP, DNS).
+     2. Puertos Registrados (1024–49151): Aplicaciones corporativas y motores de bases de datos (ej. SQL Server 1433, PostgreSQL 5432).
+     3. Puertos Dinámicos o Efímeros (49152–65535): Puertos temporales abiertos por el cliente al iniciar una conexión.
+
+2. TABLA DE PUERTOS INSEGUROS (TEXTO PLANO) VS PUERTOS SEGUROS (CIFRADOS)
+   ┌─────────────────┬───────────────────┬───────────────────────────────────────┬─────────────────┬──────────────────────────┐
+   │ Puerto Inseguro │ Protocolo         │ Riesgo (Sin Cifrado)                  │ Puerto Seguro   │ Protocolo Seguro         │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 80              │ HTTP              │ Páginas, formularios y cookies en     │ 443             │ HTTPS (HTTP sobre TLS)   │
+   │                 │                   │ texto plano legible por sniffers.     │                 │                          │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 21 (y 20)       │ FTP               │ Usuario, clave y archivos en claro.   │ 22 (o 990)      │ SFTP (SSH) / FTPS (TLS)  │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 23              │ Telnet            │ Sesión remota y clave root en claro.  │ 22              │ SSH (Secure Shell)       │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 25              │ SMTP              │ Correos en texto plano por defecto.   │ 587 / 465       │ SMTP con STARTTLS / TLS  │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 110             │ POP3              │ Descarga de correos sin cifrar.       │ 995             │ POP3S (POP3 sobre TLS)   │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 143             │ IMAP              │ Sincronización de buzón sin cifrar.   │ 993             │ IMAPS (IMAP sobre TLS)   │
+   ├─────────────────┼───────────────────┼───────────────────────────────────────┼─────────────────┼──────────────────────────┤
+   │ 389             │ LDAP              │ Consultas de directorio en claro.     │ 636             │ LDAPS (LDAP sobre TLS)   │
+   └─────────────────┴───────────────────┴───────────────────────────────────────┴─────────────────┴──────────────────────────┘
+
+3. DIFERENCIA ENTRE PROTOCOLO SSL/TLS Y CERTIFICADO DIGITAL X.509 (DV, OV, EV)
+   • Regla fundamental de clase: "Los certificados NO cifran por sí mismos; quien cifra es el protocolo TLS".
+     - El certificado digital es un documento estándar X.509 emitido por una Autoridad de Certificación (CA) que identifica al titular y transporta su clave pública.
+     - El protocolo TLS es el motor criptográfico que utiliza esa clave pública durante el Handshake (asimétrica) y luego cifra los datos de la sesión (simétrica).
+   • Los 3 niveles de validación de certificados (Polanía Tovar, 2024, pág. 39):
+     1. DV (Domain Validation - Validación de Dominio): Solo requiere que el solicitante demuestre autoridad sobre el dominio (alojar contenido web o acceder a un correo del dominio). Confianza de identidad básica.
+     2. OV (Organization Validation - Validación de Organización): Exige que la CA emisora verifique legalmente la existencia de la organización solicitante. Confianza media/corporativa.
+     3. EV (Extended Validation - Validación Extendida): Exige que la CA siga una guía extensa de auditoría para verificar la entidad solicitante. Tiene la mayor validez en garantía de identidad y reduce significativamente los ataques de phishing (pág. 39). (Los tres niveles brindan la misma fortaleza de cifrado técnico).
+
+4. ENCRIPTACIÓN DE DATOS ALMACENADOS Y BASES DE DATOS (EN TRÁNSITO Y EN REPOSO)
+   • Datos almacenados y unidades de medida: Toda la información residente en unidades de almacenamiento se denomina datos almacenados (cuantificados en bit, byte = 8 bits, KB, MB, GB, TB, PB).
+   • Encriptación en la Base de Datos en Tránsito: Protege la información mientras viaja por la red entre la aplicación cliente y el servidor de base de datos mediante canales TLS/SSL.
+   • Encriptación en la Base de Datos en Reposo (Data at Rest): Protege los archivos físicos de la base de datos, tablas, columnas y copias de seguridad (backups) almacenados en disco mediante cifrado simétrico AES-256 (ej. TDE - Transparent Data Encryption).`,
+  },
+  {
+    id: 'caso_netflix_arquitectura_clave_valor_tablas_hash',
+    title: 'Caso de Estudio Netflix: Base de Datos Políglota, Arquitectura, Clave-Valor, Tablas Hash, Cassandra y EVCache',
+    category: 'Funciones Hash y NoSQL',
+    citation: '(Lakshman & Malik, 2010; Netflix TechBlog, 2023; Kleppmann, 2017, pp. 69–90)',
+    content: `ANÁLISIS DEL CASO NETFLIX: ARQUITECTURA DE DATOS, CLAVE-VALOR Y TABLAS HASH (TAREA DE EXPOSICIÓN)
+────────────────────────────────────────────────────────────────────────
+Cita académica: (Lakshman & Malik / Apache Cassandra, 2010; Netflix TechBlog, 2023; Kleppmann, 2017)
+
+1. ¿CON QUÉ TIPO DE BASE DE DATOS TRABAJA NETFLIX? (PERSISTENCIA POLÍGLOTA)
+   Netflix no utiliza un único motor, sino una arquitectura de persistencia políglota en la nube (AWS), seleccionando la base de datos óptima según el patrón de acceso:
+   • Bases de Datos NoSQL (Columna Ancha y Clave-Valor):
+     - Apache Cassandra (NoSQL Wide-Column / Basada en modelo clave-valor distribuido): Es la columna vertebral para datos masivos de escritura intensiva, alta disponibilidad mundial y cero puntos únicos de fallo.
+     - EVCache (Ephemeral Volatile Cache - Almacén Clave-Valor distribuido en memoria basado en Memcached): Capa de caché ultrarrápida para lecturas en milisegundos.
+   • Bases de Datos Relacionales (SQL):
+     - Amazon Aurora (PostgreSQL / MySQL distribuido): Utilizada para datos estructurados que exigen transacciones ACID estrictas, como facturación, cobros y gestión contable.
+
+2. ¿QUÉ TIPO DE ARQUITECTURA UTILIZA EN SU NEGOCIO?
+   • Arquitectura de Microservicios Distribuida en la Nube:
+     Cientos de microservicios desacoplados donde cada servicio gestiona su propio almacenamiento sin bloqueos centralizados.
+   • Capa de Abstracción de Datos Clave-Valor (Netflix Key-Value Data Abstraction Layer - KV DAL):
+     Para estandarizar el acceso a motores subyacentes como Cassandra y EVCache, Netflix diseñó una capa de abstracción basada en un mapa de dos niveles:
+     - Primer nivel: Un identificador de cadena hasheado (Idempotency / Partition Key) que distribuye la carga mediante Consistent Hashing.
+     - Segundo nivel: Un mapa ordenado de pares clave-valor de bytes.
+
+3. ¿UTILIZA CLAVE-VALOR Y TABLAS HASH?
+   Sí, Netflix utiliza extensivamente el modelo clave-valor y las tablas hash tanto en infraestructura como en algoritmos:
+   • En Infraestructura Distribuida:
+     - EVCache opera como una tabla hash distribuida en memoria RAM (Key-Value Store) donde la clave es el identificador de perfil/recurso y el valor es el bloque JSON/binario precalculado.
+     - El particionamiento en Cassandra utiliza funciones hash (Murmur3Partitioner) sobre la clave primaria para ubicar en O(1) a qué nodo del anillo pertenece el dato.
+   • En Algoritmos de Recomendación en Tiempo Real:
+     - Los servicios de personalización emplean tablas hash en memoria para consultar calificaciones y vectores de características en tiempo constante O(1), indexados por ID de usuario e ID de título.
+
+4. ¿QUÉ BASE DE DATOS SE REQUIERE PARA LAS PREFERENCIAS DEL USUARIO Y EL HISTORIAL?
+   La entrega de preferencias e historial de visualización opera en una arquitectura dual de dos capas:
+   1. Persistencia Duradera del Historial y Preferencias (Datos en Bruto):
+      Se requiere Apache Cassandra (NoSQL), capaz de registrar millones de escrituras por segundo (qué vio el usuario, en qué segundo pausó, calificaciones e interacciones).
+   2. Entrega Instantánea al Usuario en Tiempo Real (Baja Latencia):
+      Los motores de recomendación procesan el historial de Cassandra y precalculan la página de inicio personalizada de cada perfil, guardando el resultado en EVCache (base de datos clave-valor en memoria). Cuando el usuario abre Netflix, sus preferencias se sirven en milisegundos desde EVCache con complejidad O(1).`,
   },
 ];

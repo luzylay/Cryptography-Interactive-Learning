@@ -9,7 +9,6 @@ import {
 import {
   FileSignature,
   KeyRound,
-  ShieldCheck,
   ShieldAlert,
   ArrowRight,
   AlertTriangle,
@@ -29,7 +28,7 @@ import {
 } from 'lucide-react';
 
 export const DigitalSignatureSimulator: React.FC = () => {
-  const [subTab, setSubTab] = useState<'simulator' | 'comparison' | 'dnie'>('simulator');
+  const [subTab, setSubTab] = useState<'simulator' | 'comparison' | 'dnie' | 'openssl_cli'>('simulator');
 
   // Simulator State
   const [keyPairIndex, setKeyPairIndex] = useState(0);
@@ -40,9 +39,7 @@ export const DigitalSignatureSimulator: React.FC = () => {
 
   // DNIe Interactive Explorer State
   const [dnieStep, setDnieStep] = useState<number>(1);
-  const [dnieDocName, setDnieDocName] = useState('Contrato_Laboral_Oficial_2026.pdf');
-  const [dniePin, setDniePin] = useState('482910');
-  const [isPinValid, setIsPinValid] = useState(true);
+  const [dnieDocName] = useState('Contrato_Laboral_Oficial_2026.pdf');
 
   const currentKeyPair = generateEducationalRsaKeys(keyPairIndex);
 
@@ -96,6 +93,14 @@ export const DigitalSignatureSimulator: React.FC = () => {
               }`}
             >
               DNI Electrónico (DNIe)
+            </button>
+            <button
+              onClick={() => setSubTab('openssl_cli')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                subTab === 'openssl_cli' ? 'bg-purple-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              OpenSSL CLI (Asimétrico)
             </button>
           </div>
         </div>
@@ -554,10 +559,162 @@ export const DigitalSignatureSimulator: React.FC = () => {
                     El DNIe devuelve los bytes resultantes de la firma digital 'S' junto con el certificado digital X.509 del ciudadano. El software los incrusta en el PDF conforme al estándar PAdES (PDF Advanced Electronic Signatures).
                   </p>
                   <div className="p-2.5 bg-emerald-950/40 rounded-lg border border-emerald-500/40 text-emerald-300">
-                    ¡Documento Oficialmente Firmado! Cualquier entidad o juez puede validar la firma con la clave pública del certificado X.509.
+                    Documento Oficialmente Firmado. Cualquier entidad o juez puede validar la firma con la clave pública del certificado X.509.
                   </div>
                 </div>
               )}
+            </div>
+          </GlassCard>
+        </div>
+      )}
+
+      {/* SUB-TAB 4: LABORATORIO OPENSSL CLI (PREGUNTA 4 DE EXAMEN) */}
+      {subTab === 'openssl_cli' && (
+        <div className="space-y-6">
+          <GlassCard borderGlow="purple">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Badge variant="purple">Pregunta 4 de Examen · Laboratorio OpenSSL CLI</Badge>
+                  <Badge variant="slate">The OpenSSL Project (2024) · RFC 8017</Badge>
+                </div>
+                <h3 className="text-base font-bold text-slate-100 font-mono">
+                  Proceso de Encriptación Asimétrica en OpenSSL y Desglose de Comandos
+                </h3>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Recuerda la regla fundamental del laboratorio: <strong>la clave pública cifra y la clave privada descifra</strong>. Para visualizar texto y llaves se utiliza <code>cat</code> (mientras que <code>xxd</code> es solo para volcado hexadecimal de binarios).
+                </p>
+              </div>
+            </div>
+          </GlassCard>
+
+          {/* 2 Detailed Command Breakdown Cards (Private & Public Key) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <GlassCard borderGlow="purple">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-bold font-mono uppercase text-purple-300">
+                  A) Comando para Generar la Clave Privada
+                </span>
+                <CopyButton text="openssl genrsa -out privada.pem 2048" />
+              </div>
+
+              <div className="p-3 bg-slate-950 rounded-xl border border-purple-500/40 font-mono text-xs text-amber-300 font-bold mb-3">
+                $ openssl genrsa -out privada.pem 2048
+              </div>
+
+              <div className="space-y-2 font-mono text-xs">
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-purple-400 font-bold">openssl: </span>
+                  <span className="text-slate-300">Invoca la herramienta criptográfica OpenSSL en la terminal.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-purple-400 font-bold">genrsa: </span>
+                  <span className="text-slate-300">Subcomando que indica la generación de una clave privada utilizando el algoritmo asimétrico RSA.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-purple-400 font-bold">-out privada.pem: </span>
+                  <span className="text-slate-300">Parámetro de salida (output) que especifica el nombre del archivo en formato PEM (Base64) donde se guardará la clave privada.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-purple-400 font-bold">2048: </span>
+                  <span className="text-slate-300">Longitud o tamaño de la clave en bits (estándar moderno recomendado para RSA, equivalente a 112 bits simétricos).</span>
+                </div>
+                <div className="p-2 bg-slate-900/80 rounded-lg border border-slate-800 text-emerald-300">
+                  <span className="font-bold">Visualización intermedia: </span>
+                  <code>cat privada.pem</code> (muestra en consola la llave privada generada).
+                </div>
+              </div>
+            </GlassCard>
+
+            <GlassCard borderGlow="emerald">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-bold font-mono uppercase text-emerald-300">
+                  B) Comando para Generar (Extraer) la Clave Pública
+                </span>
+                <CopyButton text="openssl rsa -in privada.pem -pubout -out publica.pem" />
+              </div>
+
+              <div className="p-3 bg-slate-950 rounded-xl border border-emerald-500/40 font-mono text-xs text-emerald-300 font-bold mb-3">
+                $ openssl rsa -in privada.pem -pubout -out publica.pem
+              </div>
+
+              <div className="space-y-2 font-mono text-xs">
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-emerald-400 font-bold">openssl: </span>
+                  <span className="text-slate-300">Invoca la herramienta OpenSSL.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-emerald-400 font-bold">rsa: </span>
+                  <span className="text-slate-300">Subcomando para procesar y gestionar claves RSA existentes.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-emerald-400 font-bold">-in privada.pem: </span>
+                  <span className="text-slate-300">Parámetro de entrada (input) que indica el archivo de la clave privada desde el cual se calculará y extraerá la clave pública.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-emerald-400 font-bold">-pubout: </span>
+                  <span className="text-slate-300">Instrucción que ordena exportar únicamente la parte pública de la llave.</span>
+                </div>
+                <div className="p-2 bg-slate-950 rounded-lg border border-slate-800">
+                  <span className="text-emerald-400 font-bold">-out publica.pem: </span>
+                  <span className="text-slate-300">Parámetro de salida (output) con el nombre del archivo donde quedará almacenada la clave pública para compartirse.</span>
+                </div>
+                <div className="p-2 bg-slate-900/80 rounded-lg border border-slate-800 text-emerald-300">
+                  <span className="font-bold">Visualización intermedia: </span>
+                  <code>cat publica.pem</code> (muestra en consola la llave pública exportada).
+                </div>
+              </div>
+            </GlassCard>
+          </div>
+
+          {/* Complete 6-Stage End-to-End Pipeline */}
+          <GlassCard>
+            <h4 className="text-xs font-bold font-mono uppercase text-slate-200 mb-3">
+              Secuencia Completa del Proceso de Encriptación y Desencriptación Asimétrica en Consola
+            </h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 font-mono text-xs">
+              {[
+                {
+                  stage: '1. Crear archivo en texto plano',
+                  cmd: 'echo "Mensaje secreto" > mensaje.txt && cat mensaje.txt',
+                  desc: 'Se crea el archivo a proteger y se visualiza su contenido legible con cat.',
+                },
+                {
+                  stage: '2. Generar clave privada RSA',
+                  cmd: 'openssl genrsa -out privada.pem 2048 && cat privada.pem',
+                  desc: 'Se genera primero la llave privada en formato PEM y se mantiene en secreto.',
+                },
+                {
+                  stage: '3. Extraer clave pública',
+                  cmd: 'openssl rsa -in privada.pem -pubout -out publica.pem && cat publica.pem',
+                  desc: 'Se extrae la clave pública desde la privada para poder compartirla.',
+                },
+                {
+                  stage: '4. Cifrar con clave pública',
+                  cmd: 'openssl pkeyutl -encrypt -pubin -inkey publica.pem -in mensaje.txt -out mensaje_cifrado.enc',
+                  desc: 'Se ejecuta -encrypt indicando -pubin y la clave pública (-inkey publica.pem).',
+                },
+                {
+                  stage: '5. Inspeccionar binario y descifrar con privada',
+                  cmd: 'openssl pkeyutl -decrypt -inkey privada.pem -in mensaje_cifrado.enc -out mensaje_descifrado.txt',
+                  desc: 'El cifrado binario puede verse en hex con xxd. Luego el receptor descifra (-decrypt) con su clave privada.',
+                },
+                {
+                  stage: '6. Visualizar texto recuperado',
+                  cmd: 'cat mensaje_descifrado.txt',
+                  desc: 'Con el comando cat se comprueba que el archivo descifrado es legible e idéntico al original.',
+                },
+              ].map((st, i) => (
+                <div key={i} className="p-3 bg-slate-950 rounded-xl border border-slate-800 flex flex-col justify-between gap-2">
+                  <div>
+                    <span className="text-purple-400 font-bold block mb-1">{st.stage}</span>
+                    <code className="text-[11px] text-amber-300 block bg-slate-900 p-2 rounded border border-slate-800 break-all">
+                      $ {st.cmd}
+                    </code>
+                  </div>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">{st.desc}</p>
+                </div>
+              ))}
             </div>
           </GlassCard>
         </div>

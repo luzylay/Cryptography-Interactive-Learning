@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 
 export const HashIntegrityLab: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'calculator' | 'table_hashing' | 'avalanche' | 'hmac'>('calculator');
+  const [activeTab, setActiveTab] = useState<'calculator' | 'table_hashing' | 'avalanche' | 'hmac' | 'netflix_case'>('calculator');
 
   // Calculator & Checksum State
   const [inputText, setInputText] = useState('La criptografía moderna garantiza la integridad.');
@@ -123,6 +123,14 @@ export const HashIntegrityLab: React.FC = () => {
               }`}
             >
               HMAC Autenticado
+            </button>
+            <button
+              onClick={() => setActiveTab('netflix_case')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                activeTab === 'netflix_case' ? 'bg-amber-500 text-slate-950 font-bold' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              Caso Netflix (Clave-Valor)
             </button>
           </div>
         </div>
@@ -222,8 +230,46 @@ export const HashIntegrityLab: React.FC = () => {
             </div>
 
             <p className="text-xs text-slate-400 mb-3">
-              Inspirado en utilidades de auditoría forense (como <em>File Checksum Utility</em>): contrasta el compendio del mensaje contra una firma o checksum esperado para certificar que el archivo o mensaje no fue alterado durante la descarga o almacenamiento.
+              Inspirado en utilidades de auditoría forense (como <em>File Checksum Utility</em> y el comando <code>openssl dgst -sha256 prueba.txt</code>): contrasta el compendio del mensaje contra una firma o checksum esperado para certificar que el archivo o mensaje no fue alterado durante la descarga, tránsito o almacenamiento.
             </p>
+
+            {/* Quick Preset for Professor's Exam Case: prueba.txt with a dot */}
+            <div className="p-3 mb-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs">
+              <div>
+                <span className="font-bold text-amber-300 block">
+                  Casuística de Examen del Profesor: Archivo prueba.txt con un punto (.) al final
+                </span>
+                <span className="text-[11px] text-slate-300">
+                  Simula cómo agregar un solo punto al contenido altera completamente el hash SHA-256 (de 845b... a 3f7...) al verificar con <code>openssl dgst -sha256 prueba.txt</code>.
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <button
+                  onClick={() => {
+                    const orig = 'Mensaje interno de prueba';
+                    const origSha = calculateAllHashes(orig).find(h => h.algorithm === 'SHA-256')?.digestHex || '';
+                    setVerifyAlgo('SHA-256');
+                    setExpectedChecksum(origSha);
+                    setInputText('Mensaje interno de prueba.');
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-colors"
+                >
+                  Simular Alteración con Punto (.)
+                </button>
+                <button
+                  onClick={() => {
+                    const orig = 'Mensaje interno de prueba';
+                    const origSha = calculateAllHashes(orig).find(h => h.algorithm === 'SHA-256')?.digestHex || '';
+                    setVerifyAlgo('SHA-256');
+                    setExpectedChecksum(origSha);
+                    setInputText(orig);
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors"
+                >
+                  Restaurar Íntegro
+                </button>
+              </div>
+            </div>
 
             <div className="space-y-3">
               <div>
@@ -807,6 +853,102 @@ export const HashIntegrityLab: React.FC = () => {
               Si un atacante altera cualquier carácter del mensaje o no posee la clave exacta, el receptor obtendrá un HMAC divergente y descartará el paquete de inmediato.
             </p>
           </GlassCard>
+        </div>
+      )}
+
+      {/* TAB 5: CASO NETFLIX (PERSISTENCIA POLÍGLOTA, CLAVE-VALOR Y TABLAS HASH) */}
+      {activeTab === 'netflix_case' && (
+        <div className="space-y-6">
+          <GlassCard borderGlow="amber">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Badge variant="amber">Caso de Estudio de Clase · Arquitectura de Datos</Badge>
+                  <Badge variant="slate">Lakshman & Malik (2010) · Netflix TechBlog (2023)</Badge>
+                </div>
+                <h3 className="text-base font-bold text-slate-100 font-mono">
+                  Análisis del Caso Netflix: Bases de Datos, Arquitectura, Clave-Valor y Tablas Hash
+                </h3>
+              </div>
+              <Badge variant="emerald">Acceso O(1) en Tiempo Real</Badge>
+            </div>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Las funciones hash no solo garantizan la integridad en redes y archivos, sino que constituyen el motor matemático de las <strong>tablas hash</strong> y de las bases de datos no relacionales (<strong>NoSQL Clave-Valor</strong>) para búsquedas en tiempo real.
+            </p>
+          </GlassCard>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+            <GlassCard borderGlow="amber">
+              <span className="text-amber-400 font-bold uppercase block mb-2">
+                1. ¿Con qué tipo de base de datos trabaja Netflix?
+              </span>
+              <p className="text-slate-300 mb-2 leading-relaxed">
+                Utiliza un enfoque de <strong>persistencia políglota</strong> (elige la tecnología según el caso de uso):
+              </p>
+              <ul className="space-y-1.5 text-slate-400">
+                <li>
+                  <strong className="text-slate-200">Apache Cassandra (NoSQL Columna Ancha / Clave-Valor distribuido):</strong> Columna vertebral para escritura masiva, alta disponibilidad y escalabilidad horizontal sin puntos únicos de fallo.
+                </li>
+                <li>
+                  <strong className="text-slate-200">EVCache (Clave-Valor distribuido en memoria basado en Memcached):</strong> Caché en RAM para lecturas frecuentes con latencia de pocos milisegundos.
+                </li>
+                <li>
+                  <strong className="text-slate-200">Amazon Aurora (Relacional SQL):</strong> Para datos transaccionales con consistencia ACID estricta (facturación y pagos).
+                </li>
+              </ul>
+            </GlassCard>
+
+            <GlassCard borderGlow="sky">
+              <span className="text-sky-400 font-bold uppercase block mb-2">
+                2. ¿Qué tipo de arquitectura utiliza en su negocio?
+              </span>
+              <ul className="space-y-2 text-slate-300 leading-relaxed">
+                <li>
+                  <strong className="text-sky-300">Arquitectura de Microservicios en la Nube (AWS):</strong> Cientos de servicios desacoplados donde cada microservicio administra su propio almacén de datos.
+                </li>
+                <li>
+                  <strong className="text-sky-300">Capa de Abstracción de Datos Clave-Valor (KV DAL):</strong> Netflix estandariza el acceso a bases como Cassandra mediante un modelo de mapa de dos niveles:
+                  <div className="mt-1 p-2 bg-slate-950 rounded border border-slate-800 text-[11px] text-slate-400">
+                    <div>Nivel 1: Un ID de cadena hasheado (clave primaria de partición).</div>
+                    <div>Nivel 2: Un mapa ordenado de pares clave-valor de bytes.</div>
+                  </div>
+                </li>
+              </ul>
+            </GlassCard>
+
+            <GlassCard borderGlow="emerald">
+              <span className="text-emerald-400 font-bold uppercase block mb-2">
+                3. ¿Cómo utiliza clave-valor y tablas hash?
+              </span>
+              <ul className="space-y-2 text-slate-300 leading-relaxed">
+                <li>
+                  <strong className="text-emerald-300">A nivel de infraestructura (Almacenamiento):</strong> EVCache es un almacén clave-valor puro en memoria; y Cassandra usa <em>Consistent Hashing</em> (Murmur3) sobre la clave primaria para localizar en tiempo constante O(1) qué nodo del clúster guarda el registro.
+                </li>
+                <li>
+                  <strong className="text-emerald-300">A nivel algorítmico (Recomendación):</strong> Utiliza tablas hash en memoria para consultar calificaciones y vectores de usuario/película con complejidad O(1).
+                </li>
+              </ul>
+            </GlassCard>
+
+            <GlassCard borderGlow="purple">
+              <span className="text-purple-400 font-bold uppercase block mb-2">
+                4. ¿Qué base de datos requiere para preferencias e historial del usuario?
+              </span>
+              <p className="text-slate-300 mb-2 leading-relaxed">
+                Opera mediante una arquitectura dual de dos capas:
+              </p>
+              <div className="space-y-2 text-slate-400">
+                <div className="p-2 bg-slate-950 rounded border border-slate-800">
+                  <strong className="text-amber-300 block">Capa 1 - Persistencia Duradera (Apache Cassandra):</strong>
+                  Almacena en bruto el historial de visualización, pausas, búsquedas e interacciones de cientos de millones de perfiles.
+                </div>
+                <div className="p-2 bg-slate-950 rounded border border-slate-800">
+                  <strong className="text-emerald-300 block">Capa 2 - Entrega en Tiempo Real (EVCache Clave-Valor):</strong>
+                  Los algoritmos precalculan la página de inicio personalizada de cada usuario y la guardan en EVCache para servirla en milisegundos al abrir la aplicación.
+                </div>
+              </div>
+            </GlassCard>
+          </div>
         </div>
       )}
     </div>

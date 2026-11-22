@@ -5,7 +5,6 @@ import { CopyButton } from '../common/CopyButton';
 import {
   aes128EncryptBlockWithTrace,
   textTo16Bytes,
-  hexToBytes,
   AesMatrix4x4,
   matrixToHex,
   aesEncryptEcb,
@@ -14,19 +13,10 @@ import {
 import {
   desEncryptBlockWithTrace,
   textTo64BitBin,
-  hexToBin,
   tripleDesEncrypt,
 } from '../../crypto/ciphers/des';
 import {
   ShieldCheck,
-  Grid,
-  Layers,
-  ArrowRight,
-  Shuffle,
-  Lock,
-  Unlock,
-  Eye,
-  Info,
   Sliders,
 } from 'lucide-react';
 
@@ -46,7 +36,7 @@ export const BlockCipherVisualizer: React.FC = () => {
 
   // Modes State (ECB vs CBC)
   const [modeRepeatText, setModeRepeatText] = useState('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'); // 2 identical blocks
-  const [modeKey, setModeKey] = useState('LLAVEDEBLOQUE128');
+  const [modeKey] = useState('LLAVEDEBLOQUE128');
   const [modeIv, setModeIv] = useState('VECTORINICIAL128');
 
   // Compute AES Trace

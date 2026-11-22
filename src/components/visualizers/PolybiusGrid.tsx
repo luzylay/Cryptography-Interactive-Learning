@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { processPolybius, buildPolybiusSquare, POLYBIUS_DEFAULT_ALPHA } from '../../crypto/ciphers/polybius';
-import { Grid3X3, Flame, Key, Sparkles, Copy, Check, ArrowRight, BookOpen, ShieldCheck } from 'lucide-react';
+import { processPolybius, buildPolybiusSquare } from '../../crypto/ciphers/polybius';
+import { Grid3X3, Flame, Key, Copy, Check, ArrowRight, BookOpen } from 'lucide-react';
 
 export const PolybiusGrid: React.FC = () => {
   const [keyword, setKeyword] = useState<string>('');

@@ -19,7 +19,13 @@ import {
   Cpu,
   Terminal,
   Network,
-  RotateCw
+  RotateCw,
+  Globe,
+  FileSignature,
+  AlertTriangle,
+  Compass,
+  ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import {
   KNOWLEDGE_BASE_QA,
@@ -28,12 +34,13 @@ import {
   QAItem,
 } from '../../crypto/knowledgeBase';
 import { APA_REFERENCES, ENCYCLOPEDIA_ARTICLES, ApaReference } from '../../data/encyclopedia.data';
-import { MainTabType } from '../../types';
+import { MainTabType, CipherToolId } from '../../types';
 import { Badge, GlassCard, CopyButton, SearchBar } from '../common';
 import { useClipboard } from '../../hooks';
 
 interface EncyclopediaTabProps {
   onNavigateTab?: (tab: MainTabType) => void;
+  onNavigateToLabTool?: (toolId: CipherToolId) => void;
 }
 
 interface QuickTopic {
@@ -43,11 +50,97 @@ interface QuickTopic {
   category: QACategory;
   qaId: string;
   articleId: string;
+  labToolId: CipherToolId;
   icon: React.ComponentType<{ className?: string }>;
   tag: string;
+  isExamOfficial?: boolean;
 }
 
+const OFFICIAL_EXAM_QUESTIONS: QuickTopic[] = [
+  {
+    id: 'examen_p1_handshake_wireshark',
+    title: 'Pregunta 1: Handshake (8 Pasos) & Wireshark 443',
+    subtitle: 'Asimetría vs Simetría, Cipher Spec y Flow Graph TLS 1.2',
+    category: 'cifrado_moderno',
+    qaId: 'qa-examen-p1-handshake-8-pasos-wireshark',
+    articleId: 'protocolo_handshake_8_pasos_wireshark',
+    labToolId: 'tls',
+    icon: Globe,
+    tag: 'Pregunta 1 Examen',
+    isExamOfficial: true,
+  },
+  {
+    id: 'examen_p2_firma_claves_asimetricas',
+    title: 'Pregunta 2: Firma Digital & Claves Asimétricas',
+    subtitle: 'Autenticidad, Integridad, MAC/DSA y Pública cifra / Privada descifra',
+    category: 'asimetrico',
+    qaId: 'qa-examen-p2-firma-digital-claves-asimetricas',
+    articleId: 'digital_signatures_pki',
+    labToolId: 'firma',
+    icon: FileSignature,
+    tag: 'Pregunta 2 Examen',
+    isExamOfficial: true,
+  },
+  {
+    id: 'examen_p3_ataques_ssltls',
+    title: 'Pregunta 3: Ataques a Protocolos TLS y SSL',
+    subtitle: 'Pasivos y Activos: MITM, 5 clases (CBC/Compression/Export), Ciphersuites y FREAK',
+    category: 'cifrado_moderno',
+    qaId: 'qa-examen-p3-ataques-tls-ssl-pasivos-activos',
+    articleId: 'ataques_vulnerabilidades_ssltls_certificados',
+    labToolId: 'tls',
+    icon: AlertTriangle,
+    tag: 'Pregunta 3 Examen',
+    isExamOfficial: true,
+  },
+  {
+    id: 'examen_p4_openssl_asimetrico',
+    title: 'Pregunta 4: Proceso Asimétrico & Comandos OpenSSL',
+    subtitle: 'genrsa 2048, rsa -pubout, pkeyutl -encrypt/-decrypt y cat vs xxd',
+    category: 'herramientas_lab',
+    qaId: 'qa-examen-p4-openssl-proceso-comandos-asimetrico',
+    articleId: 'laboratorio_openssl_cyberchef',
+    labToolId: 'firma',
+    icon: Terminal,
+    tag: 'Pregunta 4 Examen',
+    isExamOfficial: true,
+  },
+];
+
 const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
+  {
+    id: 'casuistica_prueba_txt',
+    title: 'Casuística OpenSSL: prueba.txt (.)',
+    subtitle: 'openssl dgst -sha256 y Efecto Avalancha (845b -> 3f7)',
+    category: 'herramientas_lab',
+    qaId: 'qa-casuistica-integridad-openssl-prueba-txt',
+    articleId: 'laboratorio_openssl_cyberchef',
+    labToolId: 'hashes',
+    icon: Terminal,
+    tag: 'prueba.txt',
+  },
+  {
+    id: 'caso_netflix_nosql',
+    title: 'Caso Netflix: Clave-Valor & Tablas Hash',
+    subtitle: 'Persistencia políglota, Cassandra, EVCache y KV DAL',
+    category: 'hashes',
+    qaId: 'qa-caso-netflix-arquitectura-bd-clave-valor-tablas-hash',
+    articleId: 'caso_netflix_arquitectura_clave_valor_tablas_hash',
+    labToolId: 'hashes',
+    icon: Database,
+    tag: 'Caso Netflix',
+  },
+  {
+    id: 'puertos_certificados_dv_ov_ev',
+    title: 'Puertos (80 vs 443) y Certificados DV/OV/EV',
+    subtitle: 'Puertos seguros/inseguros, SSL vs TLS y BD en tránsito/reposo',
+    category: 'cifrado_moderno',
+    qaId: 'qa-puertos-seguros-inseguros-ssl-vs-tls-certificados',
+    articleId: 'puertos_protocolos_bd_transito_reposo',
+    labToolId: 'tls',
+    icon: Network,
+    tag: 'Puerto 443',
+  },
   {
     id: 'simetrico_clave_secreta',
     title: 'Criptografía Simétrica',
@@ -55,6 +148,7 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'simetrico',
     qaId: 'qa-simetrico-clave-secreta',
     articleId: 'cripto_simetrica_des_3des_aes',
+    labToolId: 'bloques',
     icon: Key,
     tag: 'Criptografía Simétrica',
   },
@@ -65,6 +159,7 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'asimetrico',
     qaId: 'qa-diferencia-simetrica-asimetrica',
     articleId: 'cripto_asimetrica_cleopatra_hibrido',
+    labToolId: 'firma',
     icon: Shield,
     tag: 'Simétrica vs Asimétrica',
   },
@@ -75,18 +170,9 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'simetrico',
     qaId: 'qa-algoritmos-simetricos-aes',
     articleId: 'cripto_simetrica_des_3des_aes',
+    labToolId: 'bloques',
     icon: Layers,
     tag: 'AES',
-  },
-  {
-    id: 'ventajas_desventajas',
-    title: 'Ventajas: AES, DES y 3DES',
-    subtitle: 'Comparativa de rendimiento y Sweet32',
-    category: 'simetrico',
-    qaId: 'qa-ventajas-desventajas-aes-des-3des',
-    articleId: 'cripto_simetrica_des_3des_aes',
-    icon: Layers,
-    tag: 'Comparativa',
   },
   {
     id: 'fuerza_bruta',
@@ -95,6 +181,7 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'fuerza_bruta',
     qaId: 'qa-ataque-fuerza-bruta-longitud',
     articleId: 'fuerza_bruta_espacio_claves',
+    labToolId: 'bloques',
     icon: RotateCw,
     tag: 'Fuerza Bruta',
   },
@@ -105,26 +192,18 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'asimetrico',
     qaId: 'qa-criptografia-asimetrica-cleopatra',
     articleId: 'cripto_asimetrica_cleopatra_hibrido',
+    labToolId: 'firma',
     icon: Key,
     tag: 'Cleopatra',
   },
   {
-    id: 'repaso_aes_rsa',
-    title: 'Repaso: AES vs RSA',
-    subtitle: 'Simétrico recomendado vs asimétrico',
-    category: 'asimetrico',
-    qaId: 'qa-repaso-simetrica-asimetrica',
-    articleId: 'cripto_asimetrica_cleopatra_hibrido',
-    icon: Shield,
-    tag: 'Repaso',
-  },
-  {
     id: 'openssl_cyberchef',
-    title: 'OpenSSL & CyberChef',
-    subtitle: 'AES-256-CBC, RSA-OAEP e Híbrido',
+    title: 'OpenSSL & CyberChef Híbrido',
+    subtitle: 'AES-256-CBC, RSA-OAEP y SHA-256',
     category: 'herramientas_lab',
     qaId: 'qa-exposiciones-openssl-cyberchef-hibrido',
     articleId: 'laboratorio_openssl_cyberchef',
+    labToolId: 'firma',
     icon: Terminal,
     tag: 'OpenSSL',
   },
@@ -135,6 +214,7 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'distribuidos_dnie',
     qaId: 'qa-comunicaciones-sistemas-distribuidos-rpc',
     articleId: 'sistemas_distribuidos_rpc_dnie',
+    labToolId: 'firma',
     icon: Network,
     tag: 'RPC',
   },
@@ -145,6 +225,7 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'distribuidos_dnie',
     qaId: 'qa-dnie-chip-biometria-firmapdf',
     articleId: 'sistemas_distribuidos_rpc_dnie',
+    labToolId: 'firma',
     icon: Cpu,
     tag: 'DNI electrónico',
   },
@@ -155,14 +236,18 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     category: 'hashes',
     qaId: 'qa-hash-definicion-propiedades-colisiones',
     articleId: 'funciones_hash_tablas_nosql',
+    labToolId: 'hashes',
     icon: Database,
     tag: 'Funciones Hash',
   },
 ];
 
-export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab }) => {
+export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
+  onNavigateTab,
+  onNavigateToLabTool,
+}) => {
   const [activeTab, setActiveTab] = useState<'qa' | 'articles' | 'bibliography'>('qa');
-  const [activeArticle, setActiveArticle] = useState<string>('cripto_simetrica_des_3des_aes');
+  const [activeArticle, setActiveArticle] = useState<string>('protocolo_handshake_8_pasos_wireshark');
   const [selectedQACategory, setSelectedQACategory] = useState<QACategory>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [articleSearch, setArticleSearch] = useState<string>('');
@@ -192,13 +277,18 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
     setSelectedQACategory(topic.category);
     setSearchQuery(topic.tag);
     setActiveArticle(topic.articleId);
+    setActiveTab('qa');
 
-    // Expand the matching QA card
     setExpandedQAIds(prev => {
       const next = new Set(prev);
       next.add(topic.qaId);
       return next;
     });
+  };
+
+  const handleOpenArticleDirect = (articleId: string) => {
+    setActiveArticle(articleId);
+    setActiveTab('articles');
   };
 
   const handleClearFilters = () => {
@@ -208,7 +298,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
   };
 
   const handleCopyQA = (item: QAItem) => {
-    const text = `PREGUNTA: ${item.question}\n\nRESUMEN:\n${item.shortSummary}\n\nDESARROLLO DETALLADO:\n${item.detailedContent.join('\n')}\n\nPUNTOS CLAVE:\n${item.keyTakeaways.map(k => `• ${k}`).join('\n')}\n\nREFERENCIA: ${item.apaCitation || 'N/A'}`;
+    const text = `PREGUNTA: ${item.question}\n\nRESUMEN:\n${item.shortSummary}\n\nDESARROLLO DETALLADO:\n${item.detailedContent.join('\n')}\n\nPUNTOS CLAVE:\n${item.keyTakeaways.map(k => `- ${k}`).join('\n')}\n\nREFERENCIA: ${item.apaCitation || 'N/A'}`;
     copy(text, `qa-${item.id}`);
   };
 
@@ -217,8 +307,27 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
     copy(apaText, `ref-${ref.id}`);
   };
 
+  // Order QA items so the 4 official exam questions and lab cases appear at the very top when viewing "all"
+  const orderedQA = useMemo(() => {
+    const priorityIds = [
+      'qa-examen-p1-handshake-8-pasos-wireshark',
+      'qa-examen-p2-firma-digital-claves-asimetricas',
+      'qa-examen-p3-ataques-tls-ssl-pasivos-activos',
+      'qa-examen-p4-openssl-proceso-comandos-asimetrico',
+      'qa-casuistica-integridad-openssl-prueba-txt',
+      'qa-puertos-seguros-inseguros-ssl-vs-tls-certificados',
+      'qa-caso-netflix-arquitectura-bd-clave-valor-tablas-hash',
+    ];
+    const prioritySet = new Set(priorityIds);
+    const topItems = priorityIds
+      .map(id => KNOWLEDGE_BASE_QA.find(q => q.id === id))
+      .filter((q): q is QAItem => Boolean(q));
+    const restItems = KNOWLEDGE_BASE_QA.filter(q => !prioritySet.has(q.id));
+    return [...topItems, ...restItems];
+  }, []);
+
   const filteredQA = useMemo(() => {
-    return KNOWLEDGE_BASE_QA.filter(item => {
+    return orderedQA.filter(item => {
       const matchCat = selectedQACategory === 'all' || item.category === selectedQACategory;
       const q = searchQuery.toLowerCase().trim();
       const matchSearch =
@@ -229,7 +338,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
         item.tags.some(t => t.toLowerCase().includes(q));
       return matchCat && matchSearch;
     });
-  }, [selectedQACategory, searchQuery]);
+  }, [orderedQA, selectedQACategory, searchQuery]);
 
   const filteredArticles = useMemo(() => {
     const q = articleSearch.toLowerCase().trim();
@@ -258,6 +367,13 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
   const currentArticle =
     ENCYCLOPEDIA_ARTICLES.find(a => a.id === activeArticle) || ENCYCLOPEDIA_ARTICLES[0];
 
+  const getSuggestedLabToolForQA = (item: QAItem): CipherToolId => {
+    if (item.category === 'cifrado_moderno') return 'tls';
+    if (item.category === 'asimetrico' || item.category === 'herramientas_lab' || item.category === 'distribuidos_dnie') return 'firma';
+    if (item.category === 'hashes') return 'hashes';
+    return 'bloques';
+  };
+
   return (
     <div className="flex flex-col gap-6 p-2 lg:p-4 w-full max-w-7xl mx-auto pb-10">
       {/* Header Banner */}
@@ -267,16 +383,16 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
-              Enciclopedia, Banco de Consultas Exactas y Referencias APA 7
+            <h2 className="text-base sm:text-lg font-bold text-slate-100 flex items-center gap-2">
+              Centro de Consultas de Examen, Tratados Teóricos y Fuentes Verificables APA 7
             </h2>
             <p className="text-xs text-slate-400 font-mono">
-              Criptografía Simétrica, Asimétrica, DES, 3DES, AES, Fuerza Bruta, RPC, DNIe y Hashes
+              Arquitectura guiada: Pliego Oficial (Preguntas 1 a 4) · Casuísticas OpenSSL &amp; Wireshark · Caso Netflix · Bibliografía Verificable
             </p>
           </div>
         </div>
 
-        {/* Tab Switcher */}
+        {/* View Switcher */}
         <div className="flex rounded-xl bg-slate-950 p-1 border border-slate-800 overflow-x-auto">
           <button
             onClick={() => setActiveTab('qa')}
@@ -287,7 +403,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
             }`}
           >
             <HelpCircle className="w-3.5 h-3.5 text-amber-400" />
-            Consultas Exactas ({KNOWLEDGE_BASE_QA.length})
+            1. Consultas Exactas ({KNOWLEDGE_BASE_QA.length})
           </button>
           <button
             onClick={() => setActiveTab('articles')}
@@ -298,7 +414,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
-            Tratados Teóricos ({ENCYCLOPEDIA_ARTICLES.length})
+            2. Tratados Teóricos ({ENCYCLOPEDIA_ARTICLES.length})
           </button>
           <button
             onClick={() => setActiveTab('bibliography')}
@@ -309,56 +425,140 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
             }`}
           >
             <BookmarkCheck className="w-3.5 h-3.5" />
-            Bibliografía APA 7 ({APA_REFERENCES.length})
+            3. Fuentes Verificables APA 7 ({APA_REFERENCES.length})
           </button>
         </div>
       </GlassCard>
 
-      {/* ── INTERACTIVE CANONICAL CONSULTATION QUICK SELECTOR ── */}
-      <GlassCard className="flex flex-col gap-3 border-amber-500/20 bg-slate-950/70">
-        <div className="flex items-center justify-between flex-wrap gap-2">
+      {/* ── ARQUITECTURA DE VIAJE DEL FLUJO DEL USUARIO (USER JOURNEY MAP) ── */}
+      <GlassCard borderGlow="amber" className="flex flex-col gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span className="text-xs font-mono font-bold text-amber-300 uppercase tracking-wider">
-              Consultas Rápidas por Tema Exacto (Programa del Curso)
-            </span>
+            <Compass className="w-5 h-5 text-amber-400" />
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold font-mono uppercase text-amber-300">
+                Arquitectura de Viaje del Usuario · Flujo Rápido hacia la Información
+              </h3>
+              <p className="text-[11px] text-slate-400 font-mono">
+                Llega a cualquier respuesta literal, página del artículo PDF, comando de OpenSSL o simulador en 1 solo clic:
+              </p>
+            </div>
           </div>
+
           {selectedTopicId && (
             <button
               onClick={handleClearFilters}
-              className="text-[11px] font-mono text-slate-400 hover:text-amber-300 underline underline-offset-2 transition"
+              className="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold hover:bg-amber-500/30 transition"
             >
-              Restablecer todos los filtros
+              Mostrar Todo el Banco ({KNOWLEDGE_BASE_QA.length})
             </button>
           )}
         </div>
 
-        {/* Quick topic buttons grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
-          {CANONICAL_CONSULTATION_TOPICS.map(topic => {
-            const IconComponent = topic.icon;
-            const isSelected = selectedTopicId === topic.id;
+        {/* Nivel 1: Las 4 Preguntas Oficiales de Examen */}
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-mono font-bold uppercase text-sky-400">
+              Ruta A · Pliego Oficial de Examen (Respuestas Literales + Páginas del PDF + Simuladores)
+            </span>
+            <Badge variant="sky" size="sm">Polanía Tovar (2024) &amp; Laboratorio OpenSSL/Wireshark</Badge>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {OFFICIAL_EXAM_QUESTIONS.map(topic => {
+              const IconComponent = topic.icon;
+              const isSelected = selectedTopicId === topic.id;
 
-            return (
-              <button
-                key={topic.id}
-                onClick={() => handleSelectQuickTopic(topic)}
-                className={`p-2.5 rounded-xl border text-left transition-all flex flex-col gap-1 ${
-                  isSelected
-                    ? 'bg-amber-500/25 border-amber-500/60 text-amber-200 shadow-md ring-1 ring-amber-500/30'
-                    : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 hover:border-slate-700'
-                }`}
-              >
-                <div className="flex items-center gap-1.5">
-                  <IconComponent className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-300' : 'text-slate-500'}`} />
-                  <span className="text-xs font-bold leading-tight line-clamp-1">{topic.title}</span>
+              return (
+                <div
+                  key={topic.id}
+                  className={`p-3 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${
+                    isSelected
+                      ? 'bg-sky-500/20 border-sky-400 text-slate-100 shadow-lg shadow-sky-500/10'
+                      : 'bg-slate-950/90 border-slate-800 hover:border-sky-500/50'
+                  }`}
+                >
+                  <div
+                    onClick={() => handleSelectQuickTopic(topic)}
+                    className="cursor-pointer space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold border border-sky-500/30">
+                        {topic.tag}
+                      </span>
+                      <IconComponent className="w-4 h-4 text-sky-400" />
+                    </div>
+                    <h4 className="text-xs font-bold text-slate-100 leading-snug pt-1">
+                      {topic.title}
+                    </h4>
+                    <p className="text-[11px] text-slate-400 font-mono leading-tight">
+                      {topic.subtitle}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-1 text-[10px] font-mono">
+                    <button
+                      onClick={() => handleSelectQuickTopic(topic)}
+                      className="text-amber-300 hover:text-amber-200 font-bold flex items-center gap-1"
+                    >
+                      <span>Ver Respuesta</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => handleOpenArticleDirect(topic.articleId)}
+                        className="text-slate-400 hover:text-slate-200 underline underline-offset-2"
+                        title="Abrir tratado académico completo"
+                      >
+                        Tratado
+                      </button>
+                      {onNavigateToLabTool && (
+                        <button
+                          onClick={() => onNavigateToLabTool(topic.labToolId)}
+                          className="text-sky-400 hover:text-sky-300 font-bold"
+                          title="Probar en el simulador interactivo"
+                        >
+                          Simulador
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono line-clamp-1 leading-tight">
-                  {topic.subtitle}
-                </span>
-              </button>
-            );
-          })}
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Nivel 2: Casuísticas de Clase, Caso Netflix y Temario por Sesiones */}
+        <div>
+          <span className="text-[11px] font-mono font-bold uppercase text-amber-400 block mb-2">
+            Ruta B · Casuísticas de Laboratorio, Caso Netflix y Temario Teórico por Sesiones
+          </span>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
+            {CANONICAL_CONSULTATION_TOPICS.map(topic => {
+              const IconComponent = topic.icon;
+              const isSelected = selectedTopicId === topic.id;
+
+              return (
+                <button
+                  key={topic.id}
+                  onClick={() => handleSelectQuickTopic(topic)}
+                  className={`p-2.5 rounded-xl border text-left transition-all flex flex-col gap-1 ${
+                    isSelected
+                      ? 'bg-amber-500/25 border-amber-500/60 text-amber-200 shadow-md ring-1 ring-amber-500/30'
+                      : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40 hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <IconComponent className={`w-3.5 h-3.5 ${isSelected ? 'text-amber-300' : 'text-slate-500'}`} />
+                    <span className="text-xs font-bold leading-tight line-clamp-1">{topic.title}</span>
+                  </div>
+                  <span className="text-[10px] text-slate-400 font-mono line-clamp-1 leading-tight">
+                    {topic.subtitle}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </GlassCard>
 
@@ -401,7 +601,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
             <SearchBar
               value={searchQuery}
               onChange={setSearchQuery}
-              placeholder="Buscar por concepto, algoritmo o término..."
+              placeholder="Buscar pregunta, comando o concepto..."
               className="min-w-[240px] sm:max-w-xs"
             />
           </GlassCard>
@@ -424,6 +624,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
               filteredQA.map((item, idx) => {
                 const isExpanded = expandedQAIds.has(item.id);
                 const isCopiedState = isCopied(`qa-${item.id}`);
+                const suggestedTool = getSuggestedLabToolForQA(item);
 
                 return (
                   <div
@@ -433,13 +634,13 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                     {/* Q&A Card Header */}
                     <div
                       onClick={() => toggleQA(item.id)}
-                      className="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer bg-slate-900/40 hover:bg-slate-900/80 transition"
+                      className="p-4 sm:p-5 flex flex-col sm:flex-row items-start justify-between gap-3 cursor-pointer bg-slate-900/40 hover:bg-slate-900/80 transition"
                     >
-                      <div className="flex items-start gap-3.5 flex-1">
+                      <div className="flex items-start gap-3 sm:gap-3.5 flex-1 min-w-0">
                         <span className="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-mono font-bold text-xs flex-shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
-                        <div className="flex flex-col gap-1.5 flex-1">
+                        <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span
                               className={`text-[10px] font-mono px-2 py-0.5 rounded-md border font-semibold ${item.badgeColor}`}
@@ -447,26 +648,26 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                               {item.categoryLabel}
                             </span>
                             {item.apaCitation && (
-                              <span className="text-[10px] font-mono text-slate-500">
-                                Cita: {item.apaCitation}
+                              <span className="text-[10px] font-mono text-slate-400 break-words">
+                                Fuente: {item.apaCitation}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-sm sm:text-base font-bold text-slate-100 leading-snug">
+                          <h3 className="text-sm sm:text-base font-bold text-slate-100 leading-snug break-words">
                             {item.question}
                           </h3>
-                          <p className="text-xs text-slate-300 font-mono mt-0.5 leading-relaxed">
+                          <p className="text-xs text-slate-300 font-mono mt-0.5 leading-relaxed break-words">
                             {item.shortSummary}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 flex-shrink-0">
+                      <div className="flex items-center gap-2 self-end sm:self-start flex-shrink-0">
                         <CopyButton
                           text=""
                           isCopied={isCopiedState}
                           onCopy={() => handleCopyQA(item)}
-                          label="Copiar"
+                          label="Copiar Respuesta"
                         />
                         <button
                           onClick={e => {
@@ -491,9 +692,9 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                         <div className="flex flex-col gap-2">
                           <h4 className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                            Desarrollo Académico &amp; Explicación Técnica
+                            Respuesta Literal y Desarrollo Académico Fundamentado
                           </h4>
-                          <div className="space-y-1.5 text-xs text-slate-300 font-mono leading-relaxed bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+                          <div className="space-y-1.5 text-xs text-slate-200 font-mono leading-relaxed bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
                             {item.detailedContent.map((paragraph, pIdx) => (
                               <p key={pIdx} className="whitespace-pre-line">
                                 {paragraph}
@@ -505,7 +706,8 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                         {/* Key Takeaways */}
                         <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl p-3.5 flex flex-col gap-1.5">
                           <h4 className="text-[11px] font-mono font-bold text-amber-300 uppercase">
-                            <Lightbulb className="w-4 h-4 text-emerald-400 inline-block mr-2" />Puntos Clave &amp; Conclusiones
+                            <Lightbulb className="w-4 h-4 text-emerald-400 inline-block mr-2" />
+                            Puntos Clave y Criterios de Evaluación
                           </h4>
                           <ul className="space-y-1 text-xs text-amber-200/90 font-mono">
                             {item.keyTakeaways.map((takeaway, tIdx) => (
@@ -517,7 +719,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                           </ul>
                         </div>
 
-                        {/* Tags and Metadata */}
+                        {/* Tags and Direct Simulator Link */}
                         <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-800/50 flex-wrap text-xs font-mono">
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <Tag className="w-3.5 h-3.5 text-slate-500" />
@@ -527,11 +729,25 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                               </Badge>
                             ))}
                           </div>
-                          {item.apaCitation && (
-                            <span className="text-[10px] text-slate-500">
-                              Referencia canónica: {item.apaCitation}
-                            </span>
-                          )}
+                          <div className="flex items-center gap-3">
+                            {onNavigateToLabTool && (
+                              <button
+                                onClick={() => onNavigateToLabTool(suggestedTool)}
+                                className="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500/25 font-bold flex items-center gap-1.5 transition"
+                              >
+                                <Microscope className="w-3.5 h-3.5" />
+                                <span>Probar en Simulador Interactivo</span>
+                              </button>
+                            )}
+                            {item.apaCitation && (
+                              <button
+                                onClick={() => setActiveTab('bibliography')}
+                                className="text-[11px] text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                              >
+                                Ver Fuente APA 7: {item.apaCitation}
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     )}
@@ -554,7 +770,6 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
               </span>
             </div>
 
-            {/* Article Search Filter */}
             <div className="mb-2">
               <input
                 type="text"
@@ -590,14 +805,14 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
 
           {/* Article Content Viewer */}
           <GlassCard className="md:col-span-3 flex flex-col gap-4">
-            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4 flex-wrap">
               <div>
                 <span className="text-xs font-mono text-amber-400 uppercase tracking-wider block mb-1">
                   {currentArticle.category}
                 </span>
                 <h3 className="text-lg font-bold text-slate-100">{currentArticle.title}</h3>
                 <span className="text-xs text-slate-400 font-mono mt-1 block">
-                  Referencia canónica: {currentArticle.citation}
+                  Referencia canónica verificable: {currentArticle.citation}
                 </span>
               </div>
               <div className="flex items-center gap-2 flex-wrap">
@@ -606,7 +821,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                     <button
                       onClick={() => onNavigateTab('lab')}
                       className="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 text-xs font-mono font-semibold transition flex items-center"
-                      title="Probar este algoritmo de forma visual e interactiva"
+                      title="Probar este módulo de forma visual e interactiva"
                     >
                       <Microscope className="w-4 h-4 mr-1.5" /> Laboratorio
                     </button>
@@ -623,7 +838,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                   text={currentArticle.content}
                   isCopied={isCopied(`art-${currentArticle.id}`)}
                   onCopy={() => copy(currentArticle.content, `art-${currentArticle.id}`)}
-                  label="Copiar Texto"
+                  label="Copiar Tratado"
                 />
               </div>
             </div>
@@ -640,11 +855,12 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
         <div className="flex flex-col gap-4">
           <GlassCard className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-sm font-bold text-slate-100">
-                Directorio Bibliográfico en Formato APA 7.ª Edición
+              <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                Directorio Bibliográfico Verificable en Formato APA 7.ª Edición
               </h3>
               <p className="text-xs text-slate-400 font-mono mt-0.5">
-                Fuentes primarias históricas, estándares internacionales (NIST, IETF RFC, BSI, ICAO) y tratados base
+                Incluye el artículo de examen (Polanía Tovar, 2024), estándares IETF RFC, NIST FIPS/SP, BSI, ICAO, OpenSSL y arquitectura Netflix
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -652,11 +868,11 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                 type="text"
                 value={bibSearch}
                 onChange={e => setBibSearch(e.target.value)}
-                placeholder="Buscar referencias..."
+                placeholder="Buscar autor, RFC, NIST, Polanía..."
                 className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/50"
               />
               <Badge variant="amber" size="md">
-                {filteredBib.length} Fuentes
+                {filteredBib.length} Fuentes Verificables
               </Badge>
             </div>
           </GlassCard>
@@ -674,7 +890,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                       text=""
                       isCopied={isCopiedRef}
                       onCopy={() => handleCopyCitation(ref)}
-                      label="Cita APA"
+                      label="Copiar Cita APA 7"
                     />
                   </div>
 
@@ -689,7 +905,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
 
                   <div className="mt-auto pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs font-mono">
                     <span className="text-[10px] text-amber-400 font-bold">
-                      Cita textual: {ref.inTextCitation}
+                      Cita en texto: {ref.inTextCitation}
                     </span>
                     <a
                       href={ref.doiOrUrl}
@@ -697,7 +913,7 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
                       rel="noopener noreferrer"
                       className="text-[11px] text-sky-400 hover:text-sky-300 flex items-center gap-1 transition"
                     >
-                      <span>Abrir Fuente</span>
+                      <span>Verificar Fuente Oficial</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
@@ -710,5 +926,3 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({ onNavigateTab 
     </div>
   );
 };
-
-export default EncyclopediaTab;

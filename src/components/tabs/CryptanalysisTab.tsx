@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { AlphabetMode, ALPHABETS } from '../../crypto/alphabets';
+import { AlphabetMode } from '../../crypto/alphabets';
 import { calculateFrequencies, calculateIndexOfCoincidence, performKasiski, crackCaesar } from '../../crypto/cryptanalysis';
 import { RunningKeyCryptanalysis } from '../visualizers/RunningKeyCryptanalysis';
-import { BarChart3, Search, Sparkles, Key, Hash, HelpCircle, Activity, Zap } from 'lucide-react';
+import { BarChart3, Search, Key, Hash, Activity } from 'lucide-react';
 import {
   ResponsiveContainer,
   BarChart,

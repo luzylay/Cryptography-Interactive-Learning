@@ -6,10 +6,8 @@ import {
   convertTextToBases,
   performBitwiseOp,
   xorEncryptDecrypt,
-  convertBinaryToText,
-  convertHexToText,
 } from '../../crypto/numericBases';
-import { Binary, Cpu, ArrowRightLeft, Sparkles, Key, HelpCircle, Layers } from 'lucide-react';
+import { Binary, Cpu, Key } from 'lucide-react';
 
 export const BaseConverterTool: React.FC = () => {
   const [inputText, setInputText] = useState('CRIPTO');
@@ -22,7 +20,7 @@ export const BaseConverterTool: React.FC = () => {
   const [valA, setValA] = useState<number>(0x55); // 01010101
   const [valB, setValB] = useState<number>(0xaa); // 10101010
   const [bitOp, setBitOp] = useState<'XOR' | 'AND' | 'OR' | 'NOT' | 'SHL' | 'SHR'>('XOR');
-  const [bitLength, setBitLength] = useState<8 | 16 | 32>(8);
+  const [bitLength] = useState<8 | 16 | 32>(8);
 
   // XOR Stream state
   const [streamText, setStreamText] = useState('HOLAMUNDO');

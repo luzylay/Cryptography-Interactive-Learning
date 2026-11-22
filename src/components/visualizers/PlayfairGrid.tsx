@@ -133,7 +133,7 @@ export const PlayfairGrid: React.FC<PlayfairGridProps> = ({ onNavigateTab: _onNa
 
   // Auto-play del reproductor didáctico
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
-  const [playSpeed, setPlaySpeed] = useState<number>(1100);
+  const [playSpeed] = useState<number>(1100);
 
   // Cómputo dinámico de la calculadora
   const matrix = useMemo(() => buildPlayfairMatrix(keyword), [keyword]);

@@ -3,12 +3,9 @@ import {
   Search,
   X,
   Zap,
-  BookOpen,
   Copy,
   Check,
   Lightbulb,
-  Key,
-  Shield,
   Layers,
   Database,
   Cpu,
@@ -17,17 +14,22 @@ import {
   RotateCw,
   ExternalLink,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Globe,
+  FileSignature,
+  AlertTriangle,
+  Microscope,
 } from 'lucide-react';
 import { KNOWLEDGE_BASE_QA, QAItem, QACategory } from '../../crypto/knowledgeBase';
 import { ENCYCLOPEDIA_ARTICLES } from '../../data/encyclopedia.data';
-import { MainTabType } from '../../types';
+import { CipherToolId } from '../tabs/InteractiveLabTab';
 import { useClipboard } from '../../hooks';
 
 interface ExamConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
   onNavigateToEncyclopedia?: (articleId?: string) => void;
+  onNavigateToLabTool?: (toolId: CipherToolId) => void;
 }
 
 interface QuickExamPrompt {
@@ -35,68 +37,79 @@ interface QuickExamPrompt {
   query: string;
   category: QACategory;
   icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
 }
 
 const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
   {
-    label: 'Simétrica vs Asimétrica',
-    query: 'diferencia entre criptografía simétrica y asimétrica',
+    label: 'Pregunta 1 Examen: Handshake (8 Pasos) y Wireshark 443',
+    query: 'Pregunta 1 Examen Handshake 8 Pasos Wireshark 443',
+    category: 'cifrado_moderno',
+    icon: Globe,
+    badge: 'Examen P1',
+  },
+  {
+    label: 'Pregunta 2 Examen: Firma Digital y Claves Asimétricas',
+    query: 'Pregunta 2 Examen Firma Digital Clave Pública Privada',
     category: 'asimetrico',
-    icon: Shield,
+    icon: FileSignature,
+    badge: 'Examen P2',
   },
   {
-    label: 'Criptografía Simétrica y Kerckhoffs',
-    query: 'clave secreta única Kerckhoffs debilidad distribución',
-    category: 'simetrico',
-    icon: Key,
+    label: 'Pregunta 3 Examen: Ataques SSL/TLS (Pasivos y Activos)',
+    query: 'Pregunta 3 Examen Ataques Pasivos Activos MITM CBC FREAK',
+    category: 'cifrado_moderno',
+    icon: AlertTriangle,
+    badge: 'Examen P3',
   },
   {
-    label: 'DES, 3DES y AES (Rondas y Cajas S)',
+    label: 'Pregunta 4 Examen: Proceso y Comandos OpenSSL Asimétrico',
+    query: 'Pregunta 4 Examen OpenSSL genrsa pubout pkeyutl',
+    category: 'herramientas_lab',
+    icon: Terminal,
+    badge: 'Examen P4',
+  },
+  {
+    label: 'Casuística OpenSSL: Archivo prueba.txt con un punto (.)',
+    query: 'Casuística Examen prueba.txt openssl dgst -sha256',
+    category: 'herramientas_lab',
+    icon: Terminal,
+    badge: 'Casuística',
+  },
+  {
+    label: 'Caso Netflix: Arquitectura, Clave-Valor, Cassandra y EVCache',
+    query: 'Caso Netflix Apache Cassandra EVCache Clave-Valor Tablas Hash',
+    category: 'hashes',
+    icon: Database,
+    badge: 'Exposición',
+  },
+  {
+    label: 'Puertos Seguros (443/22) vs Inseguros (80/21/23) y DV/OV/EV',
+    query: 'Puertos Puerto 80 Puerto 443 Certificado X.509 DV OV EV',
+    category: 'cifrado_moderno',
+    icon: Network,
+    badge: 'Red & PKI',
+  },
+  {
+    label: 'Criptografía Simétrica: DES, 3DES y AES (Rondas y Cajas S)',
     query: 'DES 56 bits 3DES Sweet32 AES 128 SubBytes MixColumns',
     category: 'simetrico',
     icon: Layers,
+    badge: 'Simétrico',
   },
   {
-    label: 'Fuerza Bruta y Longitud 2^k',
-    query: 'fuerza bruta diccionarios Hashcat longitud clave exponencial',
-    category: 'fuerza_bruta',
-    icon: RotateCw,
-  },
-  {
-    label: 'Cleopatra y Asimétrica (RSA/DSA)',
-    query: 'Cleopatra Kleopatra generación exportación llaves asc',
-    category: 'asimetrico',
-    icon: Key,
-  },
-  {
-    label: 'Repaso: AES vs RSA',
-    query: 'AES simétrico recomendado RSA asimétrico utilizado',
-    category: 'asimetrico',
-    icon: Shield,
-  },
-  {
-    label: 'Sistemas Distribuidos y RPC (Stubs)',
-    query: 'RPC cliente servidor encriptación stubs hash integridad',
-    category: 'distribuidos_dnie',
-    icon: Network,
-  },
-  {
-    label: 'DNI Electrónico (Chip, PIN, PDF)',
+    label: 'DNI Electrónico (Chip, PIN, Biometría, PDF y AES/3DES)',
     query: 'DNI electrónico chip PIN biometría firma PDF AES 3DES',
     category: 'distribuidos_dnie',
     icon: Cpu,
+    badge: 'DNIe',
   },
   {
-    label: 'Hashes, Colisiones y Bases NoSQL',
-    query: 'funciones hash integridad no confidencialidad colisiones tablas hash clave valor NoSQL',
-    category: 'hashes',
-    icon: Database,
-  },
-  {
-    label: 'OpenSSL, CyberChef y Cifrado Híbrido',
-    query: 'OpenSSL CyberChef AES-256-CBC RSA-2048 OAEP SHA-256 híbrido',
-    category: 'herramientas_lab',
-    icon: Terminal,
+    label: 'Fuerza Bruta, Diccionarios y Longitud Exponencial 2^k',
+    query: 'fuerza bruta diccionarios Hashcat longitud clave exponencial',
+    category: 'fuerza_bruta',
+    icon: RotateCw,
+    badge: 'Seguridad',
   },
 ];
 
@@ -104,13 +117,13 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
   isOpen,
   onClose,
   onNavigateToEncyclopedia,
+  onNavigateToLabTool,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<QACategory>('all');
   const inputRef = useRef<HTMLInputElement>(null);
   const { copy, isCopied } = useClipboard();
 
-  // Focus search input when opened
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => {
@@ -122,7 +135,6 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
     }
   }, [isOpen]);
 
-  // Global ESC key to close
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -133,7 +145,6 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Filter Q&A items based on search query and category
   const results = useMemo(() => {
     const q = searchTerm.toLowerCase().trim();
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -146,20 +157,18 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
 
       const searchableText = `${item.question} ${item.shortSummary} ${item.detailedContent.join(' ')} ${item.keyTakeaways.join(' ')} ${item.tags.join(' ')} ${item.categoryLabel}`.toLowerCase();
 
-      // Match all search tokens
       return tokens.every(token => searchableText.includes(token));
     });
   }, [searchTerm, selectedCategory]);
 
   const handleCopyExamAnswer = (item: QAItem) => {
-    const textToCopy = `[RESPUESTA DE EXAMEN]\nPregunta: ${item.question}\n\nRespuesta Concisa:\n${item.shortSummary}\n\nPuntos Clave & Justificación:\n${item.keyTakeaways.map(t => `• ${t}`).join('\n')}\n\nReferencia Formal:\n${item.apaCitation || 'N/A'}`;
+    const textToCopy = `[RESPUESTA DE EXAMEN]\nPregunta: ${item.question}\n\nRespuesta Concisa:\n${item.shortSummary}\n\nDesarrollo Completo:\n${item.detailedContent.join('\n')}\n\nPuntos Clave:\n${item.keyTakeaways.map(t => `- ${t}`).join('\n')}\n\nReferencia Formal:\n${item.apaCitation || 'N/A'}`;
     copy(textToCopy, `exam-${item.id}`);
   };
 
   const handleOpenInEncyclopedia = (item: QAItem) => {
     onClose();
     if (onNavigateToEncyclopedia) {
-      // Find corresponding article
       const article = ENCYCLOPEDIA_ARTICLES.find(
         a =>
           a.id.includes(item.category) ||
@@ -169,10 +178,20 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
     }
   };
 
+  const getSuggestedLabTool = (item: QAItem): CipherToolId => {
+    if (item.category === 'cifrado_moderno') return 'tls';
+    if (item.category === 'asimetrico' || item.category === 'herramientas_lab' || item.category === 'distribuidos_dnie') return 'firma';
+    if (item.category === 'hashes') return 'hashes';
+    return 'bloques';
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200"
+      onClick={onClose}
+    >
       <div
         className="w-full max-w-4xl max-h-[90vh] bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
         onClick={e => e.stopPropagation()}
@@ -186,10 +205,10 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
               </div>
               <div>
                 <h2 className="text-sm sm:text-base font-bold text-slate-100 flex items-center gap-2">
-                  Modo Consulta de Examen · Respuestas Exactas y Objetivas
+                  Modo Consulta de Examen · Respuestas Verificadas y Citas APA 7
                 </h2>
                 <p className="text-[11px] text-slate-400 font-mono">
-                  Escribe tu pregunta o términos del examen para obtener la respuesta directa y justificada
+                  Selecciona una de las 4 preguntas oficiales del examen o busca por comando, algoritmo o página del artículo
                 </p>
               </div>
             </div>
@@ -210,7 +229,7 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
               type="text"
               value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
-              placeholder="Ej: diferencia simétrica y asimétrica, AES rondas, DES 56 bits, RPC stubs, DNIe chip, colisión hash..."
+              placeholder="Ej: Pregunta 1 handshake, Pregunta 2 firma digital, Pregunta 3 ataques MITM, Pregunta 4 openssl genrsa, prueba.txt, Netflix..."
               className="w-full pl-10 pr-20 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30 transition"
             />
             {searchTerm && (
@@ -227,12 +246,13 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs font-mono">
             {[
               { id: 'all', label: 'Todo' },
+              { id: 'cifrado_moderno', label: 'Handshake TLS, Wireshark & Ataques (P1 y P3)' },
+              { id: 'asimetrico', label: 'Firma Digital & Asimétrica (P2)' },
+              { id: 'herramientas_lab', label: 'OpenSSL CLI & prueba.txt (P4)' },
+              { id: 'hashes', label: 'Hashes, Tablas Hash & Caso Netflix' },
               { id: 'simetrico', label: 'Simétrica (DES/3DES/AES)' },
-              { id: 'asimetrico', label: 'Asimétrica (RSA/Cleopatra)' },
-              { id: 'distribuidos_dnie', label: 'Distribuidos (RPC) & DNIe' },
-              { id: 'hashes', label: 'Hashes & NoSQL' },
+              { id: 'distribuidos_dnie', label: 'RPC & DNI Electrónico' },
               { id: 'fuerza_bruta', label: 'Fuerza Bruta' },
-              { id: 'herramientas_lab', label: 'OpenSSL & CyberChef' },
             ].map(cat => (
               <button
                 key={cat.id}
@@ -251,12 +271,11 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
 
         {/* Modal Body: Results or Quick Prompt Grid */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 flex flex-col gap-4">
-          {/* If no search term and "all" category, show frequent exam prompts banner */}
           {!searchTerm && selectedCategory === 'all' && (
             <div className="flex flex-col gap-3">
               <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                Preguntas Típicas y Temas de Evaluación (1 Clic)
+                Acceso Directo a las 4 Preguntas de Examen y Casos de Laboratorio (1 Clic)
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {FREQUENT_EXAM_PROMPTS.map((prompt, idx) => {
@@ -278,7 +297,14 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                           {prompt.label}
                         </span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-amber-400 transition-transform group-hover:translate-x-0.5 flex-shrink-0" />
+                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                        {prompt.badge && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            {prompt.badge}
+                          </span>
+                        )}
+                        <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-amber-400 transition-transform group-hover:translate-x-0.5" />
+                      </div>
                     </button>
                   );
                 })}
@@ -287,7 +313,7 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
             </div>
           )}
 
-          {/* Results Count & Match List */}
+          {/* Results Count */}
           <div className="flex items-center justify-between text-xs font-mono text-slate-400">
             <span>Resultados encontrados: {results.length}</span>
             {searchTerm && (
@@ -351,12 +377,12 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                             ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                             : 'bg-slate-900 text-slate-300 hover:text-white border-slate-700 hover:border-amber-500/40'
                         }`}
-                        title="Copiar respuesta resumida para examen"
+                        title="Copiar respuesta completa para examen"
                       >
                         {copied ? (
                           <>
                             <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span>¡Copiado!</span>
+                            <span>Copiado</span>
                           </>
                         ) : (
                           <>
@@ -372,14 +398,23 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                   <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col gap-1.5">
                     <div className="flex items-center gap-1.5 text-amber-300 text-[11px] font-mono font-bold uppercase tracking-wider">
                       <Zap className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Respuesta Rápida de Examen:</span>
+                      <span>Síntesis Ejecutiva de Examen:</span>
                     </div>
                     <p className="text-xs sm:text-[13px] text-amber-100/90 font-mono leading-relaxed">
                       {item.shortSummary}
                     </p>
                   </div>
 
-                  {/* Key Takeaways & Common Professor Traps */}
+                  {/* Detailed Development */}
+                  <div className="text-xs text-slate-200 font-mono space-y-1.5 bg-slate-900/60 p-3.5 rounded-xl border border-slate-800 max-h-60 overflow-y-auto">
+                    {item.detailedContent.map((paragraph, pIdx) => (
+                      <p key={pIdx} className="leading-relaxed whitespace-pre-line">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+
+                  {/* Key Takeaways */}
                   <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col gap-2">
                     <span className="text-[11px] font-mono font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                       <Lightbulb className="w-3.5 h-3.5 text-emerald-400" />
@@ -395,17 +430,8 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                     </ul>
                   </div>
 
-                  {/* Detailed explanation collapsed preview */}
-                  <div className="text-xs text-slate-400 font-mono space-y-1 bg-slate-900/40 p-3 rounded-lg border border-slate-800/60 max-h-36 overflow-y-auto">
-                    {item.detailedContent.map((paragraph, pIdx) => (
-                      <p key={pIdx} className="leading-relaxed">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-
                   {/* Bottom Footer Actions */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/60 text-xs font-mono">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/60 text-xs font-mono flex-wrap">
                     <div className="flex items-center gap-1 flex-wrap">
                       {item.tags.map((tag, tIdx) => (
                         <span key={tIdx} className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
@@ -414,15 +440,26 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
                       ))}
                     </div>
 
-                    {onNavigateToEncyclopedia && (
-                      <button
-                        onClick={() => handleOpenInEncyclopedia(item)}
-                        className="text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold transition"
-                      >
-                        <span>Ver Tratado Completo</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </button>
-                    )}
+                    <div className="flex items-center gap-3">
+                      {onNavigateToLabTool && (
+                        <button
+                          onClick={() => onNavigateToLabTool(getSuggestedLabTool(item))}
+                          className="text-sky-400 hover:text-sky-300 flex items-center gap-1 font-semibold transition"
+                        >
+                          <Microscope className="w-3.5 h-3.5" />
+                          <span>Abrir Simulador Interactivo</span>
+                        </button>
+                      )}
+                      {onNavigateToEncyclopedia && (
+                        <button
+                          onClick={() => handleOpenInEncyclopedia(item)}
+                          className="text-amber-400 hover:text-amber-300 flex items-center gap-1 font-semibold transition"
+                        >
+                          <span>Ver Tratado Completo</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               );
@@ -436,7 +473,7 @@ export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
             <kbd className="px-1.5 py-0.5 text-[10px] bg-slate-900 border border-slate-700 rounded text-amber-400 font-bold">
               Ctrl + K
             </kbd>
-            <span className="hidden sm:inline">para abrir/cerrar en cualquier momento</span>
+            <span className="hidden sm:inline">para abrir o cerrar el buscador desde cualquier pestaña</span>
           </div>
           <button
             onClick={onClose}

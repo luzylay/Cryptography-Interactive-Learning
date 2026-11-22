@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { AlphabetMode, ALPHABETS, formatInBlocks, normalizeText } from '../../crypto/alphabets';
+import { AlphabetMode, ALPHABETS } from '../../crypto/alphabets';
 import { processHillNxN, cryptanalysisHillNxN, deriveHillMatrixFromText } from '../../crypto/ciphers/hill';
-import { modInverse } from '../../crypto/mathUtils';
 import { Calculator, CheckCircle2, XCircle, ArrowRight, Layers, Unlock, Wand2 } from 'lucide-react';
 
 interface HillMatrixToolProps {

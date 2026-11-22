@@ -10,9 +10,6 @@ import {
   Search,
   Sparkles,
   Key,
-  Layers,
-  ArrowRight,
-  ShieldAlert,
   CheckCircle2,
   AlertCircle,
   HelpCircle,
@@ -71,7 +68,6 @@ export const RunningKeyCryptanalysis: React.FC<RunningKeyCryptanalysisProps> = (
   const { copy, isCopied } = useClipboard();
 
   const m = ALPHABETS[mode].mod;
-  const alpha = ALPHABETS[mode].chars;
 
   // Crib Dragging calculation
   const cribAnalysis = useMemo(() => {

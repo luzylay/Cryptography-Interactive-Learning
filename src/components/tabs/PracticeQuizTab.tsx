@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import confetti from 'canvas-confetti';
-import { AlphabetMode, ALPHABETS, ALBERTI_HISTORICAL, normalizeText, formatInBlocks } from '../../crypto/alphabets';
+import { AlphabetMode, ALPHABETS, ALBERTI_HISTORICAL, normalizeText } from '../../crypto/alphabets';
 import { generateExercise, ExerciseItem, ExerciseCipherType } from '../../crypto/exercises';
 import { getAlbertiAlignmentOffset } from '../../crypto/ciphers/alberti';
 import { PracticePolybiusAssistant } from './assistants/PracticePolybiusAssistant';
@@ -8,7 +8,6 @@ import { PracticePlayfairAssistant } from './assistants/PracticePlayfairAssistan
 import { MainTabType } from '../../types';
 import {
   GraduationCap,
-  Sparkles,
   Trophy,
   Flame,
   HelpCircle,
@@ -18,8 +17,6 @@ import {
   RotateCcw,
   RotateCw,
   Compass,
-  ArrowRight,
-  SlidersHorizontal,
   Grid3X3,
   LayoutGrid,
   Microscope,
@@ -361,7 +358,6 @@ export const PracticeQuizTab: React.FC<PracticeQuizTabProps> = ({ mode, onNaviga
   const [assistantType, setAssistantType] = useState<'disk' | 'polybius' | 'playfair'>('disk');
   const [score, setScore] = useState<number>(0);
   const [streak, setStreak] = useState<number>(0);
-  const [attempts, setAttempts] = useState<number>(0);
 
   const newQuestion = useCallback(() => {
     const cipherPool: ExerciseCipherType[] = [
@@ -402,7 +398,6 @@ export const PracticeQuizTab: React.FC<PracticeQuizTabProps> = ({ mode, onNaviga
 
   const checkAnswer = () => {
     if (!currentExercise || !userAnswer.trim()) return;
-    setAttempts(a => a + 1);
 
     const isPolybiusEncrypt = currentExercise.cipherType === 'polybius' && currentExercise.mode === 'encrypt';
     const isPolybiusDecrypt = currentExercise.cipherType === 'polybius' && currentExercise.mode === 'decrypt';

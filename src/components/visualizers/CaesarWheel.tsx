@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { AlphabetMode, ALPHABETS, formatInBlocks } from '../../crypto/alphabets';
 import { processAffine, generateMixedAlphabet } from '../../crypto/ciphers/caesarAffine';
-import { getCoprimes, gcd, modInverse } from '../../crypto/mathUtils';
-import { Sliders, ShieldCheck, AlertCircle, Key, RefreshCw } from 'lucide-react';
+import { getCoprimes, modInverse } from '../../crypto/mathUtils';
+import { Sliders, Key } from 'lucide-react';
 
 interface CaesarWheelProps {
   mode: AlphabetMode;
@@ -232,7 +232,7 @@ export const CaesarWheel: React.FC<CaesarWheelProps> = ({ mode }) => {
                 {/* Ciphertext Alphabet */}
                 <div className="flex items-center gap-1 mt-1">
                   <span className="w-14 text-[10px] font-mono text-amber-500 uppercase">Cifrado:</span>
-                  {alpha.split('').map((c, i) => {
+                  {alpha.split('').map((_, i) => {
                     let mappedChar = '';
                     if (subType === 'caesar') {
                       mappedChar = alpha[(i + shift) % m];
