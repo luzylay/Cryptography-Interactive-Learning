@@ -19,6 +19,7 @@ import {
   FileSignature,
   AlertTriangle,
   Microscope,
+  Shield,
 } from 'lucide-react';
 import { KNOWLEDGE_BASE_QA, QAItem, QACategory } from '../../crypto/knowledgeBase';
 import { ENCYCLOPEDIA_ARTICLES } from '../../data/encyclopedia.data';
@@ -110,6 +111,34 @@ const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
     category: 'fuerza_bruta',
     icon: RotateCw,
     badge: 'Seguridad',
+  },
+  {
+    label: 'NTP-ISO/IEC 27001 Control A.8.24: Ciclo de Vida de Claves y HSM',
+    query: 'Control A.8.24 ISO 27001 CCN-STIC 825 Ciclo de Vida HSM FIPS 140-3',
+    category: 'fundamentos',
+    icon: Shield,
+    badge: 'ISO 27001',
+  },
+  {
+    label: 'RENIEC ReFirma PDF, DNIe y Ley N° 27269 (IOFE e INDECOPI)',
+    query: 'RENIEC ReFirma PDF DNIe IOFE Ley 27269 INDECOPI PAdES TSA',
+    category: 'asimetrico',
+    icon: FileSignature,
+    badge: 'Firma Digital',
+  },
+  {
+    label: 'Ciberdelincuencia en Perú: Ley N° 30096, Defensoría y Res. SBS 504-2021',
+    query: 'Ley 30096 Defensoría del Pueblo Informe 001-2023 SBS 504-2021 Fraude',
+    category: 'fundamentos',
+    icon: AlertTriangle,
+    badge: 'Ley 30096',
+  },
+  {
+    label: 'Colisión SHAttered en SHA-1 y Criterio de Avalancha (SAC) en SHA-256',
+    query: 'SHAttered SHA-1 Colisión SAC SHA-256 Grover Postcuántica',
+    category: 'hashes',
+    icon: Database,
+    badge: 'Hash & SAC',
   },
 ];
 

@@ -940,6 +940,57 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       assert.ok(content.includes('sm:') && content.includes('md:'), `${relPath} must include responsive Tailwind breakpoints`);
     }
   });
+
+  test('Multi-disciplinary References, Standards & Relationships Invariants (ISO 27001, CCN-STIC 825, RENIEC IOFE, Ley 30096, SHAttered, SAC)', () => {
+    const kbSource = fs.readFileSync(path.resolve('src/crypto/knowledgeBase.ts'), 'utf-8');
+    const encSource = fs.readFileSync(path.resolve('src/data/encyclopedia.data.ts'), 'utf-8');
+
+    // New Q&A items
+    const newQaIds = [
+      'qa-iso27001-control-a824-gestion-claves',
+      'qa-iofe-reniec-refirma-pdf-dnie-ley27269',
+      'qa-ciberdelincuencia-peru-ley30096-defensoria-sbs',
+      'qa-colision-sha1-shattered-sac-sha256',
+      'qa-matriz-relaciones-clasica-moderna-normativa',
+    ];
+    for (const id of newQaIds) {
+      assert.ok(kbSource.includes(id), `New Reference Q&A item ${id} must exist in knowledgeBase`);
+    }
+
+    // New APA References
+    const newApaIds = [
+      'inacal_iso27001_2022',
+      'ccn_stic_825_ens',
+      'reniec_refirma_iofe_2023',
+      'defensoria_ciberdelincuencia_2023',
+      'shattered_sha1_2017',
+      'vaughn_borowczak_sac_2024',
+      'softsolution_hash_utp_2024',
+      'ramio_criptografia_clasica_2020',
+      'pqc_electronics_2026',
+    ];
+    for (const refId of newApaIds) {
+      assert.ok(encSource.includes(refId), `APA Reference ${refId} must exist in encyclopedia.data.ts`);
+    }
+
+    // New Encyclopedia Articles
+    const newArticleIds = [
+      'iso27001_control_a824_gestion_claves',
+      'iofe_peru_reniec_refirma_pdf_dnie',
+      'ciberdelincuencia_ley30096_salvaguardas_cripto',
+      'colapso_sha1_shattered_sac_sha256_postcuantica',
+      'matriz_relaciones_multidisciplinaria',
+    ];
+    for (const artId of newArticleIds) {
+      assert.ok(encSource.includes(artId), `Encyclopedia Article ${artId} must exist in encyclopedia.data.ts`);
+    }
+
+    // Matrix array presence
+    assert.ok(
+      encSource.includes('CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX'),
+      'CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX must be exported from encyclopedia.data.ts'
+    );
+  });
 });
 
 

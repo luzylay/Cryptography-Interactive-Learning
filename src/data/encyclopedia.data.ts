@@ -1,11 +1,26 @@
 // Decoupled Academic Encyclopedia and APA 7 References
 
-import { EncyclopediaArticle } from '../types/knowledge.types';
+import { EncyclopediaArticle, CryptographicRelationship } from '../types/knowledge.types';
+
+export type ApaReferenceCategory =
+  | 'Libro de Texto Base'
+  | 'Tratado Histórico Original'
+  | 'Artículo Científico (Journal)'
+  | 'Documento Histórico Militar'
+  | 'Estándar Internacional / Normativa'
+  | 'Norma Técnica Nacional e Internacional'
+  | 'Guía de Seguridad Gubernamental / Estándar'
+  | 'Documento Técnico Oficial del Estado Peruano'
+  | 'Informe Defensorial Oficial del Estado Peruano'
+  | 'Artículo Científico (Conferencia CRYPTO)'
+  | 'Artículo Científico / Grupo de Investigación'
+  | 'Libro / Manual Académico'
+  | 'Artículo Científico (Review)';
 
 export interface ApaReference {
   id: string;
   topic: string;
-  category: 'Libro de Texto Base' | 'Tratado Histórico Original' | 'Artículo Científico (Journal)' | 'Documento Histórico Militar' | 'Estándar Internacional / Normativa';
+  category: ApaReferenceCategory;
   author: string;
   year: string;
   title: string;
@@ -614,6 +629,123 @@ export const APA_REFERENCES: ApaReference[] = [
     displayUrlLabel: 'OpenSSL.org - Manual Oficial de Comandos CLI (genrsa, rsa, pkeyutl, dgst)',
     inTextCitation: '(The OpenSSL Project, 2024)',
     notes: 'Referencia técnica verificable de los comandos utilizados en laboratorio para generación de claves privadas RSA (openssl genrsa), extracción de claves públicas (openssl rsa -pubout), cifrado/descifrado asimétrico (openssl pkeyutl) y auditoría de integridad SHA-256 (openssl dgst -sha256).',
+  },
+  {
+    id: 'inacal_iso27001_2022',
+    topic: 'Norma Técnica Peruana NTP-ISO/IEC 27001:2022: Seguridad de la Información, Ciberseguridad y Control A.8.24 (Criptografía)',
+    category: 'Norma Técnica Nacional e Internacional',
+    author: 'Instituto Nacional de Calidad (INACAL) & International Organization for Standardization (ISO/IEC)',
+    year: '2022',
+    title: 'Norma Técnica Peruana NTP-ISO/IEC 27001:2022. Seguridad de la información, ciberseguridad y protección de la privacidad — Sistemas de gestión de seguridad de la información — Requisitos',
+    source: 'Dirección de Normalización - INACAL, Lima, Perú. (Alineada con ISO/IEC 27001:2022 e ISO/IEC 27002:2022)',
+    doiOrUrl: 'https://www.inacal.gob.pe/',
+    displayUrlLabel: 'INACAL - Catálogo Oficial de Normas Técnicas Peruanas (NTP-ISO/IEC 27001:2022)',
+    inTextCitation: '(INACAL / ISO/IEC 27001, 2022)',
+    notes: 'Norma técnica nacional que adopta el estándar internacional ISO/IEC 27001:2022 en el Perú. En el Anexo A (reorganizado en 4 temas: Organizacional, Personas, Físico y Tecnológico) destaca el Control Tecnológico A.8.24 ("Uso de la criptografía"), el cual exige definir reglas para la utilización de la criptografía y la gestión integral de claves a lo largo de todo su ciclo de vida (generación, almacenamiento seguro en HSM/TPM, distribución, rotación, revocación y destrucción segura), complementado por el Control A.8.20 ("Seguridad en redes") para el uso de canales cifrados como TLS.',
+  },
+  {
+    id: 'ccn_stic_825_ens',
+    topic: 'Guía CCN-STIC 825: Esquema Nacional de Seguridad (ENS) y Correspondencia con Certificaciones ISO/IEC 27001',
+    category: 'Guía de Seguridad Gubernamental / Estándar',
+    author: 'Centro Criptológico Nacional (CCN)',
+    year: '2026',
+    title: 'Guía de Seguridad de las TIC CCN-STIC 825: Esquema Nacional de Seguridad — Certificaciones 27001',
+    source: 'Centro Criptológico Nacional (CCN-CERT), Ministerio de la Presidencia, Justicia y Relaciones con las Cortes (España)',
+    doiOrUrl: 'https://www.ccn-cert.cni.es/guias/guias-series-ccn-stic/800-guia-esquema-nacional-de-seguridad/825-ccn-stic-825-ens-certificaciones-27001/file.html',
+    displayUrlLabel: 'CCN-CERT - Guía CCN-STIC 825 ENS y Certificaciones 27001',
+    inTextCitation: '(Centro Criptológico Nacional [CCN], 2026)',
+    notes: 'Documento técnico que establece la correspondencia formal entre los controles de ISO/IEC 27001:2022 y las medidas de seguridad del Esquema Nacional de Seguridad (ENS, Real Decreto 311/2022). Detalla la homologación y dimensionamiento de algoritmos criptográficos para las categorías Básica, Media y Alta: cifrado simétrico robusto (AES-256-GCM), firmas asimétricas seguras (RSA >= 3072 bits, ECDSA P-384, Ed25519) y funciones hash seguras (familia SHA-2 y SHA-3), prohibiendo algoritmos con colisiones conocidas como MD5 y SHA-1.',
+  },
+  {
+    id: 'reniec_refirma_iofe_2023',
+    topic: 'Infraestructura Oficial de Firma Electrónica (IOFE), RENIEC ReFirma PDF y Estándares de Firma Digital en el Perú',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    author: 'Registro Nacional de Identificación y Estado Civil (RENIEC) - Dirección de Certificación y Servicios Digitales (DCSD)',
+    year: '2023',
+    title: 'Documento Técnico DT-DCSD/SDSCD-011: Guía de Usuario — Software de Firma Digital ReFirma PDF (Versión 1.0)',
+    source: 'Sub Dirección de Servicios de Certificación Digital (SDSCD) - RENIEC, Lima, Perú',
+    doiOrUrl: 'https://www.reniec.gob.pe/',
+    displayUrlLabel: 'RENIEC - Documento Técnico DT-DCSD/SDSCD-011 ReFirma PDF e IOFE',
+    inTextCitation: '(RENIEC / DCSD, 2023)',
+    notes: 'Manual técnico oficial del software de firma digital ReFirma PDF, acreditado ante INDECOPI como Autoridad Administrativa Competente (AAC) dentro de la Infraestructura Oficial de Firma Electrónica (IOFE), en concordancia con la Ley N° 27269 (Ley de Firmas y Certificados Digitales) y el D.S. N° 029-2021-PCM. Detalla la arquitectura de firma basada en tarjetas inteligentes (DNIe), comunicación APDU/PKCS#11, cálculo del hash SHA-256 en la aplicación cliente, firma del hash dentro del coprocesador criptográfico mediante RSA de 2048 bits sin extraer la clave privada, generación de contenedores PAdES-BES/LTV, sellado de tiempo (TSA) y verificación de vigencia y no-revocación en línea mediante CRL y protocolo OCSP.',
+  },
+  {
+    id: 'defensoria_ciberdelincuencia_2023',
+    topic: 'Informe Defensorial N° 001-2023-DP/ADHPD: La Ciberdelincuencia en el Perú, Ley N° 30096 y Salvaguardas Criptográficas Obligatorias',
+    category: 'Informe Defensorial Oficial del Estado Peruano',
+    author: 'Defensoría del Pueblo del Perú - Adjuntía para los Derechos Humanos y las Personas con Discapacidad (ADHPD)',
+    year: '2023',
+    title: 'Informe Defensorial N° 001-2023-DP/ADHPD: La Ciberdelincuencia en el Perú — Estrategias y Retos del Estado',
+    source: 'Serie Informes Defensoriales, Primera Edición, Lima, Perú. (Alineado con Ley N° 30096, Ley N° 30171 y Resolución SBS N° 504-2021)',
+    doiOrUrl: 'https://www.defensoria.gob.pe/informes-defensoriales/',
+    displayUrlLabel: 'Defensoría del Pueblo del Perú - Informe Defensorial N° 001-2023-DP/ADHPD',
+    inTextCitation: '(Defensoría del Pueblo del Perú, 2023)',
+    notes: 'Investigación exhaustiva sobre la ciberdelincuencia y la protección de derechos fundamentales en entornos digitales peruanos. Analiza la tipificación penal bajo la Ley N° 30096 (Ley de Delitos Informáticos) modificada por Ley N° 30171: fraude informático (Art. 8, el delito más recurrente en banca con más del 70% de denuncias), suplantación de identidad (Art. 9), acceso ilícito (Art. 2) e interceptación no autorizada (Art. 3). Establece el rol mandatorio de la criptografía (cifrado en reposo AES-256, cifrado en tránsito TLS 1.3 y firmas digitales seguras) y de la autenticación reforzada/MFA (Resolución SBS N° 504-2021) como controles tecnológicos ineludibles para mitigar Phishing, Smishing, SIM Swapping y ataques Man-in-the-Middle.',
+  },
+  {
+    id: 'shattered_sha1_2017',
+    topic: 'Ataque SHAttered: La Primera Colisión Práctica contra SHA-1 Completo y la Necesidad de Migración a SHA-256 y SHA-3',
+    category: 'Artículo Científico (Conferencia CRYPTO)',
+    author: 'Stevens, M., Bursztein, E., Karpman, P., Albertini, A., & Markov, Y.',
+    year: '2017',
+    title: 'The First Collision for Full SHA-1',
+    source: 'Advances in Cryptology – CRYPTO 2017, Lecture Notes in Computer Science (LNCS), Vol. 10401, pp. 570–596. Springer, Cham',
+    doiOrUrl: 'https://doi.org/10.1007/978-3-319-63688-7_19',
+    displayUrlLabel: 'CRYPTO 2017 & CWI/Google - SHAttered: The First Collision for Full SHA-1',
+    inTextCitation: '(Stevens et al. / SHAttered, 2017)',
+    notes: 'Hito histórico en el criptoanálisis de funciones hash: demostración práctica de dos archivos PDF visualmente diferentes con el mismo resumen criptográfico SHA-1 ("38762cf7f55934b34d179ae6a4c80cadccbb7f0a"), alcanzada con un costo computacional de 2^63.1 evaluaciones de la función de compresión (aproximadamente 9 trillones de operaciones SHA-1, equivalente a 6,500 años de cómputo en CPU y 110 años en GPU). Este ataque probó que SHA-1 es inseguro para firmas digitales y certificados SSL/TLS, acelerando su revocación definitiva en navegadores, sistemas operativos y normativas de seguridad.',
+  },
+  {
+    id: 'vaughn_borowczak_sac_2024',
+    topic: 'Criterio Estricto de Avalancha (SAC) en SHA-256 y Resistencia a Ataques de Inversión',
+    category: 'Artículo Científico (Journal)',
+    author: 'Vaughn, R., & Borowczak, M.',
+    year: '2024',
+    title: 'Strict Avalanche Criterion of SHA-256 and Sub-Function-Removed Variants',
+    source: 'Cryptography, Volumen 8, Número 3, Artículo 40, pp. 1–12. MDPI. ISSN: 2410-387X',
+    doiOrUrl: 'https://doi.org/10.3390/cryptography8030040',
+    displayUrlLabel: 'MDPI Cryptography - Strict Avalanche Criterion of SHA-256 (2024)',
+    inTextCitation: '(Vaughn & Borowczak, 2024)',
+    notes: 'Estudio matemático y experimental que demuestra que la función hash estándar SHA-256 cumple con alta precisión el Criterio Estricto de Avalancha (SAC - Strict Avalanche Criterion): al modificar un único bit en el mensaje de entrada, cada bit del resumen de 256 bits cambia con una probabilidad exacta de p = 0.5 (50%), garantizando máxima difusión y frustrando ataques basados en aproximaciones lineales o diferenciales.',
+  },
+  {
+    id: 'softsolution_hash_utp_2024',
+    topic: 'Técnicas de Hashing y Dispersión para Protección de Datos e Indexación en Tiempo Constante O(1)',
+    category: 'Artículo Científico / Grupo de Investigación',
+    author: 'Sánchez, S., Domínguez, P., Velásquez, L., & Tejedor-Morales, M. Y.',
+    year: '2024',
+    title: 'Hashing: Técnicas y Hash para la Protección de Datos',
+    source: 'SoftSolution Group, Universidad Tecnológica de Panamá (UTP), Centro Regional de Coclé',
+    doiOrUrl: 'https://utp.ac.pa/',
+    displayUrlLabel: 'Universidad Tecnológica de Panamá - SoftSolution Group: Hashing y Protección de Datos',
+    inTextCitation: '(Sánchez, Domínguez, Velásquez & Tejedor-Morales, 2024)',
+    notes: 'Análisis comparativo entre el hashing en estructuras de datos clásicas (Residuo, Cuadrado Medio, Plegamiento y técnicas de resolución de colisiones por direccionamiento abierto frente a encadenamiento) y las funciones hash criptográficas unidireccionales (OWHF). Examina el balance entre velocidad de recuperación en tiempo constante O(1) y robustez frente a colisiones maliciosas.',
+  },
+  {
+    id: 'ramio_criptografia_clasica_2020',
+    topic: 'Criptosistemas Clásicos: Cifrados Monoalfabéticos, Polialfabéticos, Transposiciones y Criptoanálisis de Frecuencias',
+    category: 'Libro / Manual Académico',
+    author: 'Ramió Aguirre, J.',
+    year: '2020',
+    title: 'Criptosistemas Clásicos: Técnicas de Sustitución, Transposición y Métodos de Criptoanálisis',
+    source: 'Universidad Politécnica de Madrid (UPM) y Red Temática de Seguridad de la Información (CriptoRed)',
+    doiOrUrl: 'http://www.criptored.upm.es/',
+    displayUrlLabel: 'CriptoRed UPM - Manual y Tratado de Criptosistemas Clásicos (Ramió Aguirre)',
+    inTextCitation: '(Ramió Aguirre, 2020)',
+    notes: 'Tratado de referencia sobre criptografía clásica: detalla los sistemas de sustitución monoalfabética (César, Afín), sustitución polialfabética (Disco de Alberti, Tabula Recta de Trithemius, Vigenère, Beaufort, Autoclave), sustitución digrámica (Playfair 5x5 con letra comodín), cifrado matricial de Hill, cifrados de transposición (series numéricas m1/m2/m3, filas con comodín, columnar simple y doble, escítala espartana) y técnicas de criptoanálisis estadístico (Test de Kasiski e Índice de Coincidencia de Friedman).',
+  },
+  {
+    id: 'pqc_electronics_2026',
+    topic: 'Criptografía Post-Cuántica (PQC), Algoritmos de Shor y Grover y Transición de Estándares NIST (FIPS 203, 204, 205)',
+    category: 'Artículo Científico (Review)',
+    author: 'Sookhak, M., et al.',
+    year: '2026',
+    title: 'Post-Quantum Cryptography and State-of-the-Art Migration: Security, Performance, and Implementation Challenges',
+    source: 'Electronics, Volumen 15, Número 4, Artículo 1447, pp. 1–54. MDPI. ISSN: 2079-9292',
+    doiOrUrl: 'https://doi.org/10.3390/electronics15041447',
+    displayUrlLabel: 'MDPI Electronics - Post-Quantum Cryptography Migration (2026)',
+    inTextCitation: '(Sookhak et al. / Electronics, 2026)',
+    notes: 'Panorama exhaustivo sobre la amenaza de los computadores cuánticos: el algoritmo de Shor rompe RSA, DSA y ECDH en tiempo polinómico O(log N), mientras que el algoritmo de Grover reduce a la mitad la seguridad efectiva de las funciones hash (de 256 a 128 bits cuánticos) y del cifrado simétrico AES (de 256 a 128 bits). Detalla los nuevos estándares del NIST: FIPS 203 (ML-KEM basado en retículos), FIPS 204 (ML-DSA basado en retículos) y FIPS 205 (SLH-DSA basado en árboles de hash sin dependencias algebraicas) y los esquemas de migración híbrida clásica-cuántica.',
   },
 ];
 
@@ -1700,5 +1832,331 @@ Cita académica: (Lakshman & Malik / Apache Cassandra, 2010; Netflix TechBlog, 2
       Se requiere Apache Cassandra (NoSQL), capaz de registrar millones de escrituras por segundo (qué vio el usuario, en qué segundo pausó, calificaciones e interacciones).
    2. Entrega Instantánea al Usuario en Tiempo Real (Baja Latencia):
       Los motores de recomendación procesan el historial de Cassandra y precalculan la página de inicio personalizada de cada perfil, guardando el resultado en EVCache (base de datos clave-valor en memoria). Cuando el usuario abre Netflix, sus preferencias se sirven en milisegundos desde EVCache con complejidad O(1).`,
+  },
+  {
+    id: 'iso27001_control_a824_gestion_claves',
+    title: 'NTP-ISO/IEC 27001:2022 y Control A.8.24: Uso de la Criptografía y Ciclo de Vida de Claves en el SGSI',
+    category: 'Estándar de Seguridad / Gestión de Riesgos',
+    citation: '(INACAL / ISO/IEC 27001, 2022; Centro Criptológico Nacional [CCN], 2026)',
+    content: `1. CONTEXTO NORMATIVO: LA NORMA NTP-ISO/IEC 27001:2022 EN EL PERÚ
+La norma técnica peruana NTP-ISO/IEC 27001:2022, adoptada por el Instituto Nacional de Calidad (INACAL) en alineación con el estándar internacional ISO/IEC 27001:2022, define los requisitos formales para establecer, implementar, mantener y mejorar continuamente un Sistema de Gestión de Seguridad de la Información (SGSI).
+
+En su edición 2022, el Anexo A de controles fue completamente reestructurado y simplificado en 4 temáticas esenciales (reduciendo de 114 a 93 controles):
+   • Cláusula 5: Controles Organizacionales (37 controles).
+   • Cláusula 6: Controles de Personas (8 controles).
+   • Cláusula 7: Controles Físicos (14 controles).
+   • Cláusula 8: Controles Tecnológicos (34 controles).
+
+2. EL CONTROL TECNOLÓGICO A.8.24 ("USO DE LA CRIPTOGRAFÍA"):
+El Control A.8.24 exige que la organización defina, implemente y supervise políticas estrictas sobre el uso de la criptografía y la gestión de claves para proteger la confidencialidad, autenticidad, integridad y el no repudio de la información crítica:
+   • Política de Criptografía:
+     - Definición de algoritmos aprobados según el nivel de sensibilidad de los activos (ej. AES-256 para reposo, TLS 1.3 para tránsito, SHA-256 / SHA-3 para integridad, y RSA >= 3072 bits o ECDSA P-384 para firmas digitales).
+     - Prohibición expresa de algoritmos obsoletos o vulnerables a ataques de colisión y compromiso de clave (DES, 3DES, RC4, MD5, SHA-1).
+   • Control A.8.20 ("Seguridad en Redes"):
+     - Complementa al Control A.8.24 exigiendo la protección del tráfico que transita por redes internas y públicas mediante canales cifrados de transporte (HTTPS sobre puerto TCP 443, SSH puerto 22, IPSec).
+
+3. GESTIÓN INTEGRAL DEL CICLO DE VIDA DE CLAVES CRIPTOGRÁFICAS (KEY LIFECYCLE MANAGEMENT):
+El control A.8.24 estipula que la robustez de un sistema criptográfico no depende únicamente del algoritmo, sino primordialmente de la custodia y administración de sus claves. El ciclo de vida de claves consta de 7 fases obligatorias:
+   1. Generación Segura:
+      - Las claves deben crearse utilizando Generadores de Números Aleatorios Criptográficamente Seguros (CSPRNG) o fuentes de entropía física en hardware.
+      - Se deben emplear longitudes conformes a las recomendaciones vigentes (NIST SP 800-57 y CCN-STIC 825).
+   2. Almacenamiento Protegido:
+      - Las claves maestras y privadas nunca deben almacenarse en texto plano en el código fuente, repositorios Git ni bases de datos convencionales.
+      - Se exige el uso de Módulos de Seguridad de Hardware (Hardware Security Modules - HSM certificados FIPS 140-2/140-3 Nivel 3), Módulos de Plataforma Confiable (TPM) o tarjetas inteligentes con microcontroladores seguros (Smart Cards como el DNI electrónico).
+   3. Distribución Segura:
+      - Transporte mediante canales autenticados y cifrados, o derivación de claves mediante protocolos de acuerdo como Diffie-Hellman Efímero con Curvas Elípticas (ECDHE) o encapsulamiento KEM.
+   4. Respaldo y Custodia (Key Escrow & Recovery):
+      - Procedimientos de respaldo cifrado y recuperación ante desastres mediante esquemas de control dual y división de secretos (ej. Secreto Compartido de Shamir, donde se requieren M de N custodios para recomponer una clave raíz).
+   5. Rotación Periódica:
+      - Reemplazo programado de claves criptográficas según su criptoperiodo (tiempo máximo durante el cual una clave puede utilizarse legítimamente para evitar acumulación de texto cifrado susceptible a criptoanálisis).
+   6. Revocación Inmediata:
+      - Mecanismos de desactivación instantánea en caso de sospecha de compromiso, pérdida de custodia o cese de personal autorizado, publicando listas de revocación de certificados (CRL) y servicios de validación de estado en línea (OCSP).
+   7. Destrucción Definitiva (Crypto-Shredding):
+      - Sobreescritura criptográfica irreversible y desmagnetización física de los medios de almacenamiento para asegurar que las claves retiradas no puedan recuperarse bajo ninguna técnica forense.
+
+4. CORRESPONDENCIA CON EL ESQUEMA NACIONAL DE SEGURIDAD (CCN-STIC 825 / ENS):
+La guía CCN-STIC 825 del Centro Criptológico Nacional establece el puente entre ISO/IEC 27001 y las medidas de seguridad del Esquema Nacional de Seguridad (ENS, RD 311/2022):
+   • Categoría Básica: Aplicación de cifrado estándar (AES-128, RSA 2048, SHA-256) en transacciones no críticas.
+   • Categoría Media: Cifrado robusto obligatorio en reposo y tránsito (AES-256, RSA >= 3072 o curvas elípticas P-256/P-384, SHA-384/512) y gestión de claves con segregación de funciones.
+   • Categoría Alta: Almacenamiento exclusivo en HSM certificados, autenticación mutua TLS obligatoria (mTLS), firmas digitales cualificadas y planificación de migración hacia criptografía post-cuántica (PQC).`,
+  },
+  {
+    id: 'iofe_peru_reniec_refirma_pdf_dnie',
+    title: 'Infraestructura Oficial de Firma Electrónica (IOFE), RENIEC ReFirma PDF y el Ecosistema de Firma Digital en el Perú',
+    category: 'Marco Legal y Normativo Nacional',
+    citation: '(RENIEC / DCSD, 2023; Presidencia del Consejo de Ministros [PCM], 2021; INDECOPI, 2021)',
+    content: `1. MARCO LEGAL DE LA FIRMA DIGITAL EN EL PERÚ: LEY N° 27269 Y D.S. N° 029-2021-PCM
+En el ordenamiento jurídico peruano, la firma digital goza de la misma validez y eficacia jurídica que la firma manuscrita, otorgando garantías plenas de:
+   • Autenticidad: Vinculación fehaciente entre el firmante y el documento.
+   • Integridad: Certeza matemática de que el documento no fue alterado tras su firma.
+   • No Repudio: Imposibilidad de que el emisor niegue la autoría o suscripción del mensaje.
+
+Marco normativo aplicable:
+   • Ley N° 27269 (Ley de Firmas y Certificados Digitales): Base legal fundamental que reconoce la firma electrónica y define a la firma digital como aquella firma electrónica que utiliza una técnica de criptografía asimétrica y cuenta con un certificado digital emitido por una entidad acreditada.
+   • D.S. N° 052-2008-PCM y D.S. N° 029-2021-PCM (Reglamento de la Ley de Gobierno Digital): Regulan la Infraestructura Oficial de Firma Electrónica (IOFE) y las plataformas de servicios digitales del Estado peruano.
+
+2. ARQUITECTURA DE LA INFRAESTRUCTURA OFICIAL DE FIRMA ELECTRÓNICA (IOFE):
+La IOFE es el sistema confiable, acreditado y supervisado por el Estado peruano, estructurado en roles jerárquicos:
+   • Autoridad Administrativa Competente (AAC - INDECOPI):
+     - Acredita, supervisa y audita a los Prestadores de Servicios de Certificación Digital (PSCD).
+   • Entidad de Certificación Nacional del Estado Peruano (ECERNEP - RENIEC):
+     - Administrada por la Dirección de Certificación y Servicios Digitales (DCSD) del RENIEC. Actúa como Autoridad de Certificación Raíz para el sector público peruano, emitiendo certificados para entidades de certificación subordinadas.
+   • Entidades de Certificación (EC):
+     - Emiten certificados digitales a personas naturales (ciudadanos con DNIe), personas jurídicas y servidores públicos.
+   • Entidades de Registro o Verificación (EREP):
+     - Comprueban la identidad física y los datos biométricos de los solicitantes antes de autorizar la emisión de certificados.
+
+3. EL SOFTWARE OFICIAL "REFIRMA PDF" (DOCUMENTO TÉCNICO DT-DCSD/SDSCD-011):
+El RENIEC desarrolló la plataforma ReFirma PDF como el aplicativo informático oficial para la firma y validación de documentos en formato PDF en el Estado:
+   • Estándar PAdES (PDF Advanced Electronic Signatures):
+     - Genera perfiles PAdES-BES (Basic Electronic Signature) y PAdES-LTV (Long Term Validation), incrustando en el contenedor PDF el certificado X.509, la firma digital y las respuestas OCSP / CRL para permitir la verificación forense incluso décadas después de la firma.
+   • Sellado de Tiempo (Time Stamping Authority - TSA):
+     - Integra marcas de tiempo provistas por un prestador de valor añadido acreditado (TSA), probando con certeza legal el instante cronológico exacto en que se suscribió el documento.
+   • Validación en Línea:
+     - ReFirma consulta automáticamente las Listas de Revocación de Certificados (CRL) y el protocolo de estado de certificados en línea (OCSP - RFC 6960) para garantizar que el certificado no esté revocado, vencido o suspendido al momento de la firma.
+
+4. INTERACCIÓN CRIPTOGRÁFICA CON EL DNI ELECTRÓNICO (DNIe):
+El proceso de firma digital mediante DNIe y ReFirma PDF demuestra la separación rigurosa de responsabilidades:
+   1. Lectura de Identidad: El lector de tarjetas inteligentes establece comunicación mediante el estándar ISO/IEC 7816 y el controlador PKCS#11 / Minidriver de Microsoft CAPI.
+   2. Hashing en la Estación de Trabajo: ReFirma PDF procesa el archivo PDF localmente y calcula su digest SHA-256 (32 bytes).
+   3. Transmisión del Resumen: La computadora envía exclusivamente los 32 bytes del hash hacia el chip del DNIe a través de una trama APDU (Application Protocol Data Unit). El archivo PDF original de 10 MB, 50 MB o más jamás entra al chip.
+   4. Firma en Coprocesador Seguro: El chip valida el PIN del usuario. Tras la autorización, el coprocesador criptográfico interno cifra el hash con la clave privada RSA de 2048 bits sellada en el chip: S = (Hash)^d mod n. La clave privada 'd' NUNCA viaja a la memoria RAM de la computadora.
+   5. Incrustación en el PDF: El chip devuelve los bytes de la firma digital 'S', los cuales son ensamblados por ReFirma PDF junto con la cadena X.509 en el archivo firmado final.`,
+  },
+  {
+    id: 'ciberdelincuencia_ley30096_salvaguardas_cripto',
+    title: 'Ciberdelincuencia en el Perú (Informe Defensorial N° 001-2023), Ley N° 30096 y Salvaguardas Criptográficas Obligatorias',
+    category: 'Ciberdelincuencia y Marco Penal Digital',
+    citation: '(Defensoría del Pueblo del Perú, 2023; Congreso de la República del Perú, 2013; SBS, 2021)',
+    content: `1. DIAGNÓSTICO DE LA CIBERDELINCUENCIA EN EL PERÚ (INFORME DEFENSORIAL N° 001-2023-DP/ADHPD):
+El Informe Defensorial N° 001-2023-DP/ADHPD, elaborado por la Defensoría del Pueblo del Perú, documenta un incremento exponencial en los delitos cometidos en entornos digitales a raíz de la digitalización bancaria y el comercio electrónico post-pandemia.
+
+La Defensoría concluye que la ciberdelincuencia no solo lesiona el patrimonio de los usuarios, sino que vulnera derechos fundamentales como la privacidad (secreto de las comunicaciones), la identidad digital y la seguridad ciudadana. La brecha principal identificada radica en la insuficiente implementación de controles técnicos de ciberseguridad y criptografía defensiva en las plataformas de intermediación financiera y servicios públicos.
+
+2. MARCO PENAL DE DELITOS INFORMÁTICOS EN EL PERÚ: LEY N° 30096 (Y SU MODIFICATORIA LEY N° 30171):
+La Ley N° 30096 tipifica las conductas delictivas que vulneran sistemas y datos informáticos en el Perú:
+   • Artículo 2 (Acceso Ilícito): Penetración no autorizada a sistemas informáticos o vulneración de medidas de seguridad.
+   • Artículo 3 (Atentado a la Integridad de Datos): Alteración, daño, borrado o modificación indebida de datos almacenados o en tránsito.
+   • Artículo 4 (Interceptación Indebida de Datos): Escucha o captura no autorizada de transmisiones de datos no públicas (ataques Sniffing y Man-in-the-Middle).
+   • Artículo 8 (Fraude Informático): El delito con mayor incidencia en el Perú (más del 70% de las denuncias según la División de Investigación de Delitos de Alta Tecnología - DIVINDAT de la Policía Nacional). Implica la manipulación indebida de transferencias, transacciones bancarias y fondos utilizando datos sustraídos.
+   • Artículo 9 (Suplantación de Identidad): Creación de identidades digitales ficticias o apropiación ilegítima de la identidad de un tercero en medios digitales, redes sociales o plataformas transaccionales.
+
+3. VECTORES DE ATAQUE FRECUENTES EN EL ENTORNO PERUANO:
+   • Phishing y Smishing: Sitios web clones de entidades bancarias peruanas y mensajes SMS engañosos para cosechar credenciales.
+   • SIM Swapping (Clonación de Línea Móvil): Suplantación física o digital ante operadoras telefónicas para desviar los códigos de verificación SMS (OTP) utilizados indebidamente como segundo factor.
+   • Man-in-the-Middle (MITM) en Redes Públicas: Interceptación de credenciales bancarias transmitidas por canales no cifrados (HTTP puerto 80) o con validación deficiente de certificados X.509.
+
+4. LA CRIPTOGRAFÍA COMO CONTROL MITIGANTE OBLIGATORIO:
+La Defensoría del Pueblo y la Superintendencia de Banca, Seguros y AFP (SBS - Resolución SBS N° 504-2021 "Reglamento para la Gestión de la Seguridad de la Información y la Ciberseguridad") establecen salvaguardas técnicas ineludibles:
+   1. Mitigación contra Interceptación (Art. 4) y MITM:
+      - Uso obligatorio de TLS 1.3 con Ciphersuites AEAD (AES-256-GCM / ChaCha20-Poly1305), desactivación de puertos inseguros (80, 21, 23) y adopción forzada de HSTS (HTTP Strict Transport Security).
+   2. Mitigación contra Fraude Informático (Art. 8):
+      - Cifrado en reposo (TDE con AES-256) de bases de datos de clientes, tokenización de números de tarjetas de crédito (PCI-DSS) y almacenamiento de contraseñas con funciones de dispersión lentas y con sal (Argon2id, PBKDF2 o bcrypt), impidiendo el descifrado masivo en caso de filtración de bases de datos.
+   3. Mitigación contra Suplantación de Identidad (Art. 9) y SIM Swapping:
+      - Despliegue de Firma Digital acreditada (IOFE / DNIe) y sustitución del SMS inseguro por mecanismos de Autenticación Multifactor Robusta (MFA FIDO2 / WebAuthn basada en criptografía asimétrica de clave pública y pares de claves en hardware).
+   4. Mitigación contra Atentado a la Integridad (Art. 3):
+      - Códigos de Autenticación de Mensajes basados en Hash (HMAC-SHA256) y sellos digitales de integridad, evidenciando de forma matemática e inmediata cualquier alteración de montos o cuentas de destino en transferencias electrónicas.`,
+  },
+  {
+    id: 'colapso_sha1_shattered_sac_sha256_postcuantica',
+    title: 'De la Ruptura de SHA-1 (Ataque SHAttered de Google) al Criterio Estricto de Avalancha (SAC) de SHA-256 y la Criptografía Post-Cuántica',
+    category: 'Criptoanálisis de Hashes y Transición Cuántica',
+    citation: '(Stevens et al. / SHAttered, 2017; Vaughn & Borowczak, 2024; Sookhak et al. / Electronics, 2026)',
+    content: `1. EL COLAPSO PRÁCTICO DE SHA-1: EL ATAQUE SHATTERED (CWI & GOOGLE, 2017)
+Durante años, los estándares criptográficos asumieron que las debilidades teóricas de SHA-1 no amenazaban aplicaciones del mundo real. Sin embargo, en febrero de 2017, investigadores del CWI Amsterdam y Google (Marc Stevens, Elie Bursztein et al.) publicaron el ataque "SHAttered", produciendo la primera colisión completa en archivos PDF del mundo real:
+   • Dos documentos PDF con contenido visual radicalmente distinto (uno con fondo azul y otro con fondo rojo, contratos contradictorios) arrojaron exactamente el mismo hash SHA-1:
+     38762cf7f55934b34d179ae6a4c80cadccbb7f0a
+   • Complejidad del ataque: Requirió 2^63.1 evaluaciones de la función de compresión SHA-1. Aunque enorme, fue 100,000 veces más rápido que la fuerza bruta genérica predicha por la paradoja del cumpleaños (2^80).
+   • Consecuencia inmediata: Demostró que un atacante puede inducir a una víctima a firmar digitalmente un documento legítimo y luego transferir la firma válida a un documento malicioso con hash idéntico. La comunidad internacional, el CA/Browser Forum, NIST y los navegadores web revocaron SHA-1 de inmediato en certificados SSL/TLS y firmas digitales.
+
+2. EL CRITERIO ESTRICTO DE AVALANCHA (STRICT AVALANCHE CRITERION - SAC) EN SHA-256:
+Para reemplazar funciones comprometidas como MD5 y SHA-1, el estándar SHA-256 (FIPS 180-4) fue diseñado con un estricto cumplimiento del principio de difusión formulado por Claude Shannon:
+   • Definición de SAC (Vaughn & Borowczak, 2024):
+     Una función hash satisface el Criterio Estricto de Avalancha si, cada vez que un único bit del mensaje de entrada es invertido (de 0 a 1 o viceversa), cada bit individual del resumen de salida (digest) de 256 bits cambia con una probabilidad exacta de p = 0.5 (50%).
+   • Demostración Experimental en Laboratorio:
+     - Archivo base: "prueba.txt" -> Hash SHA-256 (64 caracteres hexadecimales / 256 bits).
+     - Archivo modificado: "prueba.txt." (se añade un único carácter / 8 bits) -> El hash resultante difiere en aproximadamente 128 de los 256 bits (difusión ~50%).
+     - Los primeros caracteres hexadecimales divergen de inmediato, demostrando que no existe correlación lineal entre entrada y salida.
+
+3. EVOLUCIÓN DESDE TABLAS HASH CLÁSICAS HASTA FUNCIONES CRIPTOGRÁFICAS (UTP SOFTSOLUTION, 2024):
+Es crucial distinguir entre las funciones de hash para estructuras de datos y las funciones hash criptográficas:
+   • Hashing en Estructuras de Datos (Búsqueda en O(1)):
+     - Métodos: Residuo de división h(k) = k mod m, Plegamiento (Folding) y Cuadrado Medio (Mid-Square).
+     - Objetivo: Distribución uniforme de claves en cubetas (buckets) de memoria RAM para lograr búsquedas instantáneas O(1).
+     - Manejo de colisiones: Direccionamiento abierto (sondeo lineal, sondeo cuadrático, doble dispersión) o encadenamiento separado (Separate Chaining). No ofrecen resistencia frente a atacantes maliciosos.
+   • Funciones Hash Criptográficas (One-Way Hash Functions - OWHF):
+     - Exigen tres propiedades inviolables: Resistencia a la Preimagen (unidireccionalidad), Resistencia a la Segunda Preimagen (imposible encontrar M2 tal que H(M1)=H(M2)) y Resistencia a Colisiones (imposible encontrar cualquier par M1 != M2 con H(M1)=H(M2)).
+
+4. LA AMENAZA CUÁNTICA Y LA TRANSICIÓN A LA CRIPTOGRAFÍA POST-CUÁNTICA (PQC):
+La computación cuántica introduce algoritmos que alteran la seguridad de la criptografía actual:
+   • Algoritmo de Shor (1994): Resuelve el problema del logaritmo discreto y la factorización de enteros en tiempo polinómico O(log N). Rompe por completo RSA, DSA, Diffie-Hellman y Curvas Elípticas (ECDSA/ECDH).
+   • Algoritmo de Grover (1996): Acelera la búsqueda en bases de datos no estructuradas de O(N) a O(sqrt(N)).
+     - Para funciones hash: Reduce la resistencia a preimágenes de 2^n a 2^(n/2). Una función de 256 bits como SHA-256 o SHA3-256 conserva 128 bits de seguridad cuántica efectiva, lo cual permanece seguro contra computadoras cuánticas de gran escala.
+     - Para cifrado simétrico: AES-128 se reduce a 64 bits (inseguro); por ello, los estándares exigen migrar a AES-256 (que mantiene 128 bits de seguridad cuántica).
+   • Estándares Post-Cuánticos del NIST (FIPS 203, 204 y 205):
+     - FIPS 203 (ML-KEM): Intercambio de claves basado en retículos modulares (Kyber).
+     - FIPS 204 (ML-DSA): Firmas digitales basadas en retículos (Dilithium).
+     - FIPS 205 (SLH-DSA): Firmas digitales sin estado basadas estrictamente en árboles de funciones hash (SPHINCS+), inmunes a ataques algebraicos cuánticos.`,
+  },
+  {
+    id: 'matriz_relaciones_multidisciplinaria',
+    title: 'Matriz Multidisciplinaria de Relaciones Criptográficas: Fundamento Matemático, Implementación Técnica, Normativa Internacional, Marco Legal Peruano y Amenazas Mitigadas',
+    category: 'Arquitectura y Mapeo Multidisciplinario',
+    citation: '(INACAL / ISO/IEC 27001, 2022; Centro Criptológico Nacional [CCN], 2026; Defensoría del Pueblo del Perú, 2023; RENIEC / DCSD, 2023)',
+    content: `1. VISIÓN INTEGRAL: EL MAPA DE RELACIONES CRIPTOGRÁFICAS
+La criptografía no es una colección de algoritmos aislados, sino un ecosistema interconectado donde la teoría matemática alimenta la implementación tecnológica, la cual se regula mediante estándares internacionales (ISO 27001, ENS, NIST) y marcos jurídicos nacionales (RENIEC, INDECOPI, Ley de Delitos Informáticos) para neutralizar amenazas del mundo real.
+
+2. MAPEO MULTIDIMENSIONAL POR DOMINIO CRIPTOGRÁFICO:
+
+DOMINIO 1: CRIPTOGRAFÍA CLÁSICA (SUSTITUCIÓN, TRANSPOSICIÓN Y CRIPTOANÁLISIS)
+   • Algoritmos: Cifrado César, Afín, Disco de Alberti (polialfabético con índices móviles), Tabula Recta de Trithemius, Vigenère, Playfair (digrámico 5x5), Hill (álgebra matricial mod 26/27) y Transposiciones (Series m1/m2/m3, Filas, Columnar, Escítala).
+   • Fundamento Matemático: Aritmética modular mod m, matrices invertibles (det(K) coprimo con m), permutaciones geométricas y análisis de frecuencias estadísticas (Kasiski e Índice de Friedman IC).
+   • Relación con Criptografía Moderna: Constituyen la base conceptual del principio de Confusión y Difusión postulado por Claude Shannon (1949). La sustitución clásica evolucionó hacia las S-Boxes de DES/AES (confusión) y la transposición clásica evolucionó hacia ShiftRows / MixColumns / P-Boxes (difusión).
+   • Vulnerabilidad Histórica Mitigada: Criptoanálisis de frecuencia sobre monoalfabetos mediante distribución uniforme y dispersión de caracteres.
+
+DOMINIO 2: CRIPTOGRAFÍA SIMÉTRICA DE BLOQUES Y FLUJO
+   • Algoritmos: DES (Red de Feistel de 16 rondas, 56 bits), Triple DES (3DES con 2 o 3 claves), AES-128 / AES-192 / AES-256 (Rijndael, estructura SPN de 10/12/14 rondas en campos finitos GF(2^8)) y Modos de Operación (ECB inseguro vs CBC con vector de inicialización IV).
+   • Fundamento Matemático: Operaciones a nivel de bit (XOR, rotaciones), polinomios irreducibles m(x) = x^8 + x^4 + x^3 + x + 1 en GF(2^8), y matrices de multiplicación lineal.
+   • Normativa Internacional: ISO/IEC 27001:2022 Control A.8.24 ("Uso de la criptografía"), Guía CCN-STIC 825 (categorías Media y Alta del ENS exigen AES-256), NIST FIPS 197 Update 1.
+   • Marco Legal Peruano: Ley N° 29733 (Ley de Protección de Datos Personales - Directiva de Seguridad de Información), exigiendo cifrado robusto de bases de datos que albergan datos sensibles de ciudadanos.
+   • Amenaza Mitigada: Acceso ilícito a medios físicos (Art. 2 Ley N° 30096), robo de laptops/discos duros y fuga de información en servidores corporativos.
+
+DOMINIO 3: CRIPTOGRAFÍA ASIMÉTRICA, PKI Y OPENSSL CLI
+   • Algoritmos: RSA (2048 y 3072 bits, factorización de enteros grandes n = p*q), Curvas Elípticas (ECDSA / Ed25519 sobre campos finitos), Diffie-Hellman Efímero (DHE / ECDHE) y suite OpenSSL CLI (openssl genrsa 2048, rsa -pubout, pkeyutl -encrypt / -decrypt).
+   • Fundamento Matemático: Teorema de Euler, Pequeño Teorema de Fermat, Algoritmo Extendido de Euclides para el inverso modular d = e^-1 mod phi(n), y el Problema del Logaritmo Discreto en Curvas Elípticas (ECDLP).
+   • Normativa Internacional: ISO/IEC 27001 Control A.8.24 (Gestión del ciclo de vida de claves y certificados), NIST FIPS 186-5 (Digital Signature Standard) y BSI TR-02102.
+   • Marco Legal Peruano: Ley N° 27269 (Ley de Firmas y Certificados Digitales), D.S. N° 029-2021-PCM, Infraestructura Oficial de Firma Electrónica (IOFE) y acreditación de Entidades de Certificación por INDECOPI.
+   • Amenaza Mitigada: Suplantación de identidad en canales digitales (Art. 9 Ley N° 30096) y repudio de firmas y transacciones contractuales.
+
+DOMINIO 4: FUNCIONES HASH CRIPTOGRÁFICAS Y SELLADO DE INTEGRIDAD
+   • Algoritmos: SHA-256, SHA-384, SHA-512 (familia SHA-2), SHA-3 (Keccak, estructura esponja de absorción y exprimido) y Códigos de Autenticación HMAC-SHA256.
+   • Fundamento Matemático: Construcción Merkle-Damgard con compresión Davies-Meyer, transformaciones no lineales, y Criterio Estricto de Avalancha (SAC p = 0.5).
+   • Normativa Internacional: NIST FIPS 180-4 (SHA-2), FIPS 202 (SHA-3), y deprecación global de SHA-1 tras el ataque SHAttered de Google (2017).
+   • Marco Legal Peruano: Ley N° 27269 (Integridad inviolable de documentos digitales firmados), Documento Técnico DT-DCSD/SDSCD-011 de RENIEC (ReFirma PDF).
+   • Amenaza Mitigada: Atentado a la integridad de datos informáticos (Art. 3 Ley N° 30096), fraude informático por alteración de montos o beneficiarios en archivos de pago (Art. 8 Ley N° 30096) y colisiones deliberadas de contratos.
+
+DOMINIO 5: PROTOCOLOS SEGUROS DE COMUNICACIÓN (SSL/TLS Y AUDITORÍA DE RED)
+   • Protocolos: SSL/TLS (Subprotocolos Handshake, Record, ChangeCipherSpec y Alert), Handshake de 8 pasos, flujo de paquetes en Wireshark sobre puerto TCP 443, y transición a TLS 1.3 con PFS (Perfect Forward Secrecy).
+   • Fundamento Matemático: Criptografía híbrida: intercambio de claves asimétrico (ECDHE / RSA) para acordar el secreto maestro (Master Secret) + derivación pseudoaleatoria (PRF) + cifrado simétrico masivo autenticado (AEAD AES-256-GCM).
+   • Normativa Internacional: ISO/IEC 27001 Control A.8.20 ("Seguridad en redes"), RFC 5246 (TLS 1.2), RFC 8446 (TLS 1.3), RFC 6335 (Puertos IANA) y Guía CCN-STIC 825 (prohibición de SSL 3.0, TLS 1.0 y TLS 1.1).
+   • Marco Legal Peruano: Resolución SBS N° 504-2021 (Reglamento de Ciberseguridad de la SBS para banca, seguros y AFPs), exigiendo conexiones encriptadas de extremo a extremo en banca por internet y aplicaciones móviles.
+   • Amenaza Mitigada: Interceptación no autorizada de datos (Art. 4 Ley N° 30096), ataques Man-in-the-Middle (MITM), Sniffing en redes Wi-Fi públicas, downgrade de cifrado (FREAK / POODLE) y recolección de credenciales por Phishing.
+
+DOMINIO 6: ESTRUCTURAS DE DATOS, TABLAS HASH Y PERSISTENCIA POLÍGLOTA NoSQL
+   • Tecnologías: Tablas hash con acceso O(1), técnicas de dispersión (Residuo, Cuadrado Medio, Plegamiento), resolución de colisiones (Linear Probing, Double Hashing, Chaining), bases de datos NoSQL clave-valor (Apache Cassandra con Consistent Hashing Murmur3, EVCache en memoria RAM) y bases SQL transaccionales (Amazon Aurora).
+   • Caso de Estudio: Arquitectura de streaming de Netflix (KV DAL de dos niveles para servir recomendaciones e historial personalizado a 260+ millones de usuarios con latencia inferior a 5 milisegundos).
+   • Fundamento Matemático: Mapeo de espacio de claves infinito a espacio de direcciones finito h: K -> {0, 1, ..., m-1}, minimización de agrupamiento primario y secundario, y balanceo de carga en topologías de anillo distribuido.
+   • Relación con la Seguridad: Las tablas hash proveen indexación en tiempo constante O(1) pero requieren funciones de dispersión criptográficamente robustas cuando se exponen a entradas externas, previniendo ataques de Denegación de Servicio por Inundación de Colisiones (HashDoS).`,
+  },
+];
+
+export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
+  {
+    id: 'rel_clasica_sustitucion_shannon',
+    technique: 'Cifrados Clásicos de Sustitución (Alberti, César, Vigenère, Playfair)',
+    domain: 'Clásica',
+    mathFoundation: 'Aritmética modular mod 26/27, sustitución digrámica y tabula recta',
+    isoControl: 'A.8.24 (Fundamento histórico de la confusión)',
+    peruvianLegalFramework: 'NTP-ISO/IEC 27001:2022 (Evolución histórica de algoritmos)',
+    mitigatedThreat: 'Criptoanálisis lingüístico básico sobre textos en lenguaje natural',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Discos de Alberti, Rueda César y Tabula Vigenère',
+    description: 'Pioneros en introducir la propiedad de confusión de Shannon. Su evolución directa derivó en las cajas de sustitución no lineal (S-Boxes) del estándar moderno AES (FIPS 197).',
+  },
+  {
+    id: 'rel_clasica_transposicion_difusion',
+    technique: 'Cifrados de Transposición (Series m1/m2/m3, Columnas, Filas, Escítala)',
+    domain: 'Clásica',
+    mathFoundation: 'Permutaciones finitas y matrices de reordenamiento posicional sin alteración de alfabeto',
+    isoControl: 'A.8.24 (Fundamento histórico de la difusión)',
+    peruvianLegalFramework: 'NTP-ISO/IEC 27001:2022 (Diseño seguro de transformaciones)',
+    mitigatedThreat: 'Ataques de correlación posicional directa',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Calculadora de Transposición y Escítala',
+    description: 'Fundamento geométrico de la propiedad de difusión de Shannon. La reorganización de bytes sin sustitución constituye la base de las capas ShiftRows y MixColumns en AES.',
+  },
+  {
+    id: 'rel_simetrica_aes_tde_reposo',
+    technique: 'Criptografía Simétrica Robusta (AES-256 en Modos CBC y GCM)',
+    domain: 'Simétrica',
+    mathFoundation: 'Redes de Sustitución-Permutación (SPN) en campos finitos Galois GF(2^8) con clave de 256 bits',
+    isoControl: 'A.8.24 (Cifrado de datos en reposo y gestión de claves)',
+    peruvianLegalFramework: 'Ley N° 29733 (Protección de Datos Personales) y Res. SBS N° 504-2021',
+    mitigatedThreat: 'Acceso Ilícito (Art. 2 Ley N° 30096) y Fuga de Datos por Robo de Servidores / Backups',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Simulador de Bloques AES-128 y Modos ECB vs CBC',
+    description: 'Estándar federal e internacional obligatorio para cifrado masivo de discos duros, bases de datos (TDE) y canales de comunicación privada. Resistente a ataques de fuerza bruta.',
+  },
+  {
+    id: 'rel_asimetrica_rsa_openssl_cli',
+    technique: 'Criptografía Asimétrica de Clave Pública (RSA 2048/3072 y OpenSSL CLI)',
+    domain: 'Asimétrica',
+    mathFoundation: 'Teorema de Euler, primalidad y dificultad computacional de la factorización entera grande',
+    isoControl: 'A.8.24 (Gestión de pares de claves públicas/privadas)',
+    peruvianLegalFramework: 'Ley N° 27269 (Firmas Digitales) e Infraestructura Oficial IOFE / INDECOPI',
+    mitigatedThreat: 'Suplantación de Identidad Digital (Art. 9 Ley N° 30096) y Repudio Transaccional',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Consola OpenSSL CLI (genrsa, rsa -pubout, pkeyutl) y Firma Digital',
+    description: 'La clave pública cifra y la clave privada descifra. Permite autenticación inequívoca del emisor y acuerdos seguros de clave en OpenSSL conforme a las directivas de INDECOPI.',
+  },
+  {
+    id: 'rel_hash_sha256_sac_integridad',
+    technique: 'Funciones Hash Criptográficas (SHA-256 con SAC y SHA-3 Esponja)',
+    domain: 'Hash & Integridad',
+    mathFoundation: 'Construcción Merkle-Damgard con compresión unidireccional y Criterio Estricto de Avalancha (p = 0.5)',
+    isoControl: 'A.8.24 (Integridad criptográfica y resumen de datos)',
+    peruvianLegalFramework: 'Ley N° 27269 (Validez de documentos electrónicos) y DT-DCSD/SDSCD-011 (RENIEC)',
+    mitigatedThreat: 'Atentado a la Integridad de Datos (Art. 3 Ley N° 30096) y Fraude Informático (Art. 8)',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Laboratorio de Integridad SHA-256 (prueba.txt) y HMAC',
+    description: 'Garantiza que cualquier modificación en un documento genera un digest completamente divergente. Esencial para la firma de contratos PDF en ReFirma y sellado de auditoría.',
+  },
+  {
+    id: 'rel_hash_shattered_sha1_deprecacion',
+    technique: 'Análisis de Colisiones de Hash (Caso SHAttered SHA-1 y Transición Post-Cuántica)',
+    domain: 'Hash & Integridad',
+    mathFoundation: 'Criptoanálisis diferencial de caminos de colisión (2^63.1) y aceleración cuántica de Grover O(sqrt(N))',
+    isoControl: 'A.8.24 (Prohibición de algoritmos con colisiones conocidas)',
+    peruvianLegalFramework: 'Guía CCN-STIC 825 ENS y Estándares de Acreditación INDECOPI',
+    mitigatedThreat: 'Falsificación de Certificados Digitales y Alteración Silenciosa de Contratos Firmados',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Efecto Avalancha y Comparativa de Funciones Hash',
+    description: 'El ataque SHAttered de Google (2017) produjo dos PDFs distintos con el mismo hash SHA-1, provocando la prohibición global de SHA-1 y obligando a la migración a SHA-256 y SHA-3.',
+  },
+  {
+    id: 'rel_protocolo_tls13_handshake_wireshark',
+    technique: 'Protocolo Seguro SSL/TLS (Handshake de 8 Pasos y Wireshark TCP 443)',
+    domain: 'Protocolos & Redes',
+    mathFoundation: 'Criptografía híbrida: intercambio ECDHE efímero + cifrado simétrico autenticado AEAD + firmas X.509',
+    isoControl: 'A.8.20 (Seguridad en redes) y A.8.24 (Cifrado en tránsito)',
+    peruvianLegalFramework: 'Resolución SBS N° 504-2021 (Seguridad en canales digitales de la banca peruana)',
+    mitigatedThreat: 'Interceptación Indebida (Art. 4 Ley N° 30096), Ataques Man-in-the-Middle (MITM) y Sniffing',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Explorador TLS/PKI (8 Pasos, Wireshark 443 y Taxonomía de Ataques)',
+    description: 'Canal cifrado obligatorio para transacciones web y móviles (HTTPS). Protege credenciales de usuarios frente a espías en redes públicas mediante secreto perfecto hacia adelante (PFS).',
+  },
+  {
+    id: 'rel_dnie_reniec_refirma_iofe',
+    technique: 'Firma Digital Cualificada con DNI Electrónico (RENIEC ReFirma PDF)',
+    domain: 'Asimétrica',
+    mathFoundation: 'Coprocesador criptográfico en hardware (Smart Card ISO 7816) con RSA 2048 y padding PKCS#1 v1.5',
+    isoControl: 'A.8.24 (Protección de claves privadas en hardware seguro)',
+    peruvianLegalFramework: 'Ley N° 27269, D.S. N° 029-2021-PCM y Documento DT-DCSD/SDSCD-011 de RENIEC',
+    mitigatedThreat: 'Suplantación de Identidad (Art. 9 Ley N° 30096) y Desconocimiento de Firma Manuscrita',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Simulador de Firma Digital y DNIe en Smart Cards',
+    description: 'Equivalencia legal plena a la firma manuscrita. La clave privada nunca sale del chip del DNIe; el software ReFirma calcula el hash en la PC y el chip firma únicamente el resumen.',
+  },
+  {
+    id: 'rel_nosql_netflix_tablas_hash',
+    technique: 'Bases de Datos NoSQL y Tablas Hash O(1) (Caso Netflix: Cassandra & EVCache)',
+    domain: 'Bases de Datos & NoSQL',
+    mathFoundation: 'Funciones de dispersión consistente (Murmur3 Consistent Hashing) y tiempo de búsqueda O(1)',
+    isoControl: 'A.8.24 (Disponibilidad y distribución segura de datos)',
+    peruvianLegalFramework: 'NTP-ISO/IEC 27001:2022 (Gestión de la disponibilidad y arquitectura resiliente)',
+    mitigatedThreat: 'Denegación de Servicio (DoS por colisiones) y Pérdida de Disponibilidad Transaccional',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Laboratorio de Hashes y Caso Netflix Clave-Valor',
+    description: 'Implementación industrial de tablas hash para atender 260+ millones de suscriptores con latencia de milisegundos, particionando datos en anillo sin puntos únicos de fallo.',
   },
 ];

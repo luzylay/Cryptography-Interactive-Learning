@@ -26,6 +26,8 @@ import {
   Compass,
   ArrowRight,
   CheckCircle2,
+  GitFork,
+  Scale,
 } from 'lucide-react';
 import {
   KNOWLEDGE_BASE_QA,
@@ -33,8 +35,14 @@ import {
   QACategory,
   QAItem,
 } from '../../crypto/knowledgeBase';
-import { APA_REFERENCES, ENCYCLOPEDIA_ARTICLES, ApaReference } from '../../data/encyclopedia.data';
+import {
+  APA_REFERENCES,
+  ENCYCLOPEDIA_ARTICLES,
+  CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX,
+  ApaReference,
+} from '../../data/encyclopedia.data';
 import { MainTabType, CipherToolId } from '../../types';
+import { CryptographicRelationship } from '../../types/knowledge.types';
 import { Badge, GlassCard, CopyButton, SearchBar } from '../common';
 import { useClipboard } from '../../hooks';
 
@@ -230,15 +238,59 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     tag: 'DNI electrónico',
   },
   {
-    id: 'hashes_nosql',
-    title: 'Hashes, Colisiones & NoSQL',
-    subtitle: 'SHA-256, tablas hash O(1) y clave-valor',
+    id: 'iso27001_a824',
+    title: 'NTP-ISO/IEC 27001 Control A.8.24',
+    subtitle: 'Ciclo de vida de claves criptográficas y HSM',
+    category: 'fundamentos',
+    qaId: 'qa-iso27001-control-a824-gestion-claves',
+    articleId: 'iso27001_control_a824_gestion_claves',
+    labToolId: 'firma',
+    icon: Shield,
+    tag: 'Control A.8.24',
+  },
+  {
+    id: 'iofe_reniec_refirma',
+    title: 'RENIEC ReFirma PDF & DNIe (IOFE)',
+    subtitle: 'Ley 27269, PAdES, Microchip PKCS#11 y TSA',
+    category: 'asimetrico',
+    qaId: 'qa-iofe-reniec-refirma-pdf-dnie-ley27269',
+    articleId: 'iofe_peru_reniec_refirma_pdf_dnie',
+    labToolId: 'firma',
+    icon: FileSignature,
+    tag: 'ReFirma PDF',
+  },
+  {
+    id: 'ley30096_ciberdelincuencia',
+    title: 'Ley 30096 & Defensoría del Pueblo',
+    subtitle: 'Fraude informático, suplantación y Res. SBS 504-2021',
+    category: 'fundamentos',
+    qaId: 'qa-ciberdelincuencia-peru-ley30096-defensoria-sbs',
+    articleId: 'ciberdelincuencia_ley30096_salvaguardas_cripto',
+    labToolId: 'tls',
+    icon: AlertTriangle,
+    tag: 'Ley 30096',
+  },
+  {
+    id: 'shattered_sac_sha256',
+    title: 'Colisión SHAttered & SAC SHA-256',
+    subtitle: 'Colisión SHA-1 (2^63), avalancha p=0.5 y Postcuántica',
     category: 'hashes',
-    qaId: 'qa-hash-definicion-propiedades-colisiones',
-    articleId: 'funciones_hash_tablas_nosql',
+    qaId: 'qa-colision-sha1-shattered-sac-sha256',
+    articleId: 'colapso_sha1_shattered_sac_sha256_postcuantica',
     labToolId: 'hashes',
     icon: Database,
-    tag: 'Funciones Hash',
+    tag: 'SHAttered',
+  },
+  {
+    id: 'matriz_relaciones',
+    title: 'Matriz Multidisciplinaria',
+    subtitle: 'Relaciones Clásica, Moderna, ISO 27001 y Leyes',
+    category: 'fundamentos',
+    qaId: 'qa-matriz-relaciones-clasica-moderna-normativa',
+    articleId: 'matriz_relaciones_multidisciplinaria',
+    labToolId: 'alberti',
+    icon: GitFork,
+    tag: 'Matriz Holística',
   },
 ];
 
@@ -246,12 +298,14 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
   onNavigateTab,
   onNavigateToLabTool,
 }) => {
-  const [activeTab, setActiveTab] = useState<'qa' | 'articles' | 'bibliography'>('qa');
+  const [activeTab, setActiveTab] = useState<'qa' | 'articles' | 'bibliography' | 'matrix'>('qa');
   const [activeArticle, setActiveArticle] = useState<string>('protocolo_handshake_8_pasos_wireshark');
   const [selectedQACategory, setSelectedQACategory] = useState<QACategory>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [articleSearch, setArticleSearch] = useState<string>('');
   const [bibSearch, setBibSearch] = useState<string>('');
+  const [matrixSearch, setMatrixSearch] = useState<string>('');
+  const [matrixFilterDomain, setMatrixFilterDomain] = useState<string>('all');
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
   const [expandedQAIds, setExpandedQAIds] = useState<Set<string>>(
@@ -364,6 +418,24 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
     );
   }, [bibSearch]);
 
+  const filteredMatrix = useMemo(() => {
+    return CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX.filter(item => {
+      const matchDomain =
+        matrixFilterDomain === 'all' || item.domain.toLowerCase().includes(matrixFilterDomain.toLowerCase());
+      const q = matrixSearch.toLowerCase().trim();
+      const matchSearch =
+        !q ||
+        item.technique.toLowerCase().includes(q) ||
+        item.domain.toLowerCase().includes(q) ||
+        item.mathFoundation.toLowerCase().includes(q) ||
+        item.isoControl.toLowerCase().includes(q) ||
+        item.peruvianLegalFramework.toLowerCase().includes(q) ||
+        item.mitigatedThreat.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q);
+      return matchDomain && matchSearch;
+    });
+  }, [matrixFilterDomain, matrixSearch]);
+
   const currentArticle =
     ENCYCLOPEDIA_ARTICLES.find(a => a.id === activeArticle) || ENCYCLOPEDIA_ARTICLES[0];
 
@@ -425,7 +497,18 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
             }`}
           >
             <BookmarkCheck className="w-3.5 h-3.5" />
-            3. Fuentes Verificables APA 7 ({APA_REFERENCES.length})
+            3. Fuentes APA 7 ({APA_REFERENCES.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('matrix')}
+            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono rounded-lg transition whitespace-nowrap ${
+              activeTab === 'matrix'
+                ? 'bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30 shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <GitFork className="w-3.5 h-3.5 text-amber-400" />
+            4. Matriz de Relaciones ({CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX.length})
           </button>
         </div>
       </GlassCard>
@@ -920,6 +1003,172 @@ export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({
                 </GlassCard>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* ── VIEW 4: MAPA Y MATRIZ DE RELACIONES CRIPTOGRÁFICAS Y NORMATIVAS ── */}
+      {activeTab === 'matrix' && (
+        <div className="flex flex-col gap-4">
+          <GlassCard borderGlow="amber" className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <GitFork className="w-5 h-5 text-amber-400" />
+                <h3 className="text-sm font-bold font-mono uppercase text-slate-100">
+                  Matriz Multidisciplinaria de Relaciones Criptográficas, Normativas y Legales
+                </h3>
+              </div>
+              <p className="text-xs text-slate-400 font-mono mt-1">
+                Conecta la evolución matemática (clásica vs moderna) con estándares internacionales (ISO 27001 / CCN-STIC), el marco legal peruano (RENIEC, Ley 30096, SBS) y laboratorios interactivos.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex rounded-lg bg-slate-950 p-1 border border-slate-800">
+                <button
+                  onClick={() => setMatrixFilterDomain('all')}
+                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition ${
+                    matrixFilterDomain === 'all'
+                      ? 'bg-amber-500/20 text-amber-300 font-bold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Todos ({CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX.length})
+                </button>
+                <button
+                  onClick={() => setMatrixFilterDomain('sustitucion')}
+                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition ${
+                    matrixFilterDomain === 'sustitucion'
+                      ? 'bg-amber-500/20 text-amber-300 font-bold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Sustitución
+                </button>
+                <button
+                  onClick={() => setMatrixFilterDomain('transposicion')}
+                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition ${
+                    matrixFilterDomain === 'transposicion'
+                      ? 'bg-amber-500/20 text-amber-300 font-bold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Transposición
+                </button>
+                <button
+                  onClick={() => setMatrixFilterDomain('aritmetica_modular')}
+                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition ${
+                    matrixFilterDomain === 'aritmetica_modular'
+                      ? 'bg-amber-500/20 text-amber-300 font-bold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Álgebra Modular
+                </button>
+                <button
+                  onClick={() => setMatrixFilterDomain('integridad_hash')}
+                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition ${
+                    matrixFilterDomain === 'integridad_hash'
+                      ? 'bg-amber-500/20 text-amber-300 font-bold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Integridad Hash
+                </button>
+                <button
+                  onClick={() => setMatrixFilterDomain('asimetria_firmas')}
+                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition ${
+                    matrixFilterDomain === 'asimetria_firmas'
+                      ? 'bg-amber-500/20 text-amber-300 font-bold'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  Firma &amp; PKI
+                </button>
+              </div>
+
+              <input
+                type="text"
+                value={matrixSearch}
+                onChange={e => setMatrixSearch(e.target.value)}
+                placeholder="Filtrar ley, amenaza, control..."
+                className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-amber-500/50"
+              />
+            </div>
+          </GlassCard>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {filteredMatrix.map(item => (
+              <GlassCard key={item.id} hoverEffect className="flex flex-col justify-between gap-4">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-start justify-between gap-2 pb-2 border-b border-slate-800">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">
+                        Dominio: {item.domain}
+                      </span>
+                      <h4 className="text-sm font-bold text-slate-100 mt-0.5">{item.technique}</h4>
+                    </div>
+                    {onNavigateTab && (
+                      <button
+                        onClick={() => onNavigateTab(item.practicalLabRoute as MainTabType)}
+                        className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono font-bold rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition whitespace-nowrap"
+                      >
+                        <span>Simulador: {item.practicalLabLabel}</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    {item.description}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono mt-1">
+                    <div className="p-2.5 rounded-lg bg-slate-950/80 border border-sky-900/30 sm:col-span-2">
+                      <span className="text-[10px] text-sky-400 uppercase font-bold block mb-1">
+                        Fundamento Matemático y Teórico
+                      </span>
+                      <span className="text-slate-300">{item.mathFoundation}</span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-slate-950/80 border border-emerald-900/30">
+                      <span className="text-[10px] text-emerald-400 uppercase font-bold block mb-1">
+                        Control ISO/IEC 27001 &amp; CCN
+                      </span>
+                      <span className="text-slate-200">{item.isoControl}</span>
+                    </div>
+
+                    <div className="p-2.5 rounded-lg bg-slate-950/80 border border-blue-900/30">
+                      <span className="text-[10px] text-blue-400 uppercase font-bold block mb-1">
+                        Marco Legal Peruano
+                      </span>
+                      <span className="text-slate-200">{item.peruvianLegalFramework}</span>
+                    </div>
+                  </div>
+
+                  <div className="p-2.5 rounded-lg bg-rose-950/20 border border-rose-900/30 text-xs font-mono">
+                    <span className="text-[10px] text-rose-400 uppercase font-bold flex items-center gap-1 mb-1">
+                      <AlertTriangle className="w-3 h-3" />
+                      Amenaza o Delito Mitigado
+                    </span>
+                    <span className="text-rose-200/90">{item.mitigatedThreat}</span>
+                  </div>
+                </div>
+
+                <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
+                  <span className="text-emerald-400/90 font-semibold">Validado bajo estándares formales</span>
+                  <button
+                    onClick={() => {
+                      setActiveTab('articles');
+                    }}
+                    className="text-amber-400 hover:text-amber-300 flex items-center gap-1 transition"
+                  >
+                    <span>Ver Tratados Teóricos Relacionados</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </div>
+              </GlassCard>
+            ))}
           </div>
         </div>
       )}

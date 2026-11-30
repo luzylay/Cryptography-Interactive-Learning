@@ -1,4 +1,5 @@
 // Knowledge Base, Encyclopedia, and Decision Matrix Types
+import { CipherToolId } from './index';
 
 export type QACategory =
   | 'all'
@@ -50,4 +51,20 @@ export interface AlgorithmComparisonRow {
   knownAttacks: string;
   nistStatus: 'OBSOLETO' | 'HISTORICO' | 'LEGADO' | 'ESTANDAR_ACTIVO' | 'POST_CUANTICO';
   modernEquivalent: string;
+}
+
+export interface CryptographicRelationship {
+  id: string;
+  technique: string;
+  domain: string;
+  mathFoundation: string;
+  isoControl: string;
+  peruvianLegalFramework: string;
+  mitigatedThreat: string;
+  practicalLabRoute: string;
+  practicalLabLabel: string;
+  description: string;
+  apaCitation?: string;
+  articleId?: string;
+  labToolId?: CipherToolId;
 }
