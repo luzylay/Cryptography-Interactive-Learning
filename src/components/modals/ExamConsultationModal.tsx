@@ -140,6 +140,20 @@ const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
     icon: Database,
     badge: 'Hash & SAC',
   },
+  {
+    label: 'Cifrado Bancario, Tokenización, Defensa en Profundidad (5 capas) y Yape',
+    query: 'Cifrado Bancario Inutilidad del Dato Robado CVV Tokenización Defensa en Profundidad DLP Yape',
+    category: 'cifrado_moderno',
+    icon: Shield,
+    badge: 'Semana 16',
+  },
+  {
+    label: 'D.S. 016-2024-JUS (Arts. 46-52), Envelope Encryption (AES-GCM) y Fortinet',
+    query: 'D.S. 016-2024-JUS Ley 29733 Envelope Encryption Fortinet FIPS 140-3 MINSA SIHCE',
+    category: 'fundamentos',
+    icon: Layers,
+    badge: 'Exposición',
+  },
 ];
 
 export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({

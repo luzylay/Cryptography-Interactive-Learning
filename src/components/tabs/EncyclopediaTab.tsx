@@ -292,6 +292,28 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     icon: GitFork,
     tag: 'Matriz Holística',
   },
+  {
+    id: 'cifrado_bancario_s16',
+    title: 'Cifrado Bancario y Defensa en Profundidad',
+    subtitle: 'Inutilidad del dato, tarjeta/CVV, tokenización, 5 capas y Yape',
+    category: 'cifrado_moderno',
+    qaId: 'qa-cifrado-datos-bancarios-defensa-profundidad',
+    articleId: 'cifrado_datos_bancarios_defensa_profundidad',
+    labToolId: 'tls',
+    icon: Shield,
+    tag: 'Cifrado Bancario',
+  },
+  {
+    id: 'ds016_envelope_fortinet_s17',
+    title: 'D.S. 016-2024-JUS, Envelope Encryption y Fortinet',
+    subtitle: 'Arts. 46-52, Sector Público, AES-256-GCM y VPN FIPS 140-3',
+    category: 'fundamentos',
+    qaId: 'qa-proteccion-datos-peru-ds016-envelope-fortinet',
+    articleId: 'proteccion_datos_peru_ds016_envelope_fortinet',
+    labToolId: 'bloques',
+    icon: Layers,
+    tag: 'D.S. 016-2024-JUS',
+  },
 ];
 
 export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({

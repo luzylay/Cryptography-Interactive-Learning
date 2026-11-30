@@ -952,6 +952,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'qa-ciberdelincuencia-peru-ley30096-defensoria-sbs',
       'qa-colision-sha1-shattered-sac-sha256',
       'qa-matriz-relaciones-clasica-moderna-normativa',
+      'qa-cifrado-datos-bancarios-defensa-profundidad',
+      'qa-proteccion-datos-peru-ds016-envelope-fortinet',
     ];
     for (const id of newQaIds) {
       assert.ok(kbSource.includes(id), `New Reference Q&A item ${id} must exist in knowledgeBase`);
@@ -968,6 +970,11 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'softsolution_hash_utp_2024',
       'ramio_criptografia_clasica_2020',
       'pqc_electronics_2026',
+      'peru_ds016_2024_jus',
+      'pcm_rsgtd_003_2023',
+      'minsa_rm673_2025_sihce',
+      'nist_sp800_38d_gcm',
+      'pci_dss_tokenization_v4',
     ];
     for (const refId of newApaIds) {
       assert.ok(encSource.includes(refId), `APA Reference ${refId} must exist in encyclopedia.data.ts`);
@@ -980,6 +987,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'ciberdelincuencia_ley30096_salvaguardas_cripto',
       'colapso_sha1_shattered_sac_sha256_postcuantica',
       'matriz_relaciones_multidisciplinaria',
+      'cifrado_datos_bancarios_defensa_profundidad',
+      'proteccion_datos_peru_ds016_envelope_fortinet',
     ];
     for (const artId of newArticleIds) {
       assert.ok(encSource.includes(artId), `Encyclopedia Article ${artId} must exist in encyclopedia.data.ts`);

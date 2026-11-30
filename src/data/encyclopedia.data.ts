@@ -747,6 +747,71 @@ export const APA_REFERENCES: ApaReference[] = [
     inTextCitation: '(Sookhak et al. / Electronics, 2026)',
     notes: 'Panorama exhaustivo sobre la amenaza de los computadores cuánticos: el algoritmo de Shor rompe RSA, DSA y ECDH en tiempo polinómico O(log N), mientras que el algoritmo de Grover reduce a la mitad la seguridad efectiva de las funciones hash (de 256 a 128 bits cuánticos) y del cifrado simétrico AES (de 256 a 128 bits). Detalla los nuevos estándares del NIST: FIPS 203 (ML-KEM basado en retículos), FIPS 204 (ML-DSA basado en retículos) y FIPS 205 (SLH-DSA basado en árboles de hash sin dependencias algebraicas) y los esquemas de migración híbrida clásica-cuántica.',
   },
+  {
+    id: 'peru_ds016_2024_jus',
+    topic: 'Reglamento de la Ley N° 29733 de Protección de Datos Personales (Arts. 46, 47, 48, 51 y 52)',
+    author: 'Ministerio de Justicia y Derechos Humanos [MINJUSDH]',
+    year: '2024',
+    title: 'Decreto Supremo N° 016-2024-JUS: Reglamento de la Ley N° 29733, Ley de Protección de Datos Personales (vigente desde el 31 de marzo de 2025)',
+    source: 'Diario Oficial El Peruano',
+    doiOrUrl: 'https://www.gob.pe/minjus',
+    displayUrlLabel: 'gob.pe/minjus (D.S. 016-2024-JUS)',
+    inTextCitation: '(MINJUSDH, 2024)',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    notes: 'Establece obligaciones técnicas sobre control de accesos y trazabilidad (Art. 46), documento de seguridad (Art. 47), almacenamiento y respaldos (Arts. 48 y 51) y transferencia electrónica cifrada (Art. 52) bajo neutralidad tecnológica.',
+  },
+  {
+    id: 'pcm_rsgtd_003_2023',
+    topic: 'Obligatoriedad de SGSI con NTP-ISO/IEC 27001 en la Administración Pública',
+    author: 'Presidencia del Consejo de Ministros [PCM] - Secretaría de Gobierno y Transformación Digital',
+    year: '2023',
+    title: 'Resolución de Secretaría de Gobierno y Transformación Digital N° 003-2023-PCM/SGTD',
+    source: 'Plataforma Digital Única del Estado Peruano (gob.pe)',
+    doiOrUrl: 'https://www.gob.pe/pcm',
+    displayUrlLabel: 'gob.pe/pcm (R.S.G.T.D. 003-2023)',
+    inTextCitation: '(PCM - SGTD, 2023)',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    notes: 'Dispone la implementación obligatoria de un Sistema de Gestión de Seguridad de la Información basado en NTP-ISO/IEC 27001 en las entidades públicas del Sistema Nacional de Transformación Digital.',
+  },
+  {
+    id: 'minsa_rm673_2025_sihce',
+    topic: 'Seguridad de Datos Sensibles de Salud en Historias Clínicas Electrónicas (SIHCE)',
+    author: 'Ministerio de Salud [MINSA]',
+    year: '2025',
+    title: 'Resolución Ministerial N° 673-2025/MINSA: Documento de Seguridad del Sistema de Información de Historias Clínicas Electrónicas (SIHCE)',
+    source: 'Plataforma Digital Única del Estado Peruano (gob.pe)',
+    doiOrUrl: 'https://www.gob.pe/minsa',
+    displayUrlLabel: 'gob.pe/minsa (R.M. 673-2025)',
+    inTextCitation: '(MINSA, 2025)',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    notes: 'Define controles de confidencialidad, integridad y gestión de accesos para datos clínicos sensibles en el marco de la Ley N° 29733.',
+  },
+  {
+    id: 'nist_sp800_38d_gcm',
+    topic: 'Cifrado Autenticado en Modo Galois/Counter (AES-GCM, Nonce de 96 bits y Tag de 128 bits)',
+    author: 'Dworkin, M.',
+    year: '2007',
+    title: 'Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC (NIST Special Publication 800-38D)',
+    source: 'National Institute of Standards and Technology (NIST)',
+    doiOrUrl: 'https://doi.org/10.6028/NIST.SP.800-38D',
+    displayUrlLabel: 'NIST SP 800-38D (DOI)',
+    inTextCitation: '(Dworkin / NIST SP 800-38D, 2007)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Especificación técnica de AES-GCM (AEAD): exige Nonce único de 96 bits, produce etiqueta GHASH de 128 bits y autentica datos asociados (AAD).',
+  },
+  {
+    id: 'pci_dss_tokenization_v4',
+    topic: 'Seguridad de Datos Bancarios, Tarjetas de Pago y Tokenización (PCI DSS v4.0)',
+    author: 'PCI Security Standards Council',
+    year: '2022',
+    title: 'Payment Card Industry Data Security Standard (PCI DSS) Version 4.0 and Tokenization Product Security Guidelines',
+    source: 'PCI Security Standards Council',
+    doiOrUrl: 'https://www.pcisecuritystandards.org/',
+    displayUrlLabel: 'PCI SSC (PCI DSS v4.0)',
+    inTextCitation: '(PCI SSC, 2022)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Estándar global para proteger datos de titulares de tarjetas (PAN y CVV) mediante cifrado fuerte en tránsito y reposo, tokenización y arquitectura de defensa en profundidad.',
+  },
 ];
 
 
@@ -2048,6 +2113,80 @@ DOMINIO 6: ESTRUCTURAS DE DATOS, TABLAS HASH Y PERSISTENCIA POLÍGLOTA NoSQL
    • Fundamento Matemático: Mapeo de espacio de claves infinito a espacio de direcciones finito h: K -> {0, 1, ..., m-1}, minimización de agrupamiento primario y secundario, y balanceo de carga en topologías de anillo distribuido.
    • Relación con la Seguridad: Las tablas hash proveen indexación en tiempo constante O(1) pero requieren funciones de dispersión criptográficamente robustas cuando se exponen a entradas externas, previniendo ataques de Denegación de Servicio por Inundación de Colisiones (HashDoS).`,
   },
+  {
+    id: 'cifrado_datos_bancarios_defensa_profundidad',
+    title: 'Cifrado de Datos Bancarios, Tokenización y Defensa en Profundidad',
+    category: 'Banca Digital y Seguridad Financiera',
+    citation: 'PCI SSC (2022); SBS Res. N° 504-2021 (2021); Polanía Tovar (2024); Rescorla / RFC 8446 (2018)',
+    content: `1. DEFINICIÓN Y PRINCIPIO DE INUTILIDAD DEL DATO ROBADO
+El cifrado de datos bancarios protege pagos, transferencias y accesos a la banca digital mediante algoritmos matemáticos que convierten información legible (texto plano) en un criptograma ilegible (texto cifrado). Su objetivo operativo central es garantizar la "inutilidad del dato robado": incluso si un atacante logra interceptar el tráfico de red mediante un ataque de hombre en el medio (MITM), la información capturada carece de valor práctico sin la clave de descifrado correspondiente.
+
+2. TIPOS DE CIFRADO EN BANCA DIGITAL (SIMÉTRICO, ASIMÉTRICO E HÍBRIDO)
+Las entidades financieras combinan dos familias complementarias:
+- Cifrado simétrico (ej. AES-256): emplea una única clave compartida para cifrar y descifrar. Destaca por su alta velocidad y eficiencia computacional, por lo que se utiliza para proteger la transferencia masiva de datos y el almacenamiento en bases de datos.
+- Cifrado asimétrico (ej. RSA 2048/3072 o ECC): emplea un par de claves vinculadas matemáticamente (clave pública para cifrar o verificar, y clave privada para descifrar o firmar). Se utiliza en la conexión inicial, autenticación de servidores y validación de identidad.
+- Criterio práctico para comunicaciones bancarias: para establecer comunicaciones bancarias seguras sobre redes abiertas se recomienda priorizar la criptografía asimétrica en la autenticación y negociación inicial (evitando compartir claves secretas por canales inseguros), combinada con AES-256 para el tráfico continuo.
+
+3. FLUJO PASO A PASO DE UNA TRANSACCIÓN BANCARIA SEGURA
+1) Captura y cifrado en origen: el usuario ingresa los datos de su tarjeta (número PAN, fecha y código CVV) en el navegador o aplicación móvil. Los datos se cifran antes de salir del dispositivo.
+2) Transporte por túnel seguro: el criptograma viaja protegido a través de un canal cifrado (HTTPS sobre TLS 1.2/1.3 o túnel VPN) que impide la lectura y manipulación en tránsito.
+3) Recepción y descifrado en el servidor bancario: el servidor utiliza exclusivamente su clave privada para descifrar el intercambio inicial y recuperar los parámetros de sesión.
+4) Validación y autorización: el sistema verifica usuario, contraseña, segundo factor (2FA/MFA) y fondos disponibles antes de autorizar y registrar la operación.
+
+4. TECNOLOGÍAS BANCARIAS CLAVE
+- SSL/TLS y HTTPS con certificados digitales X.509: autentican la identidad legítima del banco y mitigan ataques MITM y sitios fraudulentos de phishing.
+- Cifrado de extremo a extremo (E2EE): garantiza que solo el emisor y el receptor puedan leer el contenido (modelo popularizado en mensajería como WhatsApp y aplicado a canales sensibles de banca móvil).
+- Tokenización de tarjetas (PCI DSS): sustituye los datos sensibles reales de la tarjeta (PAN y CVV) por un identificador único aleatorio (token) que carece de valor fuera de esa transacción o comercio específico.
+- Estándares modernos: combinación de AES-256 (simétrico) con RSA o curvas elípticas (asimétrico).
+
+5. ARQUITECTURA DE DEFENSA EN PROFUNDIDAD (5 CAPAS SUCESIVAS)
+La encriptación no opera aislada, sino como la última línea crítica dentro de una estrategia escalonada:
+- Capa 1 (Seguridad perimetral): firewalls, sistemas de detección y prevención de intrusiones (IDS/IPS), antivirus corporativo y herramientas de prevención de pérdida de datos (DLP).
+- Capa 2 (Seguridad de red): segmentación VLAN, túneles VPN cifrados y monitoreo de tráfico.
+- Capa 3 (Seguridad en equipos finales / Endpoints): endurecimiento de dispositivos, parches y control de accesos locales.
+- Capa 4 (Seguridad en aplicaciones): validación de entradas, autenticación multifactor (MFA) y auditoría de código.
+- Capa 5 (Seguridad de la data): capa nuclear donde reside el cifrado en reposo y la tokenización. El atacante tendría que vulnerar las cuatro capas previas y aun así enfrentaría datos cifrados inútiles sin las claves.
+
+6. PREVENCIÓN DE FRAUDES, ROBO DE IDENTIDAD Y BILLETERAS DIGITALES
+El cifrado sustenta los pilares de confidencialidad, integridad, disponibilidad y no repudio. Como medidas preventivas para el usuario se recomienda:
+- Verificar siempre la dirección URL exacta (https://) y la validez del certificado digital del banco.
+- Evitar realizar operaciones financieras conectado a redes Wi-Fi públicas o no confiables.
+- Activar la autenticación de dos factores (2FA/MFA) en todas las cuentas.
+- Mantener precaución ante ingeniería social y suplantación de identidad en billeteras digitales de uso masivo (como Yape), verificando destinatarios, comprobantes reales dentro de la app y nunca compartiendo códigos OTP.`,
+  },
+  {
+    id: 'proteccion_datos_peru_ds016_envelope_fortinet',
+    title: 'Protección de Datos en el Perú (D.S. 016-2024-JUS), Envelope Encryption y Fortinet',
+    category: 'Normativa Peruana e Ingeniería Criptográfica',
+    citation: 'MINJUSDH (2024); PCM - SGTD (2023); MINSA (2025); NIST SP 800-38D (2007); INACAL (2022)',
+    content: `1. MARCO LEGAL PERUANO ACTUALIZADO (LEY N° 29733 Y D.S. N° 016-2024-JUS)
+El Reglamento de la Ley de Protección de Datos Personales aprobado por D.S. N° 016-2024-JUS (vigente desde el 31 de marzo de 2025) fija exigencias concretas y auditables para almacenar y transferir datos personales:
+- Art. 46 (Accesos y trazabilidad): control de privilegios mínimos, autenticación verificable y conservación de registros (logs) de actividad.
+- Art. 47 (Documento de seguridad): documento aprobado y actualizado con inventario de bancos de datos y ciclo de vida de la información.
+- Arts. 48 y 51 (Almacenamiento y respaldo): controles físicos y lógicos, copias de seguridad seguras, pruebas de restauración y verificación de integridad.
+- Art. 52 (Transferencia electrónica): uso de medios autorizados y salvaguardas como cifrado en tránsito y certificados digitales.
+- Principio de neutralidad tecnológica: la legislación exige seguridad demostrable y evidencia acorde al riesgo; no impone un algoritmo único universal, pero requiere estándares vigentes sin vulnerabilidades conocidas.
+- R.S.G.T.D. N° 003-2023-PCM/SGTD: establece la obligatoriedad de implementar un SGSI basado en NTP-ISO/IEC 27001 para las entidades de la Administración Pública del Sistema Nacional de Transformación Digital.
+
+2. APLICACIONES REALES EN ENTIDADES PÚBLICAS DEL PERÚ
+- Banco de la Nación: uso de certificados digitales X.509 (TLS/SSL, operando sobre TLS 1.2/1.3 dado que SSL v2/v3 está deprecado por RFC 7568) para banca web, intranet y VPN, junto con políticas de cifrado de datos sensibles y respaldos.
+- Petroperú: su Mesa de Partes Virtual exige certificados digitales acreditados dentro de la IOFE (INDECOPI) para contratos y órdenes de servicio bajo la Ley N° 27269.
+- OSIPTEL: exige HTTPS (web), SFTP (archivos), IPsec (túneles VPN) y SSH (administración remota), junto con controles formales de generación, custodia y acceso a claves.
+- MINSA (R.M. N° 673-2025/MINSA): aprueba el documento de seguridad para el Sistema de Información de Historias Clínicas Electrónicas (SIHCE), resguardando datos sensibles de salud.
+
+3. PROCEDIMIENTO TÉCNICO EN REPOSO: ENVELOPE ENCRYPTION CON AES-256-GCM
+Conforme a NIST FIPS 197 (Upd. 1) y NIST SP 800-38D, la arquitectura recomendada para datos sensibles separa los datos de las llaves maestras:
+- Parámetros de AES-256-GCM: bloques de 128 bits (Nb=4), clave DEK de 256 bits (Nk=8) y 14 rondas sobre GF(2^8). Utiliza un Nonce único de 96 bits (jamás reutilizable bajo la misma DEK), autentica datos asociados (AAD) y produce una etiqueta GHASH de 128 bits.
+- Flujo de envoltura (Envelope Encryption): el KMS/HSM (validado FIPS 140-3) genera una clave de datos (DEK) de 256 bits mediante CSPRNG y la envuelve con la clave maestra (KEK, no exportable) usando AES-KW (RFC 3394).
+- Persistencia y descifrado seguro: tras cifrar, la aplicación borra la DEK de la memoria RAM (zeroization, NIST SP 800-88) y guarda en base de datos la tupla {Criptograma, Nonce_96b, Tag_128b, DEK_cifrada, KeyVersion}. Al descifrar, GCM verifica el Tag de 128 bits antes de liberar el texto plano.
+- Algoritmos descartados: se deben evitar DES, 3DES y Blowfish en diseños nuevos por usar bloques de 64 bits vulnerables a colisiones (Sweet32).
+
+4. DE LA POLÍTICA ISO/IEC 27001 (A.8.24 Y A.8.20) A FORTINET
+En infraestructura de red corporativa (ej. túneles sitio a sitio entre gateways FortiGate):
+- Protocolos de túnel VPN: IKEv2 realiza la autenticación mutua mediante certificados X.509 y la negociación Diffie-Hellman de claves de sesión; ESP encapsula, cifra y autentica cada paquete IP con AES-256-GCM.
+- Validación FIPS 140-3 (sucesor de FIPS 140-2): exige activar el modo FIPS en FortiOS y conservar el certificado NIST CMVP del módulo, la versión de firmware y logs de VPN como evidencia auditable.
+- Aclaración crítica de arquitectura: una VPN IPsec protege exclusivamente el tráfico en tránsito entre sedes, pero no cifra la base de datos en reposo.`,
+  },
 ];
 
 export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
@@ -2158,5 +2297,29 @@ export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
     practicalLabRoute: 'lab',
     practicalLabLabel: 'Laboratorio de Hashes y Caso Netflix Clave-Valor',
     description: 'Implementación industrial de tablas hash para atender 260+ millones de suscriptores con latencia de milisegundos, particionando datos en anillo sin puntos únicos de fallo.',
+  },
+  {
+    id: 'rel_banca_tokenizacion_defensa_profundidad',
+    technique: 'Cifrado Bancario, Tokenización (PCI DSS) y Defensa en Profundidad (5 Capas)',
+    domain: 'Protocolos & Redes',
+    mathFoundation: 'Cifrado híbrido (RSA/ECC + AES-256), sustitución irreversible por tokens aleatorios y arquitectura en capas',
+    isoControl: 'A.8.20 (Perímetro y redes) y A.8.24 (Cifrado en la capa de data)',
+    peruvianLegalFramework: 'Resolución SBS N° 504-2021 (MFA y canales seguros) y Ley N° 30096 (Delitos Informáticos)',
+    mitigatedThreat: 'Fraude Informático (Art. 8), Suplantación en billeteras como Yape (Art. 9), Phishing y MITM',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Explorador TLS/PKI y Simulador de Firma y Cifrado',
+    description: 'Asegura la inutilidad del dato robado en pagos y transferencias (tarjeta y CVV), combinando túneles HTTPS/TLS, tokenización y cinco capas de defensa desde el perímetro (Firewall, IDS/IPS, DLP) hasta la data.',
+  },
+  {
+    id: 'rel_envelope_encryption_fortinet_ds016',
+    technique: 'Envelope Encryption (AES-256-GCM + HSM) y Túneles IPsec Fortinet (FIPS 140-3)',
+    domain: 'Simétrica',
+    mathFoundation: 'AES-256-GCM (14 rondas, Nonce 96b, Tag 128b, AES-KW RFC 3394) e IPsec (IKEv2 + ESP)',
+    isoControl: 'A.8.24 (Ciclo de vida DEK/KEK y FIPS 140-3) y A.8.20 (VPN sitio a sitio)',
+    peruvianLegalFramework: 'Ley N° 29733 y D.S. N° 016-2024-JUS (Arts. 46-52), R.S.G.T.D. 003-2023 y R.M. 673-2025 (MINSA)',
+    mitigatedThreat: 'Acceso Ilícito a bases de datos (Art. 2) e Interceptación de tráfico entre sedes (Art. 4)',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Simulador de Bloques AES y Explorador TLS/PKI',
+    description: 'Separa de forma estricta la protección de datos en reposo (DEK/KEK en KMS/HSM) de la protección en tránsito entre sedes (VPN IPsec FortiGate), recordando que una VPN no cifra la base de datos.',
   },
 ];
