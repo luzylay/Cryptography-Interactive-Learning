@@ -954,6 +954,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'qa-matriz-relaciones-clasica-moderna-normativa',
       'qa-cifrado-datos-bancarios-defensa-profundidad',
       'qa-proteccion-datos-peru-ds016-envelope-fortinet',
+      'qa-iso27001-ccn807-claves-soportes-cifrado-disco-r1',
+      'qa-sellos-tiempo-sincronizacion-algoritmo-berkeley',
     ];
     for (const id of newQaIds) {
       assert.ok(kbSource.includes(id), `New Reference Q&A item ${id} must exist in knowledgeBase`);
@@ -975,6 +977,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'minsa_rm673_2025_sihce',
       'nist_sp800_38d_gcm',
       'pci_dss_tokenization_v4',
+      'ccn_stic_807_criptologia',
+      'gusella_zatti_berkeley_1989',
     ];
     for (const refId of newApaIds) {
       assert.ok(encSource.includes(refId), `APA Reference ${refId} must exist in encyclopedia.data.ts`);
@@ -989,6 +993,7 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'matriz_relaciones_multidisciplinaria',
       'cifrado_datos_bancarios_defensa_profundidad',
       'proteccion_datos_peru_ds016_envelope_fortinet',
+      'iso27001_ccn807_soportes_disco_berkeley',
     ];
     for (const artId of newArticleIds) {
       assert.ok(encSource.includes(artId), `Encyclopedia Article ${artId} must exist in encyclopedia.data.ts`);

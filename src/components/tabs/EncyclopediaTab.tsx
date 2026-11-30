@@ -314,6 +314,28 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     icon: Layers,
     tag: 'D.S. 016-2024-JUS',
   },
+  {
+    id: 'ccn807_soportes_disco_r1',
+    title: 'CCN-STIC 807, Soportes y Cifrado de Disco (R1)',
+    subtitle: 'Clasificación, retención/archivo, nube, USB/cintas y Refuerzo R1',
+    category: 'fundamentos',
+    qaId: 'qa-iso27001-ccn807-claves-soportes-cifrado-disco-r1',
+    articleId: 'iso27001_ccn807_soportes_disco_berkeley',
+    labToolId: 'bloques',
+    icon: Shield,
+    tag: 'CCN-STIC 807',
+  },
+  {
+    id: 'sellos_tiempo_berkeley',
+    title: 'Sellos de Tiempo y Algoritmo de Berkeley',
+    subtitle: 'Sincronización de relojes, tolerancia a fallos, umbrales y trazabilidad',
+    category: 'distribuidos_dnie',
+    qaId: 'qa-sellos-tiempo-sincronizacion-algoritmo-berkeley',
+    articleId: 'iso27001_ccn807_soportes_disco_berkeley',
+    labToolId: 'firma',
+    icon: Network,
+    tag: 'Algoritmo de Berkeley',
+  },
 ];
 
 export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({

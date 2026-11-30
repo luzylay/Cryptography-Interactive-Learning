@@ -154,6 +154,20 @@ const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
     icon: Layers,
     badge: 'Exposición',
   },
+  {
+    label: 'CCN-STIC 807, Soportes (USB/Cintas), Nube y Cifrado de Disco (Refuerzo R1)',
+    query: 'CCN-STIC 807 Medios Extraíbles Transporte de Soportes Refuerzo R1 Cifrado de Disco Retención',
+    category: 'fundamentos',
+    icon: Shield,
+    badge: 'CCN 807 / R1',
+  },
+  {
+    label: 'Sellos de Tiempo, Sincronización de Relojes y Algoritmo de Berkeley (Caso Práctico)',
+    query: 'Algoritmo de Berkeley Sincronización de Relojes Sellos de Tiempo Tolerancia a Fallos Umbrales',
+    category: 'distribuidos_dnie',
+    icon: Network,
+    badge: 'Berkeley',
+  },
 ];
 
 export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({

@@ -812,6 +812,32 @@ export const APA_REFERENCES: ApaReference[] = [
     category: 'Estándar Internacional / Normativa',
     notes: 'Estándar global para proteger datos de titulares de tarjetas (PAN y CVV) mediante cifrado fuerte en tránsito y reposo, tokenización y arquitectura de defensa en profundidad.',
   },
+  {
+    id: 'ccn_stic_807_criptologia',
+    topic: 'Criptología de Empleo en el Esquema Nacional de Seguridad (Algoritmos, Parámetros y Refuerzo R1)',
+    author: 'Centro Criptológico Nacional [CCN]',
+    year: '2023',
+    title: 'Guía de Seguridad de las TIC CCN-STIC 807: Criptología de Empleo en el Esquema Nacional de Seguridad',
+    source: 'Centro Criptológico Nacional (CCN-CERT, Ministerio de Defensa de España)',
+    doiOrUrl: 'https://www.ccn-cert.cni.es/es/guias/guias-series-ccn-stic/guias-de-acceso-publico-ccn-stic.html',
+    displayUrlLabel: 'CCN-CERT (Guía CCN-STIC 807)',
+    inTextCitation: '(CCN, 2023)',
+    category: 'Guía de Seguridad Gubernamental / Estándar',
+    notes: 'Establece los algoritmos, longitudes de clave y parámetros criptográficos autorizados por el CCN para confidencialidad, firma electrónica, sellos de tiempo, copias de seguridad, medios extraíbles y cifrado de disco (Refuerzo R1).',
+  },
+  {
+    id: 'gusella_zatti_berkeley_1989',
+    topic: 'Sincronización de Relojes Distribuida y Tolerancia a Fallos (Algoritmo de Berkeley)',
+    author: 'Gusella, R., & Zatti, S.',
+    year: '1989',
+    title: 'The accuracy of the clock synchronization achieved by TEMPO in Berkeley UNIX 4.3BSD',
+    source: 'IEEE Transactions on Software Engineering, 15(7), 847-853',
+    doiOrUrl: 'https://doi.org/10.1109/32.29484',
+    displayUrlLabel: 'IEEE TSE (Algoritmo de Berkeley)',
+    inTextCitation: '(Gusella & Zatti, 1989)',
+    category: 'Artículo Científico (Journal)',
+    notes: 'Define el Algoritmo de Berkeley para sincronización interna de relojes mediante un nodo coordinador que descarta lecturas fuera de umbral por tolerancia a fallos, promedia los relojes válidos y distribuye ajustes relativos.',
+  },
 ];
 
 
@@ -2187,6 +2213,47 @@ En infraestructura de red corporativa (ej. túneles sitio a sitio entre gateways
 - Validación FIPS 140-3 (sucesor de FIPS 140-2): exige activar el modo FIPS en FortiOS y conservar el certificado NIST CMVP del módulo, la versión de firmware y logs de VPN como evidencia auditable.
 - Aclaración crítica de arquitectura: una VPN IPsec protege exclusivamente el tráfico en tránsito entre sedes, pero no cifra la base de datos en reposo.`,
   },
+  {
+    id: 'iso27001_ccn807_soportes_disco_berkeley',
+    title: 'ISO 27001 (A.8.24), Guía CCN-STIC 807, Soportes, Cifrado de Disco (R1) y Algoritmo de Berkeley',
+    category: 'Gobernanza ISO 27001, CCN-STIC y Sincronización',
+    citation: 'INACAL (2022); CCN (2022, 2023); Gusella & Zatti (1989)',
+    content: `1. CLASIFICACIÓN DE LA INFORMACIÓN Y CONTROL A.8.24 (ISO/IEC 27001)
+Antes de encriptar cualquier base de datos local o en la nube, la organización debe clasificar su información para decidir qué datos se cifran, en qué estado (en tránsito o en reposo) y con qué nivel de protección.
+- Control 8.24 (Uso de la criptografía): exige definir e implementar reglas claras para el uso eficaz de la criptografía, incluyendo la gestión integral de claves criptográficas.
+- Pilares que protege: garantiza principalmente la confidencialidad, además de la integridad y la autenticación.
+- Control complementario de información de autenticación (categoría media): protege credenciales y datos de acceso (como los datos de tarjeta cifrados asimétricamente y descifrados con la clave privada en el servidor bancario).
+- Guía CCN-STIC 807 y requisitos legales: a partir de la clasificación, la entidad define estándares, algoritmos autorizados, fuerza de cifrado y prácticas de implementación conforme a la guía CCN-STIC 807 y respetando las leyes y restricciones del país.
+
+2. GESTIÓN Y PROTECCIÓN DE CLAVES CRIPTOGRÁFICAS (CICLO DE VIDA COMPLETO)
+Las claves deben protegerse de extremo a extremo durante siete etapas: generación, uso, transporte, almacenamiento, retención, archivo y eliminación.
+- Procesos y herramientas: la entidad debe mantener un repositorio o almacén seguro, un inventario actualizado y un análisis periódico de la vigencia de algoritmos.
+- Aislamiento crítico: los medios de generación de claves y los entornos de explotación (producción) deben mantenerse estrictamente aislados para reducir la superficie de compromiso.
+- Retención, archivo y nube: se debe contemplar el archivo seguro de claves históricas (necesarias para verificar firmas o descifrar respaldos antiguos), el manejo de certificados y firmas cualificadas, y la verificación contractual y técnica del control 8.24 cuando se utilizan servicios gestionados por terceros en la nube.
+
+3. APLICACIÓN DE LA CRIPTOGRAFÍA EN OTROS ÁMBITOS (ISO 27001 Y CCN)
+- Copias de seguridad y medios extraíbles: todo soporte (cintas, memorias USB, discos SSD externos) se gestiona durante todo su ciclo de vida (adquisición, uso, transporte y eliminación) según la clasificación de los datos. Las copias deben cifrarse con algoritmos y parámetros autorizados por el CCN, en especial cuando salen de las instalaciones. Se exige una política formal de medios extraíbles con autorización previa, supervisión y registro de entrada y salida.
+- Transporte físico de soportes: la información confidencial trasladada entre centros debe viajar cifrada, empleando transporte y mensajeros de confianza junto con procedimientos de verificación de entrega e integridad.
+- Confidencialidad en red y virtualización: uso de VPN con algoritmos aprobados, segmentación de redes, protección de entornos virtualizados y seguridad en aplicaciones (tráfico cifrado, autenticación e integridad).
+- Cifrado de disco (Refuerzo R1 del ENS): aplica a equipos portátiles y dispositivos finales de usuario. Regla operativa: todo disco o equipo que se moviliza fuera del perímetro seguro debe estar cifrado por completo (ej. BitLocker o LUKS respaldado por TPM) para impedir el acceso a datos en caso de robo o extravío.
+- Firma electrónica y certificados de sitio web: exige certificados digitales válidos, algoritmos y parámetros autorizados y verificación sistemática de firmas.
+
+4. SELLOS DE TIEMPO, SINCRONIZACIÓN DE RELOJES Y ALGORITMO DE BERKELEY
+La exactitud temporal es indispensable para la criptografía y la auditoría: valida vigencias de certificados X.509, respalda sellos de tiempo (TSA, categoría alta en sistemas críticos con renovación regular de sellos) y asegura la trazabilidad forense de registros (logs).
+
+¿Cómo funciona el Algoritmo de Berkeley (Gusella & Zatti, 1989)?
+Es un algoritmo clásico de sincronización interna de relojes en sistemas distribuidos que no depende de un reloj atómico UTC externo y ofrece tolerancia a fallos mediante umbrales:
+1) Consulta periódica: un nodo coordinador (maestro) solicita la hora local a todos los nodos participantes y compensa el retardo de red estimado (RTT / 2).
+2) Filtrado por umbral (tolerancia a fallos): el maestro calcula las diferencias respecto a su propia hora y descarta cualquier reloj cuya desviación supere un umbral máximo permitido (evitando que un nodo averiado o manipulado contamine el promedio).
+3) Cálculo de hora de consenso: el maestro promedia únicamente las horas válidas (incluyendo la suya) para determinar el tiempo de referencia del grupo.
+4) Envío de ajustes relativos: en lugar de imponer una hora absoluta brusca, el maestro envía a cada nodo el desplazamiento exacto (+Δt o -Δt) que debe aplicar gradualmente (clock slewing). Así se evitan saltos hacia atrás que romperían la trazabilidad de logs o sellos de tiempo.
+
+Ejemplo práctico paso a paso (Umbral tolerado: ±30 minutos):
+- Relojes reportados: Maestro = 10:00 (0 min), Nodo A = 09:50 (-10 min), Nodo B = 10:15 (+15 min), Nodo C = 13:00 (+180 min).
+- Paso 1 (Filtro de umbral): Nodo C tiene +180 min (> 30 min), por lo que se descarta del cálculo del promedio por tolerancia a fallos.
+- Paso 2 (Promedio de nodos válidos): (0 - 10 + 15) / 3 = +5 / 3 = +1 min 40 s. La hora de consenso es 10:01:40.
+- Paso 3 (Ajustes enviados a cada nodo): Maestro (+1 min 40 s), Nodo A (+11 min 40 s), Nodo B (-13 min 20 s) y Nodo C (-178 min 20 s para corregirlo hacia la hora consensuada).`,
+  },
 ];
 
 export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
@@ -2321,5 +2388,17 @@ export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
     practicalLabRoute: 'lab',
     practicalLabLabel: 'Simulador de Bloques AES y Explorador TLS/PKI',
     description: 'Separa de forma estricta la protección de datos en reposo (DEK/KEK en KMS/HSM) de la protección en tránsito entre sedes (VPN IPsec FortiGate), recordando que una VPN no cifra la base de datos.',
+  },
+  {
+    id: 'rel_ccn807_soportes_r1_berkeley',
+    technique: 'Guía CCN-STIC 807, Soportes Extraíbles, Cifrado de Disco (Refuerzo R1) y Algoritmo de Berkeley',
+    domain: 'Protocolos & Redes',
+    mathFoundation: 'Parámetros criptográficos autorizados (CCN), cifrado de volumen completo y promedio tolerante a fallos por umbral',
+    isoControl: 'A.8.24 (Retención, archivo, terceros en nube y soportes) y Sincronización de relojes / Sellos de tiempo',
+    peruvianLegalFramework: 'NTP-ISO/IEC 27001:2022, D.S. N° 016-2024-JUS (Arts. 46, 48 y 51) y ENS (CCN-STIC 807 y 825)',
+    mitigatedThreat: 'Robo físico de portátiles o cintas/USB, pérdida de trazabilidad forense y desfase malicioso de sellos de tiempo',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Simulador de Bloques AES y Laboratorio de Integridad',
+    description: 'Extiende la criptografía más allá de servidores hacia soportes extraíbles, transporte físico entre centros, discos portátiles (Refuerzo R1) y sincronización distribuida de relojes con el Algoritmo de Berkeley.',
   },
 ];
