@@ -391,6 +391,28 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     icon: Microscope,
     tag: 'Test de Kasiski',
   },
+  {
+    id: 'kleopatra_profundo',
+    title: 'Kleopatra (Gpg4win): OpenPGP y Cifrado Híbrido',
+    subtitle: 'Subclaves, Fingerprint, Web of Trust, S2K, revocación y CLI',
+    category: 'asimetrico',
+    qaId: 'qa-kleopatra-gpg4win-flujo-completo-openpgp',
+    articleId: 'kleopatra_openpgp_y_handshake_tls12_vs_tls13',
+    labToolId: 'firma',
+    icon: Key,
+    tag: 'Web of Trust',
+  },
+  {
+    id: 'handshake_tls12_vs_tls13',
+    title: 'Handshake Profundo: TLS 1.2 vs TLS 1.3',
+    subtitle: '4 subprotocolos, 2-RTT vs 1-RTT, HKDF, PFS y Wireshark 443',
+    category: 'cifrado_moderno',
+    qaId: 'qa-handshake-tls12-vs-tls13-profundizacion-hkdf-pfs',
+    articleId: 'kleopatra_openpgp_y_handshake_tls12_vs_tls13',
+    labToolId: 'tls',
+    icon: Globe,
+    tag: 'TLS 1.3',
+  },
 ];
 
 export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({

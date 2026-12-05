@@ -961,6 +961,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'qa-cinco-pilares-seguridad-validacion-no-repudio',
       'qa-autenticacion-mesa-partes-virtual-reniec-id-peru',
       'qa-sustitucion-cifradores-criptoanalisis-kasiski-friedman',
+      'qa-kleopatra-gpg4win-flujo-completo-openpgp',
+      'qa-handshake-tls12-vs-tls13-profundizacion-hkdf-pfs',
     ];
     for (const id of newQaIds) {
       assert.ok(kbSource.includes(id), `New Reference Q&A item ${id} must exist in knowledgeBase`);
@@ -990,6 +992,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'apple_platform_security_keychain',
       'peru_dl1412_gobierno_digital',
       'reniec_idperu_mpv_2024',
+      'rfc4880_openpgp',
+      'gpg4win_kleopatra_manual',
     ];
     for (const refId of newApaIds) {
       assert.ok(encSource.includes(refId), `APA Reference ${refId} must exist in encyclopedia.data.ts`);
@@ -1007,6 +1011,7 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'iso27001_ccn807_soportes_disco_berkeley',
       'cripto_peru_contrasenas_tres_estados_datos',
       'autenticacion_mpv_reniec_cinco_pilares_criptoanalisis',
+      'kleopatra_openpgp_y_handshake_tls12_vs_tls13',
     ];
     for (const artId of newArticleIds) {
       assert.ok(encSource.includes(artId), `Encyclopedia Article ${artId} must exist in encyclopedia.data.ts`);

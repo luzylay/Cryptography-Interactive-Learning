@@ -203,6 +203,20 @@ const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
     icon: Microscope,
     badge: 'Criptoanálisis',
   },
+  {
+    label: 'Kleopatra (Gpg4win / OpenPGP RFC 4880): Subclaves, Fingerprint, Web of Trust y Sign/Encrypt',
+    query: 'Kleopatra Gpg4win OpenPGP RFC 4880 Fingerprint Web of Trust S2K Revocación',
+    category: 'asimetrico',
+    icon: Terminal,
+    badge: 'Kleopatra',
+  },
+  {
+    label: 'Protocolo Handshake Profundo: 4 Subprotocolos y Comparativa TLS 1.2 (2-RTT) vs TLS 1.3 (1-RTT)',
+    query: 'Protocolo Handshake TLS 1.2 TLS 1.3 RFC 8446 HKDF PFS ECDHE CertificateVerify',
+    category: 'cifrado_moderno',
+    icon: Globe,
+    badge: 'Handshake',
+  },
 ];
 
 export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({

@@ -916,6 +916,32 @@ export const APA_REFERENCES: ApaReference[] = [
     category: 'Documento Técnico Oficial del Estado Peruano',
     notes: 'Describe los mecanismos de autenticación de ciudadanos mediante DNIe (certificado digital en chip con PIN de 6 dígitos) y aplicación móvil ID Perú con biometría facial y prueba de vida para trámites en línea y Mesa de Partes Virtual.',
   },
+  {
+    id: 'rfc4880_openpgp',
+    topic: 'Estándar OpenPGP: Formato de Claves, Cifrado Híbrido, S2K y Firmas Digitales (RFC 4880)',
+    author: 'Callas, J., Donnerhacke, L., Finney, H., Shaw, D., & Thayer, R.',
+    year: '2007',
+    title: 'OpenPGP Message Format (RFC 4880)',
+    source: 'Internet Engineering Task Force (IETF)',
+    doiOrUrl: 'https://datatracker.ietf.org/doc/html/rfc4880',
+    displayUrlLabel: 'IETF RFC 4880 (OpenPGP)',
+    inTextCitation: '(Callas et al. / RFC 4880, 2007)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Especificación oficial de OpenPGP que sustenta GnuPG y Kleopatra: pares de claves primaria/subclave, protección de clave secreta con S2K, formato ASCII Armor (.asc), cifrado híbrido con clave de sesión y certificados de revocación.',
+  },
+  {
+    id: 'gpg4win_kleopatra_manual',
+    topic: 'Manual Oficial de Kleopatra (Gpg4win) para Gestión de Certificados OpenPGP y X.509',
+    author: 'Gpg4win Initiative',
+    year: '2024',
+    title: 'Gpg4win Compendium: Kleopatra Certificate Manager for OpenPGP and S/MIME (X.509)',
+    source: 'Gpg4win / The GnuPG Project',
+    doiOrUrl: 'https://www.gpg4win.org/doc/en/gpg4win-compendium.html',
+    displayUrlLabel: 'gpg4win.org (Compendium Kleopatra)',
+    inTextCitation: '(Gpg4win Initiative, 2024)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Guía oficial sobre creación de pares de claves, verificación de huellas digitales (fingerprint), certificación de confianza (Web of Trust), firmado/cifrado de archivos (.gpg/.asc) y revocación en Kleopatra.',
+  },
 ];
 
 
@@ -2389,6 +2415,63 @@ Respaldada por el Decreto Legislativo N° 1412 (Ley de Gobierno Digital) y su Re
   b) Test de Kasiski: localiza secuencias repetidas en un criptograma polialfabético (Vigenère), mide las distancias entre apariciones y calcula el máximo común divisor (MCD) para estimar la longitud de la clave.
   c) Índice de Coincidencia (IC) de Friedman: mide la probabilidad de que dos letras tomadas al azar sean iguales (cercano a 0.074 en español/inglés frente a ~0.037 en texto aleatorio uniforme) para distinguir monoalfabéticos de polialfabéticos y estimar el periodo de clave.
   d) Crib dragging y fuerza bruta: el crib dragging desliza palabras probables conocidas (cribs) sobre textos cifrados para deducir fragmentos de clave; la fuerza bruta recorre exhaustivamente el espacio de claves de tamaño 2^k.`,
+  },
+  {
+    id: 'kleopatra_openpgp_y_handshake_tls12_vs_tls13',
+    title: 'Guía Profunda de Kleopatra (Gpg4win / OpenPGP) y Protocolo Handshake (TLS 1.2 vs TLS 1.3)',
+    category: 'Herramientas Criptográficas (OpenPGP) y Protocolos de Transporte Seguro',
+    citation: 'Callas et al. / RFC 4880 (2007); Gpg4win Initiative (2024); Dierks & Rescorla / RFC 5246 (2008); Rescorla / RFC 8446 (2018); Polanía Tovar (2024)',
+    content: `1. KLEOPATRA (GPG4WIN / GNUPG): ARQUITECTURA Y GESTIÓN DE CLAVES OPENPGP
+Kleopatra es la interfaz gráfica oficial de Gpg4win y del proyecto KDE para administrar certificados OpenPGP (RFC 4880) y X.509 (S/MIME). Internamente opera sobre el motor criptográfico GnuPG y el servicio gpg-agent, que gestiona la caché temporal de la frase de paso en memoria segura y permite integración con tarjetas inteligentes (smart cards como OpenPGP Card o YubiKey).
+
+1.1 Anatomía interna de un certificado OpenPGP en Kleopatra:
+- Clave primaria (Sign & Certify, SC): identifica al titular, sirve para firmar documentos y certificar otras claves.
+- Subclave de cifrado (Encrypt, E): dedicada exclusivamente a cifrar y descifrar datos; si se compromete puede revocarse sin destruir la identidad principal.
+- Huella digital (Fingerprint): resumen hexadecimal de 40 caracteres (SHA-1/SHA-256) que identifica de forma única la clave pública y previene suplantaciones.
+- Protección S2K (String-to-Key): cifra la clave privada en disco aplicando miles de iteraciones de hash con sal sobre la frase de paso (passphrase).
+- Certificado de revocación: archivo de emergencia generado para invalidar públicamente la clave si se pierde el acceso o se sospecha compromiso.
+
+1.2 Flujo operativo completo paso a paso en Kleopatra:
+1) Generación: Archivo -> Nuevo par de claves OpenPGP -> Nombre y correo -> Configuración avanzada (RSA 3072/4096 bits o Ed25519/cv25519, vigencia recomendada de 2 años) -> Definir frase de paso robusta.
+2) Exportación e intercambio: "Exportar" guarda la clave pública en formato ASCII Armor (.asc, encabezado -----BEGIN PGP PUBLIC KEY BLOCK-----) para compartir libremente o subir a servidores de claves (keys.openpgp.org). "Exportar claves secretas" respalda la clave privada solo en almacenamiento cifrado offline y nunca se comparte.
+3) Verificación y confianza (Web of Trust): tras importar la clave pública de un contacto (.asc), se verifica su Fingerprint por un canal alterno (llamada o presencial) y se usa "Certificar" para marcarla como confiable.
+4) Firmar y Cifrar (Sign/Encrypt, criptografía híbrida automática): al cifrar un archivo para un destinatario, Kleopatra genera una clave de sesión simétrica aleatoria (AES-256) para cifrar el archivo con alta velocidad, cifra esa clave de sesión con la clave pública del destinatario y, si se marca "Firmar", calcula el hash SHA-256 del archivo y lo firma con la clave privada del emisor (generando un archivo .gpg o .asc).
+5) Descifrar y Verificar (Decrypt/Verify): el destinatario abre el archivo .gpg en Kleopatra, introduce su passphrase para desbloquear su clave privada, recupera la clave de sesión AES-256, descifra el contenido y valida automáticamente la firma del emisor (verde si es íntegra y auténtica; rojo si fue alterada).
+6) Equivalencia por consola (GnuPG CLI):
+   - gpg --full-generate-key
+   - gpg --armor --export usuario@correo.com > publica.asc
+   - gpg --import publica.asc
+   - gpg --encrypt --sign -r destinatario@correo.com documento.pdf
+   - gpg --decrypt documento.pdf.gpg > documento_recuperado.pdf
+
+2. PROTOCOLO HANDSHAKE EN PROFUNDIDAD: TLS 1.2 (RFC 5246) VS TLS 1.3 (RFC 8446)
+El Protocolo Handshake es la negociación criptográfica inicial que precede al intercambio de datos en HTTPS (puerto TCP 443). Su finalidad doble es autenticar la identidad del servidor (y del cliente en mTLS) mediante certificados X.509 y acordar claves simétricas efímeras de sesión sobre una red pública hostil.
+
+2.1 Los 4 subprotocolos de la arquitectura SSL/TLS (Polanía Tovar, 2024):
+- Handshake Protocol: negocia versión, suites criptográficas, certificados e intercambio de claves.
+- Change Cipher Spec (CCS): señal de cambio de estado que marca la transición de la fase asimétrica a la fase simétrica cifrada (en TLS 1.3 se conserva solo como mensaje de compatibilidad para equipos intermedios).
+- Record Protocol: fragmenta el flujo de datos, aplica cifrado simétrico autenticado (AEAD) y transporta los paquetes Application Data.
+- Alert Protocol: envía avisos de cierre controlado (close_notify) o errores fatales que abortan la conexión (certificado revocado, bad_record_mac, fallo de handshake).
+
+2.2 Comparativa paso a paso: TLS 1.2 (2-RTT, 8 pasos) vs TLS 1.3 (1-RTT, 5 pasos):
+- En TLS 1.2 (RFC 5246, requiere 2 viajes de ida y vuelta):
+  1) ClientHello: versión TLS 1.2, Random del cliente y lista de cipher suites.
+  2) ServerHello + Certificate (viaja en claro) + ServerKeyExchange (parámetros ECDHE) + ServerHelloDone.
+  3) ClientKeyExchange: el cliente envía el Pre-Master Secret cifrado con la clave pública del servidor o su clave pública efímera ECDHE; ambos derivan el Master Secret mediante PRF.
+  4) ChangeCipherSpec + Finished (cliente) y ChangeCipherSpec + Finished (servidor).
+  5) Application Data cifrado simétricamente.
+- En TLS 1.3 (RFC 8446, reducido a 1 viaje de ida y vuelta):
+  1) ClientHello: versión 0x0304, Random (32B), suites AEAD (ej. TLS_AES_256_GCM_SHA384) y key_share con clave pública efímera Q_C = d_C * G (curva X25519).
+  2) ServerHello: suite elegida, Random (32B) y key_share Q_S = d_S * G. Ambos calculan el secreto compartido S = d_C * Q_S y derivan handshake_traffic_keys mediante HKDF (RFC 5869).
+  3) Mensajes del servidor YA CIFRADOS: EncryptedExtensions + Certificate (X.509 oculto a espías pasivos) + CertificateVerify (firma del Transcript-Hash con la clave privada del servidor) + Finished (HMAC).
+  4) Validación del cliente (cadena CA, dominio SAN, OCSP Stapling/CRL y firma) + envío de Finished cifrado. Ambos derivan application_traffic_keys con HKDF.
+  5) Application Data bidireccional cifrado con AES-256-GCM o ChaCha20-Poly1305; se destruyen las claves efímeras d_C y d_S asegurando Perfect Forward Secrecy (PFS).
+
+2.3 Ventajas críticas de seguridad de TLS 1.3 frente a TLS 1.2:
+- Menor latencia (1-RTT frente a 2-RTT) y cifrado del certificado del servidor durante el handshake.
+- Perfect Forward Secrecy (PFS) obligatorio: se prohíbe el intercambio RSA estático.
+- Eliminación de algoritmos y modos vulnerables documentados por Polanía Tovar (2024): RC4, DES, 3DES, MD5, SHA-1, modos CBC (BEAST y POODLE), compresión TLS (CRIME) y suites EXPORT (FREAK).
+- Verificación práctica en Wireshark (puerto TCP 443): tras el saludo TCP (SYN, SYN-ACK, ACK), se observa el Handshake TLS, la transición con Change Cipher Spec y el tráfico Application Data completamente ilegible.`,
   },
 ];
 
