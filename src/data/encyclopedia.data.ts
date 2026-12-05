@@ -838,6 +838,58 @@ export const APA_REFERENCES: ApaReference[] = [
     category: 'Artículo Científico (Journal)',
     notes: 'Define el Algoritmo de Berkeley para sincronización interna de relojes mediante un nodo coordinador que descarta lecturas fuera de umbral por tolerancia a fallos, promedia los relojes válidos y distribuye ajustes relativos.',
   },
+  {
+    id: 'peru_ds052_2008_pcm_iofe',
+    topic: 'Reglamento de la Ley N° 27269: Firma Digital (IOFE) vs Firma Electrónica Simple',
+    author: 'Presidencia del Consejo de Ministros [PCM]',
+    year: '2008',
+    title: 'Decreto Supremo N° 052-2008-PCM: Reglamento de la Ley de Firmas y Certificados Digitales (Ley N° 27269)',
+    source: 'Diario Oficial El Peruano (Normas Legales)',
+    doiOrUrl: 'https://www.gob.pe/indecopi',
+    displayUrlLabel: 'gob.pe/indecopi (D.S. 052-2008-PCM)',
+    inTextCitation: '(PCM, 2008)',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    notes: 'Establece que solo la firma digital generada dentro de la IOFE (acreditada por INDECOPI) posee la misma validez y eficacia jurídica que la firma manuscrita, diferenciándola de una firma electrónica simple como una imagen escaneada.',
+  },
+  {
+    id: 'nist_sp800_63b_auth',
+    topic: 'Gestión Segura de Contraseñas, Hashing con Sal y Autenticación (NIST SP 800-63B)',
+    author: 'Grassi, P. A., Fenton, J. L., Newton, E. M., Perlner, R. A., Regenscheid, A. R., & Burr, W. E.',
+    year: '2017',
+    title: 'Digital Identity Guidelines: Authentication and Lifecycle Management (NIST Special Publication 800-63B)',
+    source: 'National Institute of Standards and Technology (NIST)',
+    doiOrUrl: 'https://doi.org/10.6028/NIST.SP.800-63b',
+    displayUrlLabel: 'NIST SP 800-63B (DOI)',
+    inTextCitation: '(Grassi et al. / NIST SP 800-63B, 2017)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Estándar técnico que prohíbe almacenar contraseñas en texto plano, exige hashing con sal y funciones derivadoras resistentes (PBKDF2, scrypt, Argon2), respalda el uso de gestores de contraseñas y define requisitos de longitud mínima y MFA.',
+  },
+  {
+    id: 'microsoft_sam_dpapi_bitlocker',
+    topic: 'Almacenamiento de Hashes (SAM), Protección de Claves (DPAPI) y Cifrado de Disco (BitLocker)',
+    author: 'Microsoft Corporation',
+    year: '2024',
+    title: 'Windows Security Documentation: Security Account Manager (SAM), Data Protection API (DPAPI) and BitLocker Drive Encryption',
+    source: 'Microsoft Learn',
+    doiOrUrl: 'https://learn.microsoft.com/en-us/windows/security/',
+    displayUrlLabel: 'Microsoft Learn (SAM, DPAPI y BitLocker)',
+    inTextCitation: '(Microsoft Corporation, 2024)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Documentación oficial sobre cómo Windows almacena hashes de contraseñas en la base de datos SAM, protege credenciales de aplicaciones mediante DPAPI y cifra volúmenes en reposo con BitLocker.',
+  },
+  {
+    id: 'apple_platform_security_keychain',
+    topic: 'Almacén Cifrado de Credenciales en macOS e iOS (Keychain y Secure Enclave)',
+    author: 'Apple Inc.',
+    year: '2024',
+    title: 'Apple Platform Security: Keychain Data Protection and Hardware-Backed Key Management',
+    source: 'Apple Support Documentation',
+    doiOrUrl: 'https://support.apple.com/guide/security/welcome/web',
+    displayUrlLabel: 'Apple Platform Security (Keychain)',
+    inTextCitation: '(Apple Inc., 2024)',
+    category: 'Estándar Internacional / Normativa',
+    notes: 'Detalla el cifrado de credenciales en Keychain usando AES-256-GCM y la custodia de llaves en hardware seguro (Secure Enclave).',
+  },
 ];
 
 
@@ -2254,6 +2306,30 @@ Ejemplo práctico paso a paso (Umbral tolerado: ±30 minutos):
 - Paso 2 (Promedio de nodos válidos): (0 - 10 + 15) / 3 = +5 / 3 = +1 min 40 s. La hora de consenso es 10:01:40.
 - Paso 3 (Ajustes enviados a cada nodo): Maestro (+1 min 40 s), Nodo A (+11 min 40 s), Nodo B (-13 min 20 s) y Nodo C (-178 min 20 s para corregirlo hacia la hora consensuada).`,
   },
+  {
+    id: 'cripto_peru_contrasenas_tres_estados_datos',
+    title: 'Criptografía en el Perú (Firma Digital vs Simple), Gestión de Contraseñas y los 3 Estados de los Datos',
+    category: 'Fundamentos Aplicados, Sistemas Operativos y Marco Legal Peruano',
+    citation: 'Congreso de la República del Perú (2000); PCM (2008); RENIEC (2023); NIST SP 800-63B (2017); Microsoft (2024); Apple (2024)',
+    content: `1. CRIPTOGRAFÍA EN EL PERÚ: FIRMA DIGITAL (IOFE) VS FIRMA ELECTRÓNICA SIMPLE
+En el ordenamiento jurídico peruano, la aplicación criptográfica más regulada es la firma digital bajo la Ley N° 27269 (Ley de Firmas y Certificados Digitales) y su Reglamento (D.S. N° 052-2008-PCM):
+- Firma digital (criptografía asimétrica): se define como aquella firma electrónica que utiliza técnicas de criptografía asimétrica basadas en un par de claves (clave privada y clave pública) relacionadas matemáticamente, permitiendo verificar la identidad del firmante y detectar cualquier alteración posterior del documento.
+- Infraestructura Oficial de Firma Electrónica (IOFE): para que una firma digital tenga la misma validez y eficacia jurídica que una firma manuscrita (con presunción legal de autoría, integridad y no repudio), debe generarse dentro de la IOFE utilizando un certificado emitido por una Entidad de Certificación acreditada por INDECOPI.
+- Certificado digital del DNI electrónico (DNIe de RENIEC): se gestiona ante RENIEC, cuenta con una vigencia estándar de 4 años para sus certificados digitales y se activa o utiliza mediante una contraseña personal (PIN) de 6 dígitos, manteniendo la clave privada protegida dentro del microchip de la tarjeta.
+- Diferencia clave frente a la firma electrónica simple: pegar una imagen escaneada de tu firma manuscrita en un documento Word o PDF NO constituye firma digital. Técnicamente es solo una "firma electrónica simple": no aplica criptografía asimétrica, no está respaldada por un certificado acreditado por INDECOPI, no detecta modificaciones del archivo y no otorga la misma presunción probatoria ni validez jurídica.
+
+2. PROCEDIMIENTOS CRIPTOGRÁFICOS EN GESTIÓN DE CONTRASEÑAS
+¿Dónde se encuentran las contraseñas cifradas o protegidas con hash en los sistemas informáticos?
+- Sistemas operativos (hashes, nunca texto plano): los sistemas operativos modernos no guardan contraseñas legibles. Windows almacena hashes de contraseñas locales en la base de datos SAM (Security Account Manager, ubicada en %SystemRoot%\System32\config\SAM y cifrada con la clave del sistema), mientras que Linux guarda hashes con sal (como SHA-512 o yescrypt) en el archivo /etc/shadow, legible únicamente por root. Conforme a NIST SP 800-63B, la verificación compara el hash recalculado sin necesidad de recuperar la contraseña original.
+- Aplicaciones y gestores de contraseñas: cuando una aplicación o gestor de contraseñas necesita recuperar una credencial para autollenado o conexión, cifra la bóveda con cifrado simétrico robusto (como AES-256) y resguarda las claves de cifrado en los almacenes criptográficos nativos del sistema operativo: DPAPI (Data Protection API) en Windows y Keychain (respaldado por hardware Secure Enclave) en macOS e iOS.
+- Directivas institucionales en el Perú: las políticas internas de seguridad de la información exigen el uso de gestores de contraseñas autorizados, contraseñas robustas de al menos 8 a 12 caracteres combinando mayúsculas, minúsculas, números y símbolos, prohibición de reutilización y cambios periódicos o inmediatos ante sospecha de compromiso.
+
+3. LOS 3 ESTADOS DE LA INFORMACIÓN CIFRADA EN SISTEMAS DE COMUNICACIÓN Y SEGURIDAD
+Para auditar dónde existe información encriptada dentro de una arquitectura tecnológica, la seguridad de la información clasifica los datos en tres estados fundamentales:
+1) Datos en tránsito (Data in Transit): información que viaja a través de redes locales o Internet. Se protege con protocolos de canal cifrado como HTTPS/TLS 1.2 y 1.3 sobre el puerto TCP 443, túneles VPN IPsec o WireGuard, SSH y SFTP.
+2) Datos en reposo (Data at Rest): información almacenada de forma persistente en discos duros, unidades SSD, bases de datos y copias de seguridad (backups). Se protege mediante cifrado de volumen completo (BitLocker en Windows, FileVault en macOS, LUKS en Linux) y cifrado en bases de datos como TDE (Transparent Data Encryption) o AES-256-GCM con KMS/HSM.
+3) Datos en proceso o en uso (Data in Use): información cargada en la memoria RAM o registros del procesador mientras una aplicación ejecuta cálculos sobre ella. En sistemas convencionales, los datos se descifran temporalmente en memoria para poder procesarse (exigiendo aislamiento de procesos, permisos mínimos y borrado seguro de memoria o zeroization al finalizar); en arquitecturas avanzadas se protege también mediante Confidential Computing (enclaves cifrados en hardware como Intel SGX/TDX o AMD SEV).`,
+  },
 ];
 
 export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
@@ -2400,5 +2476,17 @@ export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
     practicalLabRoute: 'lab',
     practicalLabLabel: 'Simulador de Bloques AES y Laboratorio de Integridad',
     description: 'Extiende la criptografía más allá de servidores hacia soportes extraíbles, transporte físico entre centros, discos portátiles (Refuerzo R1) y sincronización distribuida de relojes con el Algoritmo de Berkeley.',
+  },
+  {
+    id: 'rel_tres_estados_contrasenas_firma_simple_digital',
+    technique: 'Gestión de Contraseñas (SAM, /etc/shadow, DPAPI, Keychain), 3 Estados de Datos y Firma Digital vs Simple',
+    domain: 'Hash & Integridad',
+    mathFoundation: 'Hashing unidireccional con sal (NIST SP 800-63B), cifrado simétrico AES-256 y criptografía asimétrica PKI',
+    isoControl: 'A.8.24 (Uso de criptografía en tránsito, reposo y uso) y Control de información de autenticación',
+    peruvianLegalFramework: 'Ley N° 27269, D.S. N° 052-2008-PCM (IOFE/INDECOPI), DNIe RENIEC (4 años / PIN 6 dígitos) y Ley N° 29733',
+    mitigatedThreat: 'Robo de credenciales en texto plano, falsificación de firmas escaneadas y lectura de discos o memoria',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Laboratorio de Integridad Hash y Simulador de Firma Digital',
+    description: 'Distingue firma digital acreditada frente a imagen escaneada (firma simple), ubica dónde se guardan contraseñas hasheadas o cifradas en SO y clasifica la protección en tránsito, reposo y en proceso/uso.',
   },
 ];

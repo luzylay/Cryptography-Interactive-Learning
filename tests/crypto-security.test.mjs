@@ -956,6 +956,8 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'qa-proteccion-datos-peru-ds016-envelope-fortinet',
       'qa-iso27001-ccn807-claves-soportes-cifrado-disco-r1',
       'qa-sellos-tiempo-sincronizacion-algoritmo-berkeley',
+      'qa-firma-digital-iofe-vs-simple-dnie-peru',
+      'qa-contrasenas-sam-dpapi-keychain-tres-estados-datos',
     ];
     for (const id of newQaIds) {
       assert.ok(kbSource.includes(id), `New Reference Q&A item ${id} must exist in knowledgeBase`);
@@ -979,6 +981,10 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'pci_dss_tokenization_v4',
       'ccn_stic_807_criptologia',
       'gusella_zatti_berkeley_1989',
+      'peru_ds052_2008_pcm_iofe',
+      'nist_sp800_63b_auth',
+      'microsoft_sam_dpapi_bitlocker',
+      'apple_platform_security_keychain',
     ];
     for (const refId of newApaIds) {
       assert.ok(encSource.includes(refId), `APA Reference ${refId} must exist in encyclopedia.data.ts`);
@@ -994,6 +1000,7 @@ describe('14. Clean Architecture, Verifiable APA 7 Sources, Zero-Emoji Policy & 
       'cifrado_datos_bancarios_defensa_profundidad',
       'proteccion_datos_peru_ds016_envelope_fortinet',
       'iso27001_ccn807_soportes_disco_berkeley',
+      'cripto_peru_contrasenas_tres_estados_datos',
     ];
     for (const artId of newArticleIds) {
       assert.ok(encSource.includes(artId), `Encyclopedia Article ${artId} must exist in encyclopedia.data.ts`);

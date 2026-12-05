@@ -336,6 +336,28 @@ const CANONICAL_CONSULTATION_TOPICS: QuickTopic[] = [
     icon: Network,
     tag: 'Algoritmo de Berkeley',
   },
+  {
+    id: 'firma_digital_vs_simple_peru',
+    title: 'Firma Digital (IOFE) vs Firma Simple',
+    subtitle: 'Ley 27269, DNIe (4 años / PIN 6 dígitos) e imagen escaneada',
+    category: 'asimetrico',
+    qaId: 'qa-firma-digital-iofe-vs-simple-dnie-peru',
+    articleId: 'cripto_peru_contrasenas_tres_estados_datos',
+    labToolId: 'firma',
+    icon: FileSignature,
+    tag: 'Firma Electrónica Simple',
+  },
+  {
+    id: 'contrasenas_sam_dpapi_3_estados',
+    title: 'Contraseñas (SAM/DPAPI/Keychain) y 3 Estados',
+    subtitle: 'Hashes en SO, gestores AES y datos en tránsito, reposo y uso',
+    category: 'fundamentos',
+    qaId: 'qa-contrasenas-sam-dpapi-keychain-tres-estados-datos',
+    articleId: 'cripto_peru_contrasenas_tres_estados_datos',
+    labToolId: 'hashes',
+    icon: Key,
+    tag: 'DPAPI',
+  },
 ];
 
 export const EncyclopediaTab: React.FC<EncyclopediaTabProps> = ({

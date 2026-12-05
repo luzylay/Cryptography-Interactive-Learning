@@ -168,6 +168,20 @@ const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
     icon: Network,
     badge: 'Berkeley',
   },
+  {
+    label: 'Criptografía en Perú: Firma Digital (IOFE, DNIe 4 años/PIN 6 dígitos) vs Imagen Escaneada',
+    query: 'Firma Electrónica Simple Imagen Escaneada Ley 27269 D.S. 052-2008-PCM 4 años 6 dígitos',
+    category: 'asimetrico',
+    icon: FileSignature,
+    badge: 'Firma Perú',
+  },
+  {
+    label: 'Contraseñas Cifradas (SAM, /etc/shadow, DPAPI, Keychain) y 3 Estados (Tránsito, Reposo, Uso)',
+    query: 'SAM DPAPI Keychain /etc/shadow Gestores de Contraseñas BitLocker TDE En Proceso En Uso',
+    category: 'fundamentos',
+    icon: Shield,
+    badge: '3 Estados / SO',
+  },
 ];
 
 export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
