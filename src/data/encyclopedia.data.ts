@@ -890,6 +890,32 @@ export const APA_REFERENCES: ApaReference[] = [
     category: 'Estándar Internacional / Normativa',
     notes: 'Detalla el cifrado de credenciales en Keychain usando AES-256-GCM y la custodia de llaves en hardware seguro (Secure Enclave).',
   },
+  {
+    id: 'peru_dl1412_gobierno_digital',
+    topic: 'Ley de Gobierno Digital e Identidad Digital Nacional (ID GOB.PE e ID Perú)',
+    author: 'Presidencia del Consejo de Ministros [PCM]',
+    year: '2018',
+    title: 'Decreto Legislativo N° 1412, Ley de Gobierno Digital, y su Reglamento aprobado por Decreto Supremo N° 029-2021-PCM',
+    source: 'Diario Oficial El Peruano (Normas Legales)',
+    doiOrUrl: 'https://www.gob.pe/pcm',
+    displayUrlLabel: 'gob.pe/pcm (D.L. 1412 y D.S. 029-2021-PCM)',
+    inTextCitation: '(PCM, 2018, 2021)',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    notes: 'Establece el marco de gobernanza de identidad digital en el Perú y crea la Plataforma Nacional de Autenticación (ID GOB.PE), designando a RENIEC como gestor de la identidad digital para ciudadanos peruanos mediante ID Perú.',
+  },
+  {
+    id: 'reniec_idperu_mpv_2024',
+    topic: 'Plataforma de Autenticación ID Perú y Mesa de Partes Virtual del RENIEC',
+    author: 'Registro Nacional de Identificación y Estado Civil [RENIEC]',
+    year: '2024',
+    title: 'Plataforma Nacional de Autenticación de la Identidad Digital (ID Perú) y Mesa de Partes Virtual Institucional',
+    source: 'Portal Oficial del RENIEC (idperu.reniec.gob.pe / gob.pe/reniec)',
+    doiOrUrl: 'https://idperu.reniec.gob.pe/',
+    displayUrlLabel: 'idperu.reniec.gob.pe (RENIEC)',
+    inTextCitation: '(RENIEC, 2024)',
+    category: 'Documento Técnico Oficial del Estado Peruano',
+    notes: 'Describe los mecanismos de autenticación de ciudadanos mediante DNIe (certificado digital en chip con PIN de 6 dígitos) y aplicación móvil ID Perú con biometría facial y prueba de vida para trámites en línea y Mesa de Partes Virtual.',
+  },
 ];
 
 
@@ -2330,6 +2356,40 @@ Para auditar dónde existe información encriptada dentro de una arquitectura te
 2) Datos en reposo (Data at Rest): información almacenada de forma persistente en discos duros, unidades SSD, bases de datos y copias de seguridad (backups). Se protege mediante cifrado de volumen completo (BitLocker en Windows, FileVault en macOS, LUKS en Linux) y cifrado en bases de datos como TDE (Transparent Data Encryption) o AES-256-GCM con KMS/HSM.
 3) Datos en proceso o en uso (Data in Use): información cargada en la memoria RAM o registros del procesador mientras una aplicación ejecuta cálculos sobre ella. En sistemas convencionales, los datos se descifran temporalmente en memoria para poder procesarse (exigiendo aislamiento de procesos, permisos mínimos y borrado seguro de memoria o zeroization al finalizar); en arquitecturas avanzadas se protege también mediante Confidential Computing (enclaves cifrados en hardware como Intel SGX/TDX o AMD SEV).`,
   },
+  {
+    id: 'autenticacion_mpv_reniec_cinco_pilares_criptoanalisis',
+    title: 'Los 5 Pilares de Seguridad (incluyendo Validación), Autenticación en Mesa de Partes Virtual de RENIEC (ID Perú) y Criptoanálisis',
+    category: 'Identidad Digital Estatal, Pilares Criptográficos y Criptoanálisis',
+    citation: 'PCM (2018, 2021); RENIEC (2023, 2024); INACAL (2022); Stallings (2017); Ramió Aguirre (2020)',
+    content: `1. LOS 5 PILARES DE LA SEGURIDAD DE LA INFORMACIÓN EN CRIPTOGRAFÍA
+Además de la tríada clásica CIA, la criptografía moderna incorpora el no repudio y la validación (autenticación) como pilares operativos inseparables:
+1) Confidencialidad: asegura que la información sea legible únicamente por entidades autorizadas. Mecanismos: cifrado simétrico (AES-256-GCM en reposo) y cifrado en tránsito (TLS 1.3 / IPsec). Mitiga espionaje y fuga de datos.
+2) Integridad: garantiza que los datos no hayan sido alterados ni manipulados de forma no autorizada en tránsito o almacenamiento. Mecanismos: funciones hash criptográficas (SHA-256 con efecto avalancha SAC), códigos HMAC y modos autenticados AEAD (Tag de 128 bits).
+3) Disponibilidad: asegura que los sistemas, claves y datos cifrados estén accesibles y recuperables para usuarios legítimos cuando se requieran. Mecanismos: respaldos cifrados con pruebas de restauración (Arts. 48 y 51 D.S. 016-2024-JUS), alta disponibilidad, KMS redundante y protección anti-DoS.
+4) No repudio: impide que el autor de un mensaje o documento firmado niegue posteriormente haberlo emitido o aprobado. Mecanismos: firma digital con criptografía asimétrica (clave privada exclusiva del titular), certificados X.509 acreditados en la IOFE y Sellado de Tiempo (TSA RFC 3161).
+5) Validación (Autenticación): verifica de manera fehaciente la identidad de usuarios, servidores, certificados y firmas antes de conceder acceso o aceptar una transacción. Mecanismos: certificados digitales X.509 (DV, OV, EV), validación de cadena CA y estado en tiempo real (CRL/OCSP), autenticación multifactor (MFA), DNIe (chip + PIN) y biometría con prueba de vida.
+
+2. AUTENTICACIÓN EN LA MESA DE PARTES VIRTUAL (MPV) DE RENIEC A DETALLE
+Respaldada por el Decreto Legislativo N° 1412 (Ley de Gobierno Digital) y su Reglamento (D.S. N° 029-2021-PCM), la plataforma ID GOB.PE designa a RENIEC como gestor de la identidad digital de los ciudadanos peruanos mediante la plataforma ID Perú (idperu.reniec.gob.pe). El flujo completo de autenticación y trámite en la Mesa de Partes Virtual de RENIEC sigue cinco etapas técnicas:
+- Etapa 1 (Canal cifrado y validación del sitio): el ciudadano accede al portal oficial en dominio .gob.pe sobre HTTPS/TLS (puerto TCP 443). El navegador valida el certificado X.509 institucional emitido por una CA confiable, previniendo ataques de phishing y hombre en el medio (MITM).
+- Etapa 2 (Identificación inicial y derivación a ID Perú): se selecciona el tipo de administrado (persona natural o jurídica), se registra el número de DNI y se activa la verificación de identidad en línea mediante ID Perú según el nivel de criticidad del trámite.
+- Etapa 3 (Autenticación fuerte en dos modalidades):
+  a) Modalidad DNI electrónico (DNIe + lector smart card): el ciudadano inserta el DNIe; el componente criptográfico local (interfaz PKCS#11 / ISO 7816) invoca el certificado digital de autenticación del chip y solicita el PIN personal de 6 dígitos. El microchip firma internamente un desafío criptográfico (challenge-response) sin que la clave privada salga jamás del silicio. El servidor de ID Perú verifica la firma con la clave pública X.509, valida la cadena de confianza ECEP/INDECOPI y comprueba que el certificado no esté revocado (CRL/OCSP).
+  b) Modalidad App móvil ID Perú + biometría facial con prueba de vida: para usuarios sin lector físico, el portal web muestra un código QR de sesión única. Al escanearlo desde la app móvil oficial ID Perú, el sistema solicita una captura facial con prueba de vida (liveness detection, que bloquea fotografías o videos suplantados) y contrasta los rasgos en tiempo real contra la base biométrica oficial de RENIEC. Al aprobarse, ID Perú emite un token de sesión firmado (arquitectura OIDC/JWT) hacia la Mesa de Partes Virtual.
+- Etapa 4 (Presentación de documentos y firma digital PAdES): el administrado carga su solicitud en formato PDF. Cuando el trámite requiere eficacia jurídica plena, el documento se firma digitalmente mediante RENIEC ReFirma PDF (hash SHA-256 + firma RSA-2048 dentro del chip del DNIe + sello de tiempo TSA RFC 3161 en formato PAdES).
+- Etapa 5 (Validación criptográfica y cargo electrónico): la Mesa de Partes Virtual valida la integridad del PDF (recalculando SHA-256 y comparándolo con la firma descifrada mediante la clave pública), verifica la cadena IOFE y vigencia CRL/OCSP, registra la hora oficial sincronizada y genera un número de expediente con cargo electrónico verificable (garantizando trazabilidad y no repudio).
+
+3. SUSTITUCIÓN, CIFRADORES POR SUSTITUCIÓN Y CRIPTOANÁLISIS CLÁSICO
+- Cifrado por sustitución: transforma cada carácter o bloque del texto plano reemplazándolo por otro símbolo según una regla o clave, manteniendo sus posiciones originales (propiedad de confusión de Shannon):
+  a) Sustitución monoalfabética (1 a 1 fija): Cifrado César (desplazamiento modular C = (P + k) mod m), Cifrado Afín (C = (a*P + b) mod m con mcd(a, m) = 1) y Cuadrado de Polibio (coordenadas 5x5). Son vulnerables al análisis de frecuencias porque conservan la distribución estadística del idioma.
+  b) Sustitución polialfabética (múltiples alfabetos según clave): Disco de Alberti, Cifrado de Vigenère (tabula recta), Beaufort y Autokey. Ocultan las frecuencias simples, pero introducen periodicidad si la clave se repite.
+  c) Sustitución poligrámica (bloques de caracteres): Playfair (digramas en matriz 5x5) y Cifrado de Hill (multiplicación matricial modular C = K * P mod m con matriz invertible mcd(det(K), m) = 1).
+- Técnicas fundamentales de criptoanálisis:
+  a) Análisis de frecuencias: compara la aparición porcentual de letras del criptograma con el idioma natural (en español E, A, O, S lideran la distribución) para romper cifrados monoalfabéticos.
+  b) Test de Kasiski: localiza secuencias repetidas en un criptograma polialfabético (Vigenère), mide las distancias entre apariciones y calcula el máximo común divisor (MCD) para estimar la longitud de la clave.
+  c) Índice de Coincidencia (IC) de Friedman: mide la probabilidad de que dos letras tomadas al azar sean iguales (cercano a 0.074 en español/inglés frente a ~0.037 en texto aleatorio uniforme) para distinguir monoalfabéticos de polialfabéticos y estimar el periodo de clave.
+  d) Crib dragging y fuerza bruta: el crib dragging desliza palabras probables conocidas (cribs) sobre textos cifrados para deducir fragmentos de clave; la fuerza bruta recorre exhaustivamente el espacio de claves de tamaño 2^k.`,
+  },
 ];
 
 export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
@@ -2488,5 +2548,17 @@ export const CRYPTOGRAPHIC_RELATIONSHIPS_MATRIX: CryptographicRelationship[] = [
     practicalLabRoute: 'lab',
     practicalLabLabel: 'Laboratorio de Integridad Hash y Simulador de Firma Digital',
     description: 'Distingue firma digital acreditada frente a imagen escaneada (firma simple), ubica dónde se guardan contraseñas hasheadas o cifradas en SO y clasifica la protección en tránsito, reposo y en proceso/uso.',
+  },
+  {
+    id: 'rel_mpv_reniec_idperu_cinco_pilares',
+    technique: 'Autenticación en Mesa de Partes Virtual RENIEC (ID Perú, DNIe y Biometría) y los 5 Pilares',
+    domain: 'Asimétrica',
+    mathFoundation: 'Autenticación challenge-response PKI (RSA-2048/X.509), tokens firmados OIDC, biometría con prueba de vida y validación CRL/OCSP',
+    isoControl: 'A.8.24 (Criptografía y PKI) y Controles de identidad, validación y trazabilidad',
+    peruvianLegalFramework: 'D.L. N° 1412 (Ley de Gobierno Digital), D.S. N° 029-2021-PCM (ID GOB.PE), Ley N° 27269 (IOFE) y RENIEC',
+    mitigatedThreat: 'Suplantación de identidad en trámites estatales (Art. 9 Ley N° 30096), falsificación documental y phishing',
+    practicalLabRoute: 'lab',
+    practicalLabLabel: 'Simulador de Firma Digital PKI y Explorador TLS',
+    description: 'Integra los 5 pilares (confidencialidad, disponibilidad, integridad, no repudio y validación) en el flujo real de la Mesa de Partes Virtual de RENIEC mediante ID Perú, DNIe con PIN de 6 dígitos y biometría facial.',
   },
 ];

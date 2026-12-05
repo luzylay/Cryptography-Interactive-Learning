@@ -182,6 +182,27 @@ const FREQUENT_EXAM_PROMPTS: QuickExamPrompt[] = [
     icon: Shield,
     badge: '3 Estados / SO',
   },
+  {
+    label: 'Los 5 Pilares: Confidencialidad, Disponibilidad, Integridad, No Repudio y Validación',
+    query: '5 Pilares Confidencialidad Disponibilidad Integridad No Repudio Validación Autenticación',
+    category: 'fundamentos',
+    icon: Shield,
+    badge: '5 Pilares',
+  },
+  {
+    label: 'Autenticación en Mesa de Partes Virtual RENIEC (ID Perú, DNIe PKCS#11 y Biometría Facial)',
+    query: 'Mesa de Partes Virtual RENIEC ID Perú ID GOB.PE D.L. 1412 Biometría Facial Prueba de Vida',
+    category: 'distribuidos_dnie',
+    icon: Cpu,
+    badge: 'MPV RENIEC',
+  },
+  {
+    label: 'Sustitución, Cifradores (César, Vigenère, Playfair, Hill) y Criptoanálisis (Kasiski y Friedman)',
+    query: 'Sustitución Cifradores por Sustitución Criptoanálisis Test de Kasiski Índice de Friedman',
+    category: 'criptoanalisis',
+    icon: Microscope,
+    badge: 'Criptoanálisis',
+  },
 ];
 
 export const ExamConsultationModal: React.FC<ExamConsultationModalProps> = ({
